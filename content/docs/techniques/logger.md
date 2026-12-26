@@ -1,15 +1,16 @@
 ---
-weight: 300
-date: "2026-03-02T00:00:00+00:00"
+weight: 460
+date: "2026-12-26T00:00:00+00:00"
 draft: false
 author: "GestGo"
-title: "Log"
-icon: "terminal"
+title: "Logger"
 toc: true
-description: "Structured, leveled logging for Gest applications powered by Uber Zap"
-publishdate: "2026-03-02T00:00:00+00:00"
-tags: ["Logging"]
+description: "Structured logs with Zap behind an interface"
+publishdate: "2026-12-26T00:00:00+00:00"
+aliases: ["/docs/common/logger/"]
 ---
+
+Gest writes its own messages through `log/slog`, and any `*slog.Logger` will do. The `log` package is for applications that want [Zap](https://github.com/uber-go/zap), with an interface that hides which library is in use.
 
 ## Overview
 
@@ -293,46 +294,39 @@ ctxLogger.Infow("processing", "order_id", orderID)
 
 ## Using with Fx (Gest DI)
 
-The `log` package ships an `fx` module for seamless integration with the Gest dependency injection container.
+### The framework's own messages
 
-### Register the Module
-
-```go
-import (
-    "github.com/gestgo/gest/package/common/log"
-    "go.uber.org/fx"
-)
-
-app := fx.New(
-    log.Module(),
-    // ... other modules
-)
-```
-
-`log.Module()` provides a `core.ISugaredLogger` that can be injected anywhere in your application. The log level defaults to `INFO` but can be overridden by providing a `string` tagged `Level` in the fx graph.
-
-### Inject into a Service
+Gest logs through `log/slog`. `NewSlog` creates a `*slog.Logger` with the same options, so that everything ends up in one place:
 
 ```go
-import "github.com/gestgo/gest/package/common/log/core"
-
-type UserService struct {
-    logger core.ISugaredLogger
-}
-
-func NewUserService(logger core.ISugaredLogger) *UserService {
-    return &UserService{
-        logger: logger.Named("user-service"),
-    }
-}
-
-func (s *UserService) CreateUser(ctx context.Context, name string) error {
-    s.logger.Infow("creating user", "name", name)
-    // ...
-    s.logger.Infow("user created", "name", name, "id", newUserID)
-    return nil
+func main() {
+	logger, err := zapAdapter.NewSlog(zapAdapter.Config{Level: core.InfoLevel, Encoding: "json"})
+	if err != nil {
+		log.Fatal(err)
+	}
+	gest.New(AppModule, gest.WithLogger(logger)).MustRun()
 }
 ```
+
+### Injecting the logger
+
+Provide `core.ISugaredLogger` from a module:
+
+```go
+var LogModule = gest.NewModule("log",
+	gest.Global(),
+	gest.Providers(func() (core.ISugaredLogger, error) {
+		return zapAdapter.NewWithOptions(zapAdapter.WithJSONEncoding())
+	}),
+	gest.Exports[core.ISugaredLogger](),
+)
+
+type UserService struct{ log core.ISugaredLogger }
+
+func NewUserService(log core.ISugaredLogger) *UserService { return &UserService{log: log} }
+```
+
+In a plain Fx application, `log.Module(cfg)` provides the same type.
 
 ## Logger Control
 
@@ -397,7 +391,7 @@ type Handler struct {
 
 ## Custom Log Adapters
 
-The `log/core` package defines `ISugaredLogger` as a pure interface. Any struct that implements all its sub-interfaces is a valid adapter and can be used wherever `ISugaredLogger` is expected — including with `log.Module()` in the Gest DI container.
+The `log/core` package defines `ISugaredLogger` as a pure interface. Any struct that implements all its sub-interfaces is a valid adapter and can be used wherever `ISugaredLogger` is expected.
 
 ### Interface to Implement
 
@@ -524,7 +518,7 @@ func (s *SlogAdapter) Sync() error        { return nil }
 
 ### Example: Logrus Adapter (minimal)
 
-Wrap [logrus](https://github.com/sirupsen/logrus) for teams already using it:
+Wrap [logrus](https://github.com/sirupsen/logrus) for teams already using it. This is an outline: it compiles once every method of `core.ISugaredLogger` is there.
 
 ```go
 package logrusadapter
@@ -557,7 +551,7 @@ func (l *LogrusAdapter) Named(name string) core.ISugaredLogger {
     return &LogrusAdapter{entry: l.entry.WithField("logger", name), level: l.level}
 }
 
-// ... implement remaining methods similarly
+// TODO: the remaining methods, in the same way
 
 func kvToFields(kv []any) logrus.Fields {
     fields := logrus.Fields{}
@@ -570,31 +564,9 @@ func kvToFields(kv []any) logrus.Fields {
 }
 ```
 
-### Replacing the Default Adapter in Fx
+### Using your adapter
 
-To use your custom adapter with `log.Module()`, provide a replacement in the fx graph:
-
-```go
-import (
-    "go.uber.org/fx"
-    "log/slog"
-
-    "github.com/gestgo/gest/package/common/log/core"
-    slogadapter "your/project/internal/adapter/slog"
-)
-
-func ProvideSlogLogger() (core.ISugaredLogger, error) {
-    handler := slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
-        Level: slog.LevelInfo,
-    })
-    return slogadapter.New(slog.New(handler), core.InfoLevel), nil
-}
-
-app := fx.New(
-    fx.Provide(ProvideSlogLogger), // replaces log.Module()
-    // ... other modules
-)
-```
+Return it from the provider shown under [Injecting the logger](#injecting-the-logger). Code that depends on `core.ISugaredLogger` does not change.
 
 ### No-op Adapter for Testing
 

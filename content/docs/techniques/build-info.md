@@ -1,15 +1,16 @@
 ---
-weight: 430
-date: "2026-04-21T00:00:00+00:00"
+weight: 495
+date: "2026-12-26T00:00:00+00:00"
 draft: false
 author: "GestGo"
-title: "Version"
-icon: "info"
+title: "Build information"
 toc: true
-description: "Build metadata injection and pretty startup banner for Gest applications"
-publishdate: "2026-04-21T00:00:00+00:00"
-tags: ["Common"]
+description: "Version and commit of the running program"
+publishdate: "2026-12-26T00:00:00+00:00"
+aliases: ["/docs/common/version/"]
 ---
+
+When something goes wrong in production, the first question is which version is running. The `version` package answers it.
 
 ## Overview
 

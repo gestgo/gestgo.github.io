@@ -9848,7 +9848,7 @@ i.title-icon {
         .page-wrapper .sidebar-wrapper .sidebar-brand > a:focus {
           outline: none; }
         .page-wrapper .sidebar-wrapper .sidebar-brand > a svg {
-          height: 80px; }
+          height: 34px; }
       .page-wrapper .sidebar-wrapper .sidebar-brand #close-sidebar {
         cursor: pointer;
         font-size: 24px;
@@ -9889,7 +9889,7 @@ i.title-icon {
           outline: none; }
         .page-wrapper .sidebar-wrapper .sidebar-menu li a i, .page-wrapper .sidebar-wrapper .sidebar-menu li button i {
           min-width: 36px;
-          height: 64px;
+          height: 36px;
           background-color: var(--sidebar-icon-bg);
           display: inline-flex !important;
           align-items: center;
@@ -10036,7 +10036,7 @@ i.title-icon {
               .page-wrapper .page-content .top-header .header-bar .logo-icon .small {
                 display: block; } }
             .page-wrapper .page-content .top-header .header-bar .logo-icon .small svg {
-              height: 64px; }
+              height: 32px; }
           .page-wrapper .page-content .top-header .header-bar .logo-icon .big {
             display: none; }
             .page-wrapper .page-content .top-header .header-bar .logo-icon .big .logo-dark-mode {
@@ -10079,6 +10079,51 @@ i.title-icon {
   @media (max-width: 425px) {
     .sidebar-footer {
       padding: 9px 12px !important; } }
+.docs-content .main-content .prism-codeblock {
+  margin: 1.25rem 0;
+  border-radius: 6px;
+  overflow: hidden; }
+  .docs-content .main-content .prism-codeblock .code-toolbar,
+  .docs-content .main-content .prism-codeblock pre,
+  .docs-content .main-content .prism-codeblock pre[class*="language-"] {
+    margin: 0 !important;
+    border-radius: 0 !important; }
+
+.docs-content .main-content .code-filename {
+  padding: .55rem 1.25rem;
+  background: #1c2f3e;
+  color: #aebbd0;
+  font-family: Fira Code;
+  font-size: .75rem; }
+
+.docs-content .main-content .callout {
+  --callout: #2f6fed;
+  margin: 1.5rem 0;
+  padding: .9rem 1.25rem;
+  border-left: 4px solid var(--callout);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--callout) 9%, transparent); }
+  .docs-content .main-content .callout p:last-child {
+    margin-bottom: 0; }
+
+.docs-content .main-content .callout-title {
+  margin-bottom: .25rem;
+  color: var(--callout);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em; }
+
+.docs-content .main-content .callout-warning {
+  --callout: #d9480f; }
+
+.docs-content .main-content .callout-notice {
+  --callout: #0c8599; }
+
+.docs-content .main-content pre.mermaid {
+  margin: 1.25rem 0;
+  background: transparent !important;
+  text-align: center; }
+
 :root {
   --doc-nav-title-link-color: var(--primary); }
 
@@ -11256,79 +11301,43 @@ h4:hover a,
   visibility: visible;
   text-decoration: none; }
 
-/* PrismJS 1.29.0
-https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+css+clike+javascript */
 /*
- Solarized Color Schemes originally by Ethan Schoonover
- http://ethanschoonover.com/solarized
+ Lucario Theme originally by Raphael Amorim [@raphamorim]
+ https://github.com/raphamorim/lucario
 
- Ported for PrismJS by Hector Matos
- Website: https://krakendev.io
- Twitter Handle: https://twitter.com/allonsykraken
+ Ported for PrismJS by Christopher Kapic [@christopher-kapic]
 
  Adapted for Lotus Docs by Colin Wilson
  Website: https://colinwilson.uk
  Twitter Handle: https://twitter.com/colinwilsonuk
 */
-/*
-SOLARIZED HEX
---------- -------
-base03    #002b36
-base02    #073642
-base01    #586e75
-base00    #657b83
-base0     #839496
-base1     #93a1a1
-base2     #eee8d5
-base3     #fdf6e3
-yellow    #b58900
-orange    #cb4b16
-red       #dc322f
-magenta   #d33682
-violet    #6c71c4
-blue      #268bd2
-cyan      #2aa198
-green     #859900
-*/
 :root {
-  --prism-code-color: #657b83;
-  --prism-code-bg: #fdf6e3;
+  --prism-code-color: #f8f8f2;
+  --prism-code-bg: #263E52;
   --prism-code-scrollbar-thumb-color: var(--gray-400);
-  --prism-line-highlight-bg-color: #e9967a;
-  --prism-copy-btn-bg-hover-color: var(--gray-700); }
+  --prism-line-highlight-bg-color: #8c78d2;
+  --prism-copy-btn-bg-hover-color: var(--white); }
 
 [data-dark-mode] {
   --prism-code-color: #dee2e6;
   --prism-code-bg: var(--gray-900);
   --prism-code-scrollbar-thumb-color: var(--gray-600);
-  --prism-line-highlight-bg-color: var(--gray-600);
+  --prism-line-highlight-bg-color: #8c78d2;
   --prism-copy-btn-bg-hover-color: var(--white); }
 
 code[class*="language-"],
 pre[class*="language-"] {
   color: var(--prism-code-color);
-  /* base00 */
   background: var(--prism-code-bg) !important; }
-
-pre[class*="language-"]::-moz-selection, pre[class*="language-"] ::-moz-selection,
-code[class*="language-"]::-moz-selection, code[class*="language-"] ::-moz-selection {
-  background: #073642;
-  /* base02 */ }
-
-pre[class*="language-"]::selection, pre[class*="language-"] ::selection,
-code[class*="language-"]::selection, code[class*="language-"] ::selection {
-  background: #073642;
-  /* base02 */ }
 
 /* Code blocks */
 pre[class*="language-"] {
   overflow: auto;
-  border-radius: 0 0 4px 4px; }
+  border-radius: 0.3em; }
 
 :not(pre) > code[class*="language-"],
 pre[class*="language-"] {
-  background-color: #fdf6e3;
-  /* base3 */ }
+  background: #263E52; }
 
 /* Inline code */
 :not(pre) > code[class*="language-"] {
@@ -11336,75 +11345,73 @@ pre[class*="language-"] {
   border-radius: .3em;
   white-space: normal; }
 
+.line-highlight.line-highlight {
+  background: linear-gradient(to right, rgba(138, 138, 138, 0.1) 70%, rgba(84, 84, 84, 0)); }
+
 .line-highlight:before,
 .line-highlight[data-end]:after {
   background-color: var(--prism-line-highlight-bg-color); }
 
 [data-copy-state="copy"] span:empty::before {
-  background-color: var(--gray-500); }
+  background-color: var(--gray-400); }
 
 [data-copy-state="copy"] span:empty:hover::before {
   background-color: var(--prism-copy-btn-bg-hover-color); }
 
 [data-copy-state="copy-success"] span:empty::before {
-  background-color: var(--emerald-400); }
+  background-color: var(--emerald-200); }
 
 .token.comment,
 .token.prolog,
 .token.doctype,
 .token.cdata {
-  color: #93a1a1;
-  /* base1 */ }
+  color: #5c98cd; }
 
 .token.punctuation {
-  color: #586e75;
-  /* base01 */ }
+  color: #f8f8f2; }
 
-.token.namespace {
+.namespace {
   opacity: .7; }
 
 .token.property,
 .token.tag,
-.token.boolean,
-.token.number,
 .token.constant,
 .token.symbol,
 .token.deleted {
-  color: #268bd2;
-  /* blue */ }
+  color: #F05E5D; }
+
+.token.boolean,
+.token.number {
+  color: #BC94F9; }
 
 .token.selector,
 .token.attr-name,
 .token.string,
 .token.char,
 .token.builtin,
-.token.url,
 .token.inserted {
-  color: #2aa198;
-  /* cyan */ }
+  color: #FCFCD6; }
 
-.token.entity {
-  color: #657b83;
-  /* base00 */
-  background: #eee8d5;
-  /* base2 */ }
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.token.variable {
+  color: #f8f8f2; }
 
 .token.atrule,
 .token.attr-value,
-.token.keyword {
-  color: #859900;
-  /* green */ }
-
 .token.function,
 .token.class-name {
-  color: #b58900;
-  /* yellow */ }
+  color: #66D8EF; }
+
+.token.keyword {
+  color: #6EB26E; }
 
 .token.regex,
-.token.important,
-.token.variable {
-  color: #cb4b16;
-  /* orange */ }
+.token.important {
+  color: #F05E5D; }
 
 .token.important,
 .token.bold {

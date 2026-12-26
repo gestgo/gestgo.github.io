@@ -1,15 +1,16 @@
 ---
-weight: 200
-date: "2026-03-02T00:00:00+00:00"
+weight: 410
+date: "2026-12-26T00:00:00+00:00"
 draft: false
 author: "GestGo"
-title: "Config"
-icon: "settings"
+title: "Configuration"
 toc: true
-description: "Type-safe, multi-source configuration management for Gest applications"
-publishdate: "2026-03-02T00:00:00+00:00"
-tags: ["Configuration"]
+description: "Load settings from files, the environment and flags"
+publishdate: "2026-12-26T00:00:00+00:00"
+aliases: ["/docs/common/configuration/"]
 ---
+
+Applications run in different **environments**, and each one needs its own settings: another database, another port, other credentials. The `config` package loads them into a struct of yours, from files, environment variables and flags, and checks them before the application starts.
 
 ## Overview
 
@@ -56,7 +57,7 @@ type AppConfig struct {
 func main() {
     cfg := config.New[AppConfig](
         loader.NewFileLoader("config.yaml", "yaml"), // lowest priority
-        loader.NewEnvLoader("APP").WithAutoKeys(AppConfig{}), // highest priority
+        loader.NewEnvLoader("APP"), // highest priority
     )
 
     if err := cfg.Load(); err != nil {
@@ -136,7 +137,7 @@ Loads configuration from environment variables. Variables are matched by a prefi
 // With prefix "APP", reads APP_* env vars
 envLoader := loader.NewEnvLoader("APP")
 
-// No prefix — reads all env vars
+// No prefix — server.host is read from SERVER_HOST
 envLoader := loader.NewEnvLoader("")
 ```
 
@@ -147,14 +148,16 @@ envLoader := loader.NewEnvLoader("APP").
     WithKeys("server.host", "server.port", "database.password")
 ```
 
-**Auto-extract keys from your struct (recommended):**
+By default, every field of your config struct is read from the environment. `WithKeys` limits that to the keys you name.
+
+**Auto-extract keys from an example value:**
 
 ```go
 envLoader := loader.NewEnvLoader("APP").
     WithAutoKeys(AppConfig{})
 ```
 
-`WithAutoKeys` uses reflection to extract all keys from the struct, so you don't need to list them manually.
+This is what happens by default, so you only need it when the struct you load is not the one that names the keys.
 
 **Setting env vars:**
 
@@ -200,6 +203,8 @@ flagLoader := loader.NewFlagLoader(flags)
 ./myapp --server.host=0.0.0.0 --server.port=9090
 ```
 
+> Only flags given on the command line are loaded. The default value of a flag does not override a file or the environment, so put defaults in the file or use the flag for its help text only.
+
 > Flags with dots (`.`) automatically create nested structures:
 > `--server.port=9090` → `Server.Port = 9090`
 
@@ -210,7 +215,7 @@ You can stack loaders from multiple sources. **Loaders listed last override thos
 ```go
 cfg := config.New[AppConfig](
     loader.NewFileLoader("config.yaml", "yaml"),          // 1. lowest priority
-    loader.NewEnvLoader("APP").WithAutoKeys(AppConfig{}), // 2. overrides file
+    loader.NewEnvLoader("APP"), // 2. overrides file
     loader.NewFlagLoader(nil),                            // 3. highest priority
 )
 
@@ -281,8 +286,8 @@ cfg := config.New[AppConfig](loaders...).
         if c.Server.Port < 1024 {
             return fmt.Errorf("server.port must be >= 1024, got %d", c.Server.Port)
         }
-        if c.Database.DSN == "" {
-            return fmt.Errorf("database.dsn is required")
+        if c.Database.Host == "" {
+            return fmt.Errorf("database.host is required")
         }
         return nil
     }))
@@ -301,7 +306,9 @@ func (v *AppConfigValidator) Validate(cfg *AppConfig) error {
     }
     return nil
 }
+```
 
+```go
 cfg := config.New[AppConfig](loaders...).
     WithValidator(&AppConfigValidator{})
 ```
@@ -319,8 +326,8 @@ portValidator := core.ValidatorFunc[AppConfig](func(c *AppConfig) error {
 })
 
 dbValidator := core.ValidatorFunc[AppConfig](func(c *AppConfig) error {
-    if c.Database.DSN == "" {
-        return fmt.Errorf("database.dsn is required")
+    if c.Database.Host == "" {
+        return fmt.Errorf("database.host is required")
     }
     return nil
 })
@@ -384,7 +391,7 @@ func main() {
 
     cfg := config.New[AppConfig](
         loader.NewFileLoader("config.yaml", "yaml"),
-        loader.NewEnvLoader("APP").WithAutoKeys(AppConfig{}),
+        loader.NewEnvLoader("APP"),
         loader.NewFlagLoader(nil),
     ).WithValidator(core.ValidatorFunc[AppConfig](func(c *AppConfig) error {
         if c.Server.Port <= 0 {
@@ -402,24 +409,42 @@ func main() {
 }
 ```
 
-## Custom Loaders
+## In a Gest application
 
-You can create your own loader by implementing the `core.Loader[*T]` interface — a single method:
+Load the configuration before the application starts, and provide it as a value:
 
 ```go
-type Loader[T any] interface {
-    Load(T) error
+func main() {
+	cfg := config.New[AppConfig](loader.NewEnvLoader("APP"))
+	if err := cfg.Load(); err != nil {
+		log.Fatal(err)
+	}
+	settings := cfg.Get()
+	gest.New(gest.NewModule("app",
+		gest.Imports(echo.Module(echo.Config{Port: settings.Server.Port})),
+		gest.Providers(gest.Value(settings)),
+	)).MustRun()
 }
 ```
 
-Any struct with a `Load(*YourConfig) error` method is a valid loader and can be passed to `config.New[T]()`.
+## Custom Loaders
+
+You can create your own loader by implementing the `config.Loader` interface — a single method:
+
+```go
+type Loader interface {
+    Load(dst any) error // dst is a pointer to your config struct
+}
+```
+
+Any type with this method is a valid loader and can be passed to `config.New[T]()`.
 
 ### Example: Remote Config (HTTP)
 
 Fetch configuration from a remote HTTP endpoint:
 
 ```go
-package loader
+package remote
 
 import (
     "encoding/json"
@@ -435,7 +460,7 @@ func NewRemoteLoader(url string) *RemoteLoader {
     return &RemoteLoader{url: url}
 }
 
-func (r *RemoteLoader) Load(dst interface{}) error {
+func (r *RemoteLoader) Load(dst any) error {
     resp, err := http.Get(r.url)
     if err != nil {
         return fmt.Errorf("remote config fetch failed: %w", err)
@@ -459,8 +484,8 @@ func (r *RemoteLoader) Load(dst interface{}) error {
 ```go
 cfg := config.New[AppConfig](
     loader.NewFileLoader("config.yaml", "yaml"),    // defaults from file
-    loader.NewRemoteLoader("https://config.example.com/app"), // remote overrides
-    loader.NewEnvLoader("APP").WithAutoKeys(AppConfig{}),     // env has final say
+    NewRemoteLoader("https://config.example.com/app"), // remote overrides
+    loader.NewEnvLoader("APP"),     // env has final say
 )
 ```
 
@@ -468,7 +493,7 @@ cfg := config.New[AppConfig](
 
 | Requirement | Notes |
 |-------------|-------|
-| Implement `Load(*T) error` | The only required method |
+| Implement `Load(dst any) error` | The only required method |
 | Fill `dst` fields, leave zero values untouched | Lets `DefaultMerge` preserve lower-priority values |
 | Return a descriptive error | Wrap with `fmt.Errorf("...: %w", err)` for context |
 | Be safe to call multiple times | `Config.Load()` may call each loader once per `Load()` invocation |
@@ -478,7 +503,7 @@ cfg := config.New[AppConfig](
 ### `config.New[T]`
 
 ```go
-func New[T any](loaders ...Loader[*T]) *Config[T]
+func New[T any](loaders ...Loader) *Config[T]
 ```
 
 Creates a new `Config` with the given loaders. Uses `DefaultMerge` by default.

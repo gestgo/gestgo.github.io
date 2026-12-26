@@ -83,7 +83,7 @@
                     outline: none;
                 }
                 svg {
-                    height: 80px;
+                    height: 34px;
                 }
             }
             #close-sidebar {
@@ -139,7 +139,7 @@
                     }
                     i {
                         min-width: 36px;
-                        height: 64px;
+                        height: 36px;
                         background-color: var(--sidebar-icon-bg);
                         display: inline-flex !important;
                         align-items: center;
@@ -376,7 +376,7 @@
                             display: block;
                         }
                         svg {
-                            height: 64px;
+                            height: 32px;
                         }
                     }
                     .big {
@@ -441,3 +441,4 @@
         padding: 9px 12px !important;
     }
 }
+@import "../gest";

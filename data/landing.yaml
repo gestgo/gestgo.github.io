@@ -13,37 +13,29 @@ hero:
       mobile: "gradient-mobile.webp"
 
   badge:
-    text: v0.1.0
+    text: Pre-release
     color: primary # primary, secondary, success, danger, warning, info, light, dark
     pill: false # boolean
     soft: true # boolean
 
-  # titleLogo:
-  #   path: "images/logos"
-  #   filename: "title_logo.png"
-  #   alt: "Lotus Docs Logo"
-  #   height: 80px
-
-  title: "Lotus Docs"
-  subtitle: A lightweight, **modern documentation** theme for Hugo. Easily customised for building **fast**, **secure**, and **SEO-friendly** documentation sites.
+  title: "Gest"
+  subtitle: A backend framework for Go in the style of **NestJS**. Modules, dependency injection and controllers, with one pipeline for HTTP, gRPC, GraphQL, messages and AI tools.
 
   image:
-    path: "images" # path to image under configured assets directory. default 'images'
-    filename: "lotus_docs_screenshot.png" # filename of your hero image (including file extension)
-    alt: "Lotus Docs Screenshot" # Optional but recommended
-    boxShadow: true # default 'false' (excludes .svg images)
-    rounded: true # round the image corners? default 'false' (excludes .svg images)
+    path: "images"
+    filename: "hero_code.svg"
+    alt: "A Gest controller"
 
   ctaButton:
     icon: rocket_launch
     btnText: "Get Started"
-    url: "/docs/quickstart/#create-a-new-lotus-docs-site"
+    url: "/docs/overview/first-steps/"
   cta2Button:
-    icon: construction
-    btnText: "In Development"
-    url: "https://github.com/colinwilson/lotusdocs"
+    icon: code
+    btnText: "GitHub"
+    url: "https://github.com/gestgo/gest"
 
-  info: "**Open Source** MIT Licensed."
+  info: "**Open source**, MIT licensed. Requires Go 1.26."
 
 # Feature Grid
 featureGrid:
@@ -51,159 +43,101 @@ featureGrid:
   weight: 20
   template: feature grid
 
-  title: Why choose Lotus Docs?
-  subtitle: Lotus Docs is a highly configurable Hugo documentation theme. Yet, with the default configuration you can deploy and publish your documentation site in a matter of minutes. Check out some core features below.
+  title: What is in it
+  subtitle: Each extension is a separate Go module, so you only download what you use.
 
   items:
-    - title: Fast
-      icon: speed
-      description: 4 x 100's score on Google Lighthouse by default. Lotus Docs removes unused CSS, prefetches asset links, and lazy loads content images.
+    - title: Modules and injection
+      icon: widgets
+      description: Group code by feature. Constructors are providers, and a missing one stops the application at start-up with a clear message.
       ctaLink:
-        text: learn more
-        url: /docs/
+        text: Modules
+        url: /docs/overview/modules/
 
-    - title: SEO Friendly
-      icon: trending_up
-      description: Data is automatically structured to be SEO friendly. Includes Meta tags, Opengraph, and Twitter cards. Choose the settings that best suit you.
+    - title: One pipeline
+      icon: filter_alt
+      description: Guards, interceptors, pipes and filters work the same for every transport. Write authentication once.
       ctaLink:
-        text: learn more
-        url: /docs/
+        text: Pipeline
+        url: /docs/overview/interceptors/#the-whole-pipeline
 
-    - title: Secure by default
-      icon: lock
-      description: Lotus Docs' default configuration scores A+ on Mozilla Observatory. You can update the default Security Headers to suit your requirements.
+    - title: HTTP and OpenAPI
+      icon: http
+      description: Typed routes on Echo, with validation, an OpenAPI 3.1 document and Swagger UI derived from your structs.
       ctaLink:
-        text: learn more
-        url: /docs/
+        text: HTTP
+        url: /docs/overview/controllers/
 
-    - title: Optional Features
-      icon: settings
-      description: Many Lotus Docs features are configurable via optional parameters. Require DocSearch for your site? Then enable it via a single setting.
+    - title: gRPC and GraphQL
+      icon: hub
+      description: Unary and streaming gRPC methods, and a GraphQL schema derived from Go types without code generation.
       ctaLink:
-        text: learn more
-        url: /docs/
+        text: gRPC
+        url: /docs/microservices/grpc/
 
-    - title: Deploy to Vercel
-      icon: change_history
-      description: Deploy to Vercel in seconds. Vercel Functions, Vercel Redirects/Rewrites, and Vercel Headers are all configurable for an enriched experience.
+    - title: Messages and jobs
+      icon: swap_horiz
+      description: Requests and durable events through NATS, background jobs in Redis, and schedules.
       ctaLink:
-        text: learn more
-        url: /docs/
+        text: Messaging
+        url: /docs/microservices/basics/
 
-    - title: Dark Mode
-      icon: dark_mode
-      description: Prefer not to be blasted by the sun while reading? Switch to a low-light UI with the click of a button. Modify colour variables to match your branding.
+    - title: Tools for AI agents
+      icon: smart_toy
+      description: Offer a service method as an MCP tool with one route, behind the same guards as the rest of your API.
       ctaLink:
-        text: learn more
-        url: /docs/
+        text: MCP
+        url: /docs/mcp/
 
-    - title: Search by DocSearch
-      icon: search
-      description: Search your docs with DocSearch. A powerful, efficient and accessible search solution built on Algolia Crawler & Autocomplete. TBC.
+    - title: Data
+      icon: database
+      description: Generic repositories for GORM and MongoDB, a typed cache, file storage and safe filters from clients.
       ctaLink:
-        text: learn more
-        url: /docs/
+        text: Databases
+        url: /docs/techniques/database/
 
-    - title: Multilingual Support
-      icon: translate
-      description: Lotus Docs supports Hugo's Multilingual Mode. Create documentation in multiple languages side by side with i18n support.
+    - title: Testing
+      icon: science
+      description: Call routes through the whole pipeline without opening a port, and replace any provider with a fake.
       ctaLink:
-        text: learn more
-        url: /docs/
+        text: Testing
+        url: /docs/fundamentals/testing/
 
-    - title: Bootstrap v5
-      icon: palette
-      description: Built on Bootstrap 5, Lotus Docs allows for a familiar, flexible, and intuitive developer experience. Easily customise your site via SCSS variables and files.
+    - title: CLI
+      icon: terminal
+      description: Create a project and generate resources with controller, service, validation and tests.
       ctaLink:
-        text: learn more
-        url: /docs/
+        text: CLI
+        url: /docs/cli/
 
 imageText:
   enable: true
   weight: 25
   template: image text
 
-  title: Built with performance and accessability in mind. Top scores on Google's Lighthouse
-  subtitle: A default Lotus Docs deployment is capable of achieving 4 x 100 scores on Google's Lighthouse performance analysis tool.
+  title: You already know it if you know NestJS
+  subtitle: The names and the order of processing are the same. The code is ordinary Go.
 
   list:
-    - text: Blazing fast page loads
-      icon: speed
+    - text: Controllers are structs, and routes are values that the compiler checks
+      icon: check_circle
 
-    - text: Sensible default SEO friendly settings
-      icon: area_chart
+    - text: No decorators and no generated wiring
+      icon: check_circle
 
-    - text: Designed to be accessible
-      icon: accessibility
-
-  image:
-    path: "images/templates/single"
-    filename: "google_lighthouse_circle_v1.0.svg"
-    alt: "Google LightHouse 100% Illustration" # Optional but recommended
+    - text: The Echo and gRPC servers underneath stay within reach
+      icon: check_circle
 
   imgOrder:
     desktop: 2
     mobile: 1
 
   ctaButton:
-    text: Learn more
-    url: "/docs/"
+    text: Compare the concepts
+    url: "/docs/from-nestjs/"
 
-# Image compare
+# The theme brings its own content for this block
 imageCompare:
-  enable: true
+  enable: false
   weight: 30
   template: image compare
-
-  title: Customise The Lotus Docs Appearance
-  subtitle: Much of Lotus Docs' appearance can be customised. Dark mode is optional (enabled by default) and you can choose a Google font that suites you via the config parameters.
-
-  items:
-    - title: Dark Mode
-      config: {
-        startingPoint: 50,
-        addCircle: true,
-        addCircleBlur: false,
-        showLabels: true,
-        labelOptions: {
-          before: 'Dark',
-          after: 'Light',
-          onHover: false
-        }
-      }
-      imagePath: "images/screenshots"
-      imageBefore: "lotusdocs_dark_v0.8.webp"
-      imageAfter: "lotusdocs_light_v0.8.webp"
-
-    - title: Custom Fonts
-      config: {
-        controlColor: "#3C4257",
-        startingPoint: 25,
-        addCircle: true,
-        addCircleBlur: false,
-        showLabels: true,
-        labelOptions: {
-          before: 'Inter',
-          after: 'Life Saver',
-          onHover: false
-        }
-      }
-      imagePath: "images/screenshots"
-      imageBefore: "lotusdocs_google_font_demo_inter_screenshot.webp"
-      imageAfter: "lotusdocs_google_font_demo_lifesavers_screenshot.webp"
-
-    - title: Accent Color
-      config: {
-        startingPoint: 25,
-        addCircle: true,
-        addCircleBlur: true,
-        showLabels: true,
-        labelOptions: {
-          before: 'Blue',
-          after: 'Cardinal',
-          onHover: false
-        }
-      }
-      imagePath: "images/screenshots"
-      imageBefore: "lotusdocs_blue_theme_colour.webp"
-      imageAfter: "lotusdocs_cardinal_theme_colour.webp"

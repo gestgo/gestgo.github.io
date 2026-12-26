@@ -1,28 +1,23 @@
-# Lotus Docs Example Site
+# Gest documentation
 
-This repository offers a multilingual example site using the [Lotus Docs](https://github.com/colinwilson/lotusdocs) Hugo theme.
+The source of <https://gestgo.github.io/>, the documentation of [Gest](https://github.com/gestgo/gest). It is built with [Hugo](https://gohugo.io/) and the [Lotus Docs](https://github.com/colinwilson/lotusdocs) theme.
 
-# Using
+## Run it locally
 
-1. [Install Hugo](https://gohugo.io/overview/installing/)
-2. Clone this repository
+You need Go and the extended version of Hugo **0.160.1**. The latest Hugo cannot build the site, because its Sass compiler no longer accepts the Bootstrap version of the theme.
 
-    ```bash
-    $ git clone --depth 1 https://github.com/colinwilson/lotusdocs lotusdocs
-    $ cd lotusdocs/exampleSite
-    ```
-3. Run Hugo server.
-
-    ```bash
-    $ hugo server
-    ```
-## Notes:
-
-The `exampleSite` functions by using the Hugo [`replace`](https://gohugo.io/hugo-modules/use-modules/#make-and-test-changes-in-a-module) directive (in [`go.mod`](go.mod#L10)) to point the default `lotusdocs` module path, `github.com/colinwilson/lotusdocs`, to the local directory above where the theme is cloned:
-
-```go
-// go.mod
-...
-
-replace github.com/colinwilson/lotusdocs => ../
+```bash
+git clone --recurse-submodules https://github.com/gestgo/gestgo.github.io
+cd gestgo.github.io
+hugo server
 ```
+
+## Where things are
+
+| Path | Contents |
+|---|---|
+| `content/docs/` | The pages |
+| `data/landing.yaml` | The home page |
+| `hugo.toml` | Site settings |
+
+A push to `master` builds and publishes the site.

@@ -1,19 +1,20 @@
 ---
-weight: 461
-date: "2026-04-18T00:00:00+00:00"
+weight: 920
+date: "2026-12-26T00:00:00+00:00"
 draft: false
 author: "GestGo"
-title: "Health Check"
-icon: "favorite"
+title: "Health checks"
 toc: true
-description: "Dependency health monitoring for Go applications — a Go port of the nestjs/terminus architecture"
-publishdate: "2026-04-18T00:00:00+00:00"
-tags: ["Technique"]
+description: "Tell your platform whether the application works"
+publishdate: "2026-12-26T00:00:00+00:00"
+aliases: ["/docs/technique/health/"]
 ---
+
+A platform such as Kubernetes regularly asks an application whether it is alive and ready. In NestJS, `@nestjs/terminus` answers. In Gest, it is the `health` package.
 
 ## Overview
 
-The `health` package provides a structured health-check system for Go applications. It is inspired by the [nestjs/terminus](https://docs.nestjs.com/recipes/terminus) architecture and translated into idiomatic Go using interfaces, structs, and constructor injection — without NestJS class/module patterns.
+The `health` package provides a structured health-check system for Go applications. It is inspired by the [nestjs/terminus](https://docs.nestjs.com/recipes/terminus) architecture and translated into idiomatic Go using interfaces, structs, and constructor injection.
 
 **Request flow:**
 
@@ -34,6 +35,31 @@ Caller → Service → Executor → []Indicator
 go get github.com/gestgo/gest/package/technique/health
 go get github.com/gestgo/gest/package/technique/health/indicators
 ```
+
+> [!NOTICE]
+> Not published yet. Until the first release, use a clone of the repository, as shown in [First steps](/docs/overview/first-steps/).
+
+## In a Gest application
+
+`health.Module` takes a constructor that returns the indicators:
+
+```go {filename="internal/app/health.go"}
+var HealthModule = health.Module(func(db *sql.DB) []health.Indicator {
+	return []health.Indicator{
+		indicators.NewDBIndicator("postgres", db),
+		indicators.NewMemoryIndicator("memory", 512),
+	}
+}, DatabaseModule) // the modules that export what it needs
+```
+
+| Route | Answers |
+|---|---|
+| `GET /health/live` | 200 while the process responds. It checks nothing else, so a broken database does not get every instance restarted |
+| `GET /health/ready` | 200 when all indicators pass, otherwise 503 with the report in `details` |
+
+Readiness turns false as soon as shutdown begins. Combine it with `gest.WithShutdownDelay`, so that load balancers notice before connections are refused.
+
+The rest of this page describes the parts, which also work without the framework.
 
 ## Architecture
 
@@ -62,8 +88,8 @@ sequenceDiagram
     S->>E: Execute(ctx)
 
     alt isShuttingDown == true
-        E-->>S: HealthReport{status:"shutting_down"}
-        S-->>Caller: HealthReport, ErrUnhealthy
+        E-->>S: Report{status:"shutting_down"}
+        S-->>Caller: Report, ErrUnhealthy
     else normal flow
         E->>I1: Check(ctx)
         I1-->>E: IndicatorResult{Key:"db", Up:true}
@@ -74,9 +100,9 @@ sequenceDiagram
 
         note over E: aggregate → status:"error"
 
-        E-->>S: HealthReport{status:"error", ...}
+        E-->>S: Report{status:"error", ...}
         S->>S: logger.Error(...)
-        S-->>Caller: HealthReport, ErrUnhealthy
+        S-->>Caller: Report, ErrUnhealthy
     end
 ```
 
@@ -115,13 +141,13 @@ health.Up("postgres", map[string]any{"responseTime": "3ms"})
 health.Down("postgres", err, map[string]any{"host": "localhost:5432"})
 ```
 
-### HealthReport
+### Report
 
 The aggregated output from `Executor.Execute`:
 
 ```go
-type HealthReport struct {
-    Status  HealthStatus   `json:"status"`
+type Report struct {
+    Status  Status   `json:"status"`
     Info    map[string]any `json:"info,omitempty"`    // healthy indicators
     Error   map[string]any `json:"error,omitempty"`   // failing indicators
     Details map[string]any `json:"details"`            // all indicators
@@ -252,7 +278,7 @@ e.GET("/health", func(c echo.Context) error {
 
 ### 3. Graceful shutdown
 
-Call `MarkShuttingDown()` before shutting down so in-flight probes return `shutting_down` instead of attempting real checks:
+`health.Module` does this for you. Without it, call `MarkShuttingDown()` before shutting down so in-flight probes return `shutting_down` instead of attempting real checks:
 
 ```go
 // in your shutdown hook
@@ -389,14 +415,10 @@ type Logger interface {
 }
 ```
 
-This is compatible with `log/slog` (`*slog.Logger`) and Uber Zap sugar (`*zap.SugaredLogger`) out of the box:
+`*slog.Logger` satisfies it. For Zap, use [`NewSlog`](/docs/techniques/logger/#the-frameworks-own-messages), which returns a `*slog.Logger` that writes through Zap:
 
 ```go
-// slog
 svc := health.NewService(executor, slog.Default())
-
-// zap sugar
-svc := health.NewService(executor, logger.Sugar())
 ```
 
 ## API Reference
@@ -414,14 +436,14 @@ svc := health.NewService(executor, logger.Sugar())
 
 | Method | Description |
 |--------|-------------|
-| `Execute(ctx) HealthReport` | Runs all indicators and aggregates results |
+| `Execute(ctx) Report` | Runs all indicators and aggregates results |
 | `MarkShuttingDown()` | Future calls to `Execute` return `StatusShuttingDown` immediately |
 
 ### Service Methods
 
 | Method | Description |
 |--------|-------------|
-| `Check(ctx) (HealthReport, error)` | Returns the report; `err == ErrUnhealthy` when status is not `"ok"` |
+| `Check(ctx) (Report, error)` | Returns the report; `err == ErrUnhealthy` when status is not `"ok"` |
 | `MarkShuttingDown()` | Delegates to the underlying Executor |
 
 ### Errors

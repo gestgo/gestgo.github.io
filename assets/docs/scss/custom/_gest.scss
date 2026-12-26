@@ -1,0 +1,59 @@
+// Styles of the Gest documentation: file names above code, and callouts.
+
+.docs-content .main-content {
+    .prism-codeblock {
+        margin: 1.25rem 0;
+        border-radius: 6px;
+        overflow: hidden;
+
+        .code-toolbar,
+        pre,
+        pre[class*="language-"] {
+            margin: 0 !important;
+            border-radius: 0 !important;
+        }
+    }
+
+    .code-filename {
+        padding: .55rem 1.25rem;
+        background: #1c2f3e;
+        color: #aebbd0;
+        font-family: $font-family-monospace;
+        font-size: .75rem;
+    }
+
+    .callout {
+        --callout: #2f6fed;
+        margin: 1.5rem 0;
+        padding: .9rem 1.25rem;
+        border-left: 4px solid var(--callout);
+        border-radius: 0 6px 6px 0;
+        background: color-mix(in srgb, var(--callout) 9%, transparent);
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .callout-title {
+        margin-bottom: .25rem;
+        color: var(--callout);
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+    }
+
+    .callout-warning {
+        --callout: #d9480f;
+    }
+
+    .callout-notice {
+        --callout: #0c8599;
+    }
+
+    pre.mermaid {
+        margin: 1.25rem 0;
+        background: transparent !important;
+        text-align: center;
+    }
+}

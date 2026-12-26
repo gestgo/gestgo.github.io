@@ -7,19 +7,9 @@ enableGitInfo = false # N.B. .GitInfo does not currently function with git submo
 defaultContentLanguage = 'en'
 [languages]
   [languages.en]
-    title = "Lotus Docs Example Site"
+    title = "Gest"
     languageName = "English"
     weight = 10
-  [languages.fr]
-    title = "Lotus Docs Exemple de Site"
-    languageName = "Français"
-    contentDir = "content/fr"
-    weight = 20
-  [languages.de]
-    title = "Lotus Docs Beispiel Site"
-    languageName = "Deutsch"
-    contentDir = "content/de"
-    weight = 30
 
 [module]
   [module.hugoVersion]
@@ -59,17 +49,17 @@ defaultContentLanguage = 'en'
   mono_font       = "Fira Code" # Default is System font
 
     [params.footer]
-        copyright = "© :YEAR: Lotus Labs. Built with [**Lotus Docs**](https://github.com/colinwilson/lotusdocs)"
+        copyright = "© :YEAR: GestGo. Built with [**Lotus Docs**](https://github.com/colinwilson/lotusdocs)"
         # version = true # includes git commit info
 
     [params.social]
-        github = ""        # YOUR_GITHUB_ID or YOUR_GITHUB_URL
-        twitter = ""       # YOUR_TWITTER_ID
+        github = "gestgo/gest" # the theme puts https://github.com/ in front
+        # twitter = ""     # an empty value would still show the icon
         # instagram = "colinwilson"     # YOUR_INSTAGRAM_ID
         # rss = true                    # show rss icon with link
 
     [params.docs] # Parameters for the /docs 'template'
-        title           = "Lotus Docs Example Site"           # default html title for documentation pages/sections
+        title           = "Gest"           # default html title for documentation pages/sections
 
         # pathName        = "docs"                            # path name for documentation site | default "docs"
 
@@ -79,16 +69,16 @@ defaultContentLanguage = 'en'
 
         prism           = true                                # enable syntax highlighting via Prism
 
-        prismTheme      = "solarized-light"                           # (optional) - Set theme for PrismJS. Options include: lotusdocs (default), solarized-light, twilight, lucario
+        prismTheme      = "lucario"                           # (optional) - Set theme for PrismJS. Options include: lotusdocs (default), solarized-light, twilight, lucario
 
         # gitinfo
-        repoURL         = "https://github.com/colinwilson/lotusdocs.dev"  # Git repository URL for your site [support for GitHub, GitLab, and BitBucket]
-        repoBranch      = "release"
+        repoURL         = "https://github.com/gestgo/gestgo.github.io"  # Git repository URL for your site [support for GitHub, GitLab, and BitBucket]
+        repoBranch      = "master"
         editPage        = true                                # enable 'Edit this page' feature - default false
         lastMod         = true                                # enable 'Last modified' date on pages - default false
         lastModRelative = true                                # format 'Last modified' time as relative - default true
 
-        sidebarIcons    = true                                # enable sidebar icons? default false
+        sidebarIcons    = false                               # enable sidebar icons? default false
         breadcrumbs     = true                                # default is true
         backToTop       = true                                # enable back-to-top button? default true
 
@@ -99,7 +89,7 @@ defaultContentLanguage = 'en'
 
         # front matter
         descriptions    = true                                # enable front matter descriptions under content title?
-        titleIcon       = true                                # enable front matter icon title prefix? default is false
+        titleIcon       = false                               # enable front matter icon title prefix? default is false
 
         # content navigation
         navDesc         = true                                # include front matter descriptions in Prev/Next navigation cards

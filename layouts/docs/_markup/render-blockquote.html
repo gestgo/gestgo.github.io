@@ -1,0 +1,11 @@
+<!-- Callouts: > [!HINT], > [!WARNING] and > [!NOTICE] -->
+{{ if eq .Type "alert" -}}
+<div class="callout callout-{{ .AlertType }}">
+  <p class="callout-title">{{ upper .AlertType }}</p>
+  {{ .Text }}
+</div>
+{{- else -}}
+<blockquote>
+  {{ .Text }}
+</blockquote>
+{{- end }}
