@@ -14,7 +14,7 @@ The `echo` package serves your HTTP routes with [Echo](https://echo.labstack.com
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/echo@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/extension/echo@v0.1.0-rc.2
 ```
 
 ## Set-up

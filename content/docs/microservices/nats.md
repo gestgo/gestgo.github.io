@@ -14,7 +14,7 @@ publishdate: "2026-12-26T00:00:00+00:00"
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/msg/nats@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/extension/msg/nats@v0.1.0-rc.2
 ```
 
 To try it, start a server with JetStream:

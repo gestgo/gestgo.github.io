@@ -14,7 +14,7 @@ Internationalization shows each user the texts of their own language. The `i18n`
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/technique/i18n@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/technique/i18n@v0.1.0-rc.2
 ```
 
 ## Translation files

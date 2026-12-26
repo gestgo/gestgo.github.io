@@ -17,7 +17,7 @@ Redis Pub/Sub delivers a message to everyone who is listening at that moment, an
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/msg/redis@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/extension/msg/redis@v0.1.0-rc.2
 ```
 
 ## Getting started

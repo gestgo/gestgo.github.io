@@ -21,7 +21,7 @@ You need **Go 1.26** or later.
 Install the CLI, and create a project:
 
 ```bash
-go install github.com/gestgo/gest/cmd/gest@v0.1.0-rc.1
+go install github.com/gestgo/gest/cmd/gest@v0.1.0-rc.2
 gest new github.com/me/shop
 cd shop
 ```

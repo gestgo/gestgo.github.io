@@ -12,12 +12,12 @@ publishdate: "2026-12-26T00:00:00+00:00"
 [Apache Kafka](https://kafka.apache.org/) is a distributed log for large streams of events. A subject is a topic, and a group is a consumer group.
 
 > [!WARNING]
-> This driver is experimental, and has not been tested against a real Kafka cluster yet. It carries durable events only, no requests.
+> This driver is experimental. It is tested against a single Kafka 4.1 broker, but has not been used in production. It carries durable events only, no requests.
 
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/msg/kafka@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/extension/msg/kafka@v0.1.0-rc.2
 ```
 
 ## Getting started
@@ -33,6 +33,9 @@ var BrokerModule = msg.Module(msg.Config{
 ```
 
 Topics that do not exist are created when connecting.
+
+> [!HINT]
+> The first events may take a few seconds to arrive. Kafka waits for the members of a new group before it hands out partitions. The broker setting `group.initial.rebalance.delay.ms` controls this.
 
 ## Order
 

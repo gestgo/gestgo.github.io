@@ -21,7 +21,7 @@ flowchart LR
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/event@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/extension/event@v0.1.0-rc.2
 ```
 
 ## Dispatching events

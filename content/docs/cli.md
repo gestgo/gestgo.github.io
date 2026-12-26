@@ -14,7 +14,7 @@ The Gest CLI creates projects, and adds modules, controllers and other parts to 
 ## Installation
 
 ```bash
-go install github.com/gestgo/gest/cmd/gest@v0.1.0-rc.1
+go install github.com/gestgo/gest/cmd/gest@v0.1.0-rc.2
 ```
 
 Run `gest help` to see all commands.

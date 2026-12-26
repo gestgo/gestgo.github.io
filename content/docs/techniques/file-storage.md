@@ -14,7 +14,7 @@ Uploads, exports and pictures need a place to live. The `storage` package has on
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/technique/storage@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/technique/storage@v0.1.0-rc.2
 ```
 
 ## Using the storage

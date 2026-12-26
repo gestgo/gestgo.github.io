@@ -14,7 +14,7 @@ Lists and tables in a user interface often need filters that the user puts toget
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/common/query-builder@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/common/query-builder@v0.1.0-rc.2
 ```
 
 ## Filters

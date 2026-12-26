@@ -15,7 +15,7 @@ The [Model Context Protocol](https://modelcontextprotocol.io/) lets AI agents su
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/mcp@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/extension/mcp@v0.1.0-rc.2
 ```
 
 ## Tools

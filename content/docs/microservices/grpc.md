@@ -15,7 +15,7 @@ aliases: ["/docs/extension/grpc/"]
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/grpc@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/extension/grpc@v0.1.0-rc.2
 ```
 
 ## Unary methods

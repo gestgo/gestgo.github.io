@@ -32,8 +32,8 @@ Caller → Service → Executor → []Indicator
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/technique/health@v0.1.0-rc.1
-go get github.com/gestgo/gest/package/technique/health/indicators@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/technique/health@v0.1.0-rc.2
+go get github.com/gestgo/gest/package/technique/health/indicators@v0.1.0-rc.2
 ```
 
 ## In a Gest application

@@ -24,8 +24,8 @@ flowchart LR
 You need the `msg` package, and the **driver** for your broker:
 
 ```bash
-go get github.com/gestgo/gest/package/extension/msg@v0.1.0-rc.1
-go get github.com/gestgo/gest/package/extension/msg/nats@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/extension/msg@v0.1.0-rc.2
+go get github.com/gestgo/gest/package/extension/msg/nats@v0.1.0-rc.2
 ```
 
 ## Getting started

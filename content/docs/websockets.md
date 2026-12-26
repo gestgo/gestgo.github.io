@@ -14,7 +14,7 @@ A WebSocket stays open, so the server can send something without being asked. In
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/ws@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/extension/ws@v0.1.0-rc.2
 ```
 
 ## Gateways
