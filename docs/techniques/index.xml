@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Techniques on Gest</title><link>https://gestgo.github.io/docs/techniques/</link><description>Recent content in Techniques on Gest</description><generator>Hugo</generator><language>en-GB</language><lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://gestgo.github.io/docs/techniques/index.xml" rel="self" type="application/rss+xml"/><item><title>Configuration</title><link>https://gestgo.github.io/docs/techniques/configuration/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/configuration/</guid><description>&lt;p&gt;Applications run in different &lt;strong&gt;environments&lt;/strong&gt;, and each one needs its own settings: another database, another port, other credentials. The &lt;code&gt;config&lt;/code&gt; package loads them into a struct of yours, from files, environment variables and flags, and checks them before the application starts.&lt;/p&gt;
+&lt;h2 id="overview"&gt;Overview &lt;a href="#overview" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The &lt;code&gt;config&lt;/code&gt; package provides a type-safe, generic configuration system that can load and merge settings from multiple sources: files, environment variables, and command-line flags.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Key features:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Generic &amp;amp; type-safe&lt;/strong&gt; — define your config as a plain Go struct&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Multi-source&lt;/strong&gt; — combine file, env, and flag loaders in any order&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Priority-based merging&lt;/strong&gt; — loaders listed last have the highest priority&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Custom merge strategies&lt;/strong&gt; — deep merge (default) or shallow merge&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Validation&lt;/strong&gt; — validate config after loading&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="e8ce79a" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/common/config@v0.1.0-rc.2
+go get github.com/gestgo/gest/package/common/config/loader@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="quick-start"&gt;Quick Start &lt;a href="#quick-start" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="8cb6367" class="language-go "&gt;
+ &lt;code&gt;package main
+
+import (
+ &amp;#34;fmt&amp;#34;
+ &amp;#34;log&amp;#34;
+
+ &amp;#34;github.com/gestgo/gest/package/common/config&amp;#34;
+ &amp;#34;github.com/gestgo/gest/package/common/config/loader&amp;#34;
+)
+
+type AppConfig struct {
+ Server struct {
+ Host string `mapstructure:&amp;#34;host&amp;#34;`
+ Port int `mapstructure:&amp;#34;port&amp;#34;`
+ } `mapstructure:&amp;#34;server&amp;#34;`
+ Database struct {
+ DSN string `mapstructure:&amp;#34;dsn&amp;#34;`
+ } `mapstructure:&amp;#34;database&amp;#34;`
+}
+
+func main() {
+ cfg := config.New[AppConfig](
+ loader.NewFileLoader(&amp;#34;config.yaml&amp;#34;, &amp;#34;yaml&amp;#34;), // lowest priority
+ loader.NewEnvLoader(&amp;#34;APP&amp;#34;), // highest priority
+ )
+
+ if err := cfg.Load(); err != nil {
+ log.Fatal(err)
+ }
+
+ appCfg := cfg.Get()
+ fmt.Printf(&amp;#34;Server: %s:%d\n&amp;#34;, appCfg.Server.Host, appCfg.Server.Port)
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="defining-your-config-struct"&gt;Defining Your Config Struct &lt;a href="#defining-your-config-struct" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Use &lt;code&gt;mapstructure&lt;/code&gt; tags to map config keys to struct fields:&lt;/p&gt;</description></item><item><title>Database</title><link>https://gestgo.github.io/docs/techniques/database/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/database/</guid><description>&lt;p&gt;Gest does not care which database you use. A connection is a &lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/fundamentals/custom-providers/'&gt;&lt;p&gt;FUNDAMENTALS&lt;/p&gt;&lt;strong&gt;Custom providers&lt;/strong&gt;&lt;br&gt;Inject values, interfaces and connections&lt;/a&gt;" data-bs-toggle="tooltip" href="https://gestgo.github.io/docs/fundamentals/custom-providers/"&gt;provider&lt;/a&gt; like any other, so every Go library works.&lt;/p&gt;
+&lt;p&gt;For the two most common cases there is a &lt;strong&gt;repository&lt;/strong&gt;: a small, generic interface for storing and finding records. It works the same for SQL databases, through &lt;a href="https://gorm.io/" rel="external" target="_blank"&gt;GORM&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt;, and for MongoDB.&lt;/p&gt;</description></item><item><title>Caching</title><link>https://gestgo.github.io/docs/techniques/caching/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/caching/</guid><description>&lt;p&gt;Caching is a simple way to improve performance. Results that are expensive to compute are kept for a while in a place that is fast to read.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="8092c2c" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/technique/cache@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="using-the-cache"&gt;Using the cache &lt;a href="#using-the-cache" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A &lt;code&gt;cache.Cache&lt;/code&gt; holds values of one type. &lt;code&gt;GetOrLoad&lt;/code&gt; returns the stored value, or calls your function and stores its result:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;internal/product/service.go&lt;/div&gt;
+ &lt;pre id="abc33f0" class="language-go "&gt;
+ &lt;code&gt;type Products struct{ cache *cache.Cache[Product] }
+
+func NewProducts(client *redis.Client) *Products {
+	return &amp;amp;Products{cache: cache.New[Product](cache.NewRedis(client, &amp;#34;shop:&amp;#34;))}
+}
+
+func (p *Products) Find(ctx context.Context, id string) (Product, error) {
+	return p.cache.GetOrLoad(ctx, &amp;#34;product:&amp;#34;&amp;#43;id, 5*time.Minute, func(ctx context.Context) (Product, error) {
+		return p.load(ctx, id)
+	})
+}
+
+func (p *Products) Changed(ctx context.Context, id string) error {
+	return p.cache.Delete(ctx, &amp;#34;product:&amp;#34;&amp;#43;id)
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;p&gt;&lt;code&gt;GetOrLoad&lt;/code&gt; loads a missing value once, even when many requests in the process ask for it at the same time. Errors are not cached. If Redis is down, the value is loaded as if it were missing.&lt;/p&gt;</description></item><item><title>Task scheduling</title><link>https://gestgo.github.io/docs/techniques/task-scheduling/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/task-scheduling/</guid><description>&lt;p&gt;Task scheduling runs code at a fixed time, or again and again after an interval. On Linux, &lt;code&gt;cron&lt;/code&gt; does this for commands. The &lt;code&gt;schedule&lt;/code&gt; package does it for handlers, inside your application.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="166697a" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/extension/schedule@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="declarative-cron-jobs"&gt;Declarative cron jobs &lt;a href="#declarative-cron-jobs" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A schedule is a route. Instead of a path, it has a time:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;internal/report/controller.go&lt;/div&gt;
+ &lt;pre id="4dd0b44" class="language-go "&gt;
+ &lt;code&gt;func (c *ReportController) Daily() gest.Route {
+	return schedule.Cron(&amp;#34;0 2 * * *&amp;#34;, c.reports.Build)
+}
+
+func (c *ReportController) Refresh() gest.Route {
+	return schedule.Every(30*time.Second, func(ctx context.Context) error {
+		return c.reports.Refresh(ctx)
+	})
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;p&gt;The first route runs every night at two, the second one every thirty seconds.&lt;/p&gt;</description></item><item><title>Queues</title><link>https://gestgo.github.io/docs/techniques/queues/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/queues/</guid><description>&lt;p&gt;Queues solve two common problems. They move slow work out of a request, so the user does not wait for it. And they smooth out peaks: jobs wait until a worker has time.&lt;/p&gt;
+&lt;p&gt;A &lt;strong&gt;producer&lt;/strong&gt; adds jobs to a queue, and a &lt;strong&gt;consumer&lt;/strong&gt; processes them:&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ A[Producer: your API] --&amp;gt;|enqueue| R[(Redis)]
+ R --&amp;gt;|process| B[Consumer: a job route]
+ B -. retry .-&amp;gt; R
+&lt;/pre&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="7774a2b" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/extension/queue@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="set-up"&gt;Set-up &lt;a href="#set-up" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Jobs are stored in Redis and processed with &lt;a href="https://github.com/hibiken/asynq" rel="external" target="_blank"&gt;asynq&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt;:&lt;/p&gt;</description></item><item><title>Logger</title><link>https://gestgo.github.io/docs/techniques/logger/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/logger/</guid><description>&lt;p&gt;Gest writes its own messages through &lt;code&gt;log/slog&lt;/code&gt;, and any &lt;code&gt;*slog.Logger&lt;/code&gt; will do. The &lt;code&gt;log&lt;/code&gt; package is for applications that want &lt;a href="https://github.com/uber-go/zap" rel="external" target="_blank"&gt;Zap&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt;, with an interface that hides which library is in use.&lt;/p&gt;</description></item><item><title>Events</title><link>https://gestgo.github.io/docs/techniques/events/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/events/</guid><description>&lt;p&gt;Events let one part of an application react to another without a direct dependency. When an order is created, a mail should go out and a statistic should change, but the order service should know about neither.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ S[OrderService] --&amp;gt;|order.created| B{{Event bus}}
+ B --&amp;gt; M[MailController]
+ B --&amp;gt; T[StatisticsController]
+&lt;/pre&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="10cbca5" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/extension/event@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="dispatching-events"&gt;Dispatching events &lt;a href="#dispatching-events" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Inject the &lt;code&gt;*event.Bus&lt;/code&gt;, and emit an event with a name and a payload:&lt;/p&gt;</description></item><item><title>HTTP server</title><link>https://gestgo.github.io/docs/techniques/http-server/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/http-server/</guid><description>&lt;p&gt;The &lt;code&gt;echo&lt;/code&gt; package serves your HTTP routes with &lt;a href="https://echo.labstack.com/" rel="external" target="_blank"&gt;Echo&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt;. This page lists its settings. Routes are described in &lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/overview/controllers/'&gt;&lt;p&gt;OVERVIEW&lt;/p&gt;&lt;strong&gt;Controllers&lt;/strong&gt;&lt;br&gt;Handle incoming requests and return responses&lt;/a&gt;" data-bs-toggle="tooltip" href="https://gestgo.github.io/docs/overview/controllers/"&gt;Controllers&lt;/a&gt;, and middleware in &lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/overview/middleware/'&gt;&lt;p&gt;OVERVIEW&lt;/p&gt;</description></item><item><title>File storage</title><link>https://gestgo.github.io/docs/techniques/file-storage/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/file-storage/</guid><description>&lt;p&gt;Uploads, exports and pictures need a place to live. The &lt;code&gt;storage&lt;/code&gt; package has one small interface for a directory on disk and for S3, so you can develop with one and deploy with the other.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="4edbf26" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/technique/storage@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="using-the-storage"&gt;Using the storage &lt;a href="#using-the-storage" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Provide the implementation as a &lt;code&gt;storage.Storage&lt;/code&gt;, and inject it where it is needed:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;internal/avatar/module.go&lt;/div&gt;
+ &lt;pre id="6b801f9" class="language-go "&gt;
+ &lt;code&gt;var StorageModule = gest.NewModule(&amp;#34;storage&amp;#34;,
+	gest.Providers(gest.As[storage.Storage](func(lc fx.Lifecycle) (*storage.Local, error) {
+		local, err := storage.NewLocal(&amp;#34;./uploads&amp;#34;)
+		if err != nil {
+			return nil, err
+		}
+		lc.Append(fx.StopHook(local.Close))
+		return local, nil
+	})),
+	gest.Exports[storage.Storage](),
+)
+
+func (s *Avatars) Save(ctx context.Context, userID string, image io.Reader) error {
+	return s.files.Save(ctx, &amp;#34;avatars/&amp;#34;&amp;#43;userID&amp;#43;&amp;#34;.png&amp;#34;, image)
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Method&lt;/th&gt;
+ &lt;th&gt;Notes&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Save(ctx, name, reader)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Replaces an existing file&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Open(ctx, name)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;The error of a missing file matches &lt;code&gt;fs.ErrNotExist&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Delete(ctx, name)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Deleting a missing file is not an error&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="on-disk"&gt;On disk &lt;a href="#on-disk" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Names cannot lead out of the directory, not even through symbolic links. A file appears only once it has been written completely.&lt;/p&gt;</description></item><item><title>Internationalization</title><link>https://gestgo.github.io/docs/techniques/internationalization/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/internationalization/</guid><description>&lt;p&gt;Internationalization shows each user the texts of their own language. The &lt;code&gt;i18n&lt;/code&gt; package keeps them in one JSON file per language, and knows the plural rules of each.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="554a8f2" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/technique/i18n@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="translation-files"&gt;Translation files &lt;a href="#translation-files" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Each locale has one JSON file named after it, such as &lt;code&gt;locales/en.json&lt;/code&gt;:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="54adaf0" class="language-json "&gt;
+ &lt;code&gt;[
+ { &amp;#34;key&amp;#34;: &amp;#34;hello&amp;#34;, &amp;#34;trans&amp;#34;: &amp;#34;Hello {0}&amp;#34; },
+ { &amp;#34;key&amp;#34;: &amp;#34;days&amp;#34;, &amp;#34;trans&amp;#34;: &amp;#34;{0} day left&amp;#34;, &amp;#34;type&amp;#34;: &amp;#34;Cardinal&amp;#34;, &amp;#34;rule&amp;#34;: &amp;#34;One&amp;#34; },
+ { &amp;#34;key&amp;#34;: &amp;#34;days&amp;#34;, &amp;#34;trans&amp;#34;: &amp;#34;{0} days left&amp;#34;, &amp;#34;type&amp;#34;: &amp;#34;Cardinal&amp;#34;, &amp;#34;rule&amp;#34;: &amp;#34;Other&amp;#34; }
+]&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="set-up"&gt;Set-up &lt;a href="#set-up" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;internal/app/i18n.go&lt;/div&gt;
+ &lt;pre id="c041bf3" class="language-go "&gt;
+ &lt;code&gt;package app
+
+import (
+	&amp;#34;os&amp;#34;
+
+	&amp;#34;github.com/gestgo/gest/package/technique/i18n&amp;#34;
+	&amp;#34;github.com/go-playground/locales&amp;#34;
+	&amp;#34;github.com/go-playground/locales/en&amp;#34;
+	&amp;#34;github.com/go-playground/locales/vi&amp;#34;
+)
+
+var I18nModule = i18n.Module(i18n.Config{
+	Files: os.DirFS(&amp;#34;.&amp;#34;), // or an embed.FS
+	Dir: &amp;#34;locales&amp;#34;,
+	Locales: []locales.Translator{en.New(), vi.New()}, // the first is the fallback
+})&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;p&gt;A missing file, an unknown plural rule or a missing plural form stops the application.&lt;/p&gt;</description></item><item><title>Filtering</title><link>https://gestgo.github.io/docs/techniques/filtering/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/filtering/</guid><description>&lt;p&gt;Lists and tables in a user interface often need filters that the user puts together. The &lt;code&gt;query-builder&lt;/code&gt; package turns them into a database query, without letting clients reach fields they should not see.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="9ba1e2c" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/common/query-builder@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="filters"&gt;Filters &lt;a href="#filters" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Clients send conditions as JSON:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="0e2483c" class="language-json "&gt;
+ &lt;code&gt;{
+ &amp;#34;condition&amp;#34;: &amp;#34;and&amp;#34;,
+ &amp;#34;rules&amp;#34;: [
+ { &amp;#34;field&amp;#34;: &amp;#34;age&amp;#34;, &amp;#34;operator&amp;#34;: &amp;#34;&amp;gt;=&amp;#34;, &amp;#34;value&amp;#34;: 18 },
+ { &amp;#34;condition&amp;#34;: &amp;#34;or&amp;#34;, &amp;#34;rules&amp;#34;: [
+ { &amp;#34;field&amp;#34;: &amp;#34;name&amp;#34;, &amp;#34;operator&amp;#34;: &amp;#34;contains&amp;#34;, &amp;#34;value&amp;#34;: &amp;#34;an&amp;#34; },
+ { &amp;#34;field&amp;#34;: &amp;#34;city&amp;#34;, &amp;#34;operator&amp;#34;: &amp;#34;in&amp;#34;, &amp;#34;value&amp;#34;: [&amp;#34;Hanoi&amp;#34;, &amp;#34;Hue&amp;#34;] }
+ ] }
+ ]
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="allowing-fields"&gt;Allowing fields &lt;a href="#allowing-fields" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Clients can only use fields marked &lt;code&gt;filterable:&amp;quot;true&amp;quot;&lt;/code&gt;, by their JSON names:&lt;/p&gt;</description></item><item><title>Build information</title><link>https://gestgo.github.io/docs/techniques/build-info/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/build-info/</guid><description>&lt;p&gt;When something goes wrong in production, the first question is which version is running. The &lt;code&gt;version&lt;/code&gt; package answers it.&lt;/p&gt;
+&lt;h2 id="overview"&gt;Overview &lt;a href="#overview" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The &lt;code&gt;version&lt;/code&gt; package provides build metadata (version, commit, branch, extra) to your application at runtime. &lt;code&gt;Extra&lt;/code&gt; is &lt;strong&gt;generic&lt;/strong&gt; — you define your own typed struct and inject its fields via &lt;code&gt;ldflags&lt;/code&gt;, giving you full type safety with zero runtime JSON parsing.&lt;/p&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Source&lt;/th&gt;
+ &lt;th&gt;How&lt;/th&gt;
+ &lt;th&gt;When to use&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Framework vars&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;-X '...version.Version=1.2.3'&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Version, commit, branch, build time&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;App-defined vars&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;-X 'main.Env=prod'&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Your own typed metadata&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;Output example:&lt;/strong&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Overview on Gest</title><link>https://gestgo.github.io/docs/overview/</link><description>Recent content in Overview on Gest</description><generator>Hugo</generator><language>en-GB</language><lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://gestgo.github.io/docs/overview/index.xml" rel="self" type="application/rss+xml"/><item><title>First steps</title><link>https://gestgo.github.io/docs/overview/first-steps/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/first-steps/</guid><description>&lt;p&gt;In this set of articles, you will learn the core fundamentals of Gest. To get to know the building blocks, we will build one small application, a shop that takes orders, and add to it on every page.&lt;/p&gt;
+&lt;h2 id="prerequisites"&gt;Prerequisites &lt;a href="#prerequisites" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;You need &lt;strong&gt;Go 1.26&lt;/strong&gt; or later.&lt;/p&gt;
+&lt;h2 id="setup"&gt;Setup &lt;a href="#setup" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Install the CLI, and create a project:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="83dc841" class="language-bash "&gt;
+ &lt;code&gt;go install github.com/gestgo/gest/cmd/gest@v0.1.0-rc.2
+gest new github.com/me/shop
+cd shop&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;p&gt;The &lt;code&gt;shop&lt;/code&gt; directory now contains a few files:&lt;/p&gt;</description></item><item><title>Controllers</title><link>https://gestgo.github.io/docs/overview/controllers/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/controllers/</guid><description>&lt;p&gt;Controllers are responsible for handling incoming &lt;strong&gt;requests&lt;/strong&gt; and returning &lt;strong&gt;responses&lt;/strong&gt; to the client.&lt;/p&gt;
+&lt;p&gt;A controller groups the routes of one part of the application. The &lt;strong&gt;routing&lt;/strong&gt; mechanism decides which controller receives each request. A controller usually has several routes, and each one performs a different action.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C([Client]) --&amp;gt;|HTTP request| A[OrderController]
+ C --&amp;gt;|HTTP request| B[UserController]
+ C --&amp;gt;|HTTP request| D[...]
+&lt;/pre&gt;
+&lt;h2 id="routing"&gt;Routing &lt;a href="#routing" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A controller is a struct that embeds &lt;code&gt;gest.Controller&lt;/code&gt;. The &lt;code&gt;path&lt;/code&gt; tag is the prefix of all its routes. Each exported method without parameters that returns a &lt;code&gt;gest.Route&lt;/code&gt; declares one route:&lt;/p&gt;</description></item><item><title>Providers</title><link>https://gestgo.github.io/docs/overview/providers/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/providers/</guid><description>&lt;p&gt;Providers are a core concept in Gest. Services, repositories, factories and clients can all be providers. The key idea is that a provider can be &lt;strong&gt;injected&lt;/strong&gt; as a dependency: objects say what they need, and Gest creates and connects them.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ A[OrderController] --&amp;gt; S[OrderService]
+ B[ReportController] --&amp;gt; S
+ S --&amp;gt; D[Database]
+&lt;/pre&gt;
+&lt;p&gt;Controllers should handle requests and delegate the complex work. That work belongs in providers.&lt;/p&gt;
+&lt;h2 id="services"&gt;Services &lt;a href="#services" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Let&amp;rsquo;s start with a simple &lt;code&gt;OrderService&lt;/code&gt;, which stores and returns orders. The controller will use it.&lt;/p&gt;</description></item><item><title>Modules</title><link>https://gestgo.github.io/docs/overview/modules/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/modules/</guid><description>&lt;p&gt;A module groups the controllers and providers of one feature. Every application has at least one, the &lt;strong&gt;root module&lt;/strong&gt;, which is where Gest starts to build the application.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart TD
+ App[app] --&amp;gt; Order[order]
+ App --&amp;gt; User[user]
+ Order --&amp;gt; Database[database]
+ User --&amp;gt; Database
+&lt;/pre&gt;
+&lt;p&gt;Small applications can live with the root module alone. For most, one module for each group of related capabilities keeps the code easy to find and to change.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;gest.NewModule&lt;/code&gt; takes a name and any of these options:&lt;/p&gt;</description></item><item><title>Middleware</title><link>https://gestgo.github.io/docs/overview/middleware/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/middleware/</guid><description>&lt;p&gt;Middleware runs &lt;strong&gt;before&lt;/strong&gt; Gest looks at a request. It belongs to the HTTP server, so it can change the request and the response, or end the request on its own.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C([Client]) --&amp;gt; M[Middleware] --&amp;gt; P[Gest pipeline] --&amp;gt; H[Handler]
+&lt;/pre&gt;
+&lt;p&gt;Gest does not add its own kind of middleware. The HTTP transport uses Echo, and accepts any &lt;strong&gt;Echo middleware&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2 id="applying-middleware"&gt;Applying middleware &lt;a href="#applying-middleware" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Pass it to &lt;code&gt;echo.Module&lt;/code&gt;. It then runs for every request, in the given order:&lt;/p&gt;</description></item><item><title>Exception filters</title><link>https://gestgo.github.io/docs/overview/exception-filters/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/exception-filters/</guid><description>&lt;p&gt;Gest has a built-in layer that handles every error your code does not handle itself. It turns the error into a response that suits the transport: a status and a JSON body for HTTP, a status code for gRPC, and so on.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C([Client]) --&amp;gt; P[Pipeline] --&amp;gt; H[Handler]
+ H -. error .-&amp;gt; F[Filter]
+ P -. error .-&amp;gt; F
+ F -. response .-&amp;gt; C
+&lt;/pre&gt;
+&lt;p&gt;An error that Gest does not recognise becomes an &amp;ldquo;internal error&amp;rdquo;. A panic is treated the same way:&lt;/p&gt;</description></item><item><title>Pipes</title><link>https://gestgo.github.io/docs/overview/pipes/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/pipes/</guid><description>&lt;p&gt;A pipe works on the input of a handler, just before the handler runs. Pipes have two typical uses:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;transformation&lt;/strong&gt;: change the input into the form you want&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;validation&lt;/strong&gt;: check the input, and refuse it if something is wrong&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C([Client]) --&amp;gt; D[Decode] --&amp;gt; P[Pipes] --&amp;gt; V[Validation] --&amp;gt; H[Handler]
+&lt;/pre&gt;
+&lt;p&gt;If one of these steps fails, the handler never runs, and the error goes to the &lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/overview/exception-filters/'&gt;&lt;p&gt;OVERVIEW&lt;/p&gt;&lt;strong&gt;Exception filters&lt;/strong&gt;&lt;br&gt;Turn errors into responses&lt;/a&gt;" data-bs-toggle="tooltip" href="https://gestgo.github.io/docs/overview/exception-filters/"&gt;exception layer&lt;/a&gt;. Inside a handler, you can therefore rely on the input.&lt;/p&gt;</description></item><item><title>Guards</title><link>https://gestgo.github.io/docs/overview/guards/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/guards/</guid><description>&lt;p&gt;A guard has a &lt;strong&gt;single responsibility&lt;/strong&gt;. It decides whether a request may reach the handler, depending on permissions, roles or other conditions. This is often called &lt;strong&gt;authorization&lt;/strong&gt;.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C([Client]) --&amp;gt; G{Guard}
+ G --&amp;gt;|true| H[Handler]
+ G --&amp;gt;|false| E[403 Forbidden]
+&lt;/pre&gt;
+&lt;p&gt;A guard knows which route is about to run, which middleware does not. It also works for every transport: the guard below protects an HTTP route, a gRPC method and an AI tool alike.&lt;/p&gt;</description></item><item><title>Interceptors</title><link>https://gestgo.github.io/docs/overview/interceptors/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/interceptors/</guid><description>&lt;p&gt;An interceptor wraps the handler. With it, you can:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;run extra logic before and after the handler&lt;/li&gt;
+&lt;li&gt;change the result, or the error&lt;/li&gt;
+&lt;li&gt;skip the handler completely, for example when the answer is cached&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C([Client]) --&amp;gt; I1[Interceptor: before] --&amp;gt; H[Handler] --&amp;gt; I2[Interceptor: after] --&amp;gt; C
+&lt;/pre&gt;
+&lt;h2 id="basics"&gt;Basics &lt;a href="#basics" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;An interceptor receives the execution context and &lt;code&gt;next&lt;/code&gt;. Calling &lt;code&gt;next()&lt;/code&gt; runs the rest of the pipeline and returns what the handler returned:&lt;/p&gt;</description></item></channel></rss>

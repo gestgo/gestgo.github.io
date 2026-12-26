@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Fundamentals on Gest</title><link>https://gestgo.github.io/docs/fundamentals/</link><description>Recent content in Fundamentals on Gest</description><generator>Hugo</generator><language>en-GB</language><lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://gestgo.github.io/docs/fundamentals/index.xml" rel="self" type="application/rss+xml"/><item><title>Custom providers</title><link>https://gestgo.github.io/docs/fundamentals/custom-providers/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/fundamentals/custom-providers/</guid><description>&lt;p&gt;&lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/overview/providers/'&gt;&lt;p&gt;OVERVIEW&lt;/p&gt;&lt;strong&gt;Providers&lt;/strong&gt;&lt;br&gt;Move logic into services and inject them&lt;/a&gt;" data-bs-toggle="tooltip" href="https://gestgo.github.io/docs/overview/providers/"&gt;Providers&lt;/a&gt; introduced the simplest case: a constructor that returns a pointer to a struct. This page covers the other cases.&lt;/p&gt;
+&lt;h2 id="di-fundamentals"&gt;DI fundamentals &lt;a href="#di-fundamentals" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Providers are found &lt;strong&gt;by type&lt;/strong&gt;. When a constructor asks for a &lt;code&gt;*OrderService&lt;/code&gt;, Gest looks for the one provider in reach that returns a &lt;code&gt;*OrderService&lt;/code&gt;. There are no names or injection tokens.&lt;/p&gt;
+&lt;p&gt;Two consequences follow:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Two providers of the same type in one application are an error. Give them different types instead, for example &lt;code&gt;type ReadDB struct{ *sql.DB }&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The order of registration does not matter.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="value-providers"&gt;Value providers &lt;a href="#value-providers" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;gest.Value&lt;/code&gt; provides something that already exists, such as settings:&lt;/p&gt;</description></item><item><title>Execution context</title><link>https://gestgo.github.io/docs/fundamentals/execution-context/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/fundamentals/execution-context/</guid><description>&lt;p&gt;A guard or an interceptor should work for HTTP, gRPC and messages alike. It therefore cannot depend on an HTTP request. Instead, it receives a &lt;code&gt;*gest.ExecutionContext&lt;/code&gt;, which describes the call in the same way for every transport.&lt;/p&gt;
+&lt;h2 id="the-executioncontext"&gt;The ExecutionContext &lt;a href="#the-executioncontext" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;It is a &lt;code&gt;context.Context&lt;/code&gt;, so you can pass it to a database or a client directly. It adds these methods:&lt;/p&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Method&lt;/th&gt;
+ &lt;th&gt;Returns&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Route()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;The route that is about to run&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Header(name)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;An HTTP header, gRPC metadata value or message header&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Principal()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;The authenticated caller, or nil&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;SetPrincipal(p)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Nothing. It stores the caller; call it in a guard&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;WithValue(key, value)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Nothing. It adds a value for later steps and the handler&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Raw()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;The transport&amp;rsquo;s own request, such as &lt;code&gt;echo.Context&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="the-current-user"&gt;The current user &lt;a href="#the-current-user" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A guard stores the user, as &lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/overview/guards/'&gt;&lt;p&gt;OVERVIEW&lt;/p&gt;</description></item><item><title>Lifecycle events</title><link>https://gestgo.github.io/docs/fundamentals/lifecycle-events/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/fundamentals/lifecycle-events/</guid><description>&lt;p&gt;An application goes through three phases: it starts, it runs, and it stops. Gest lets you run code at each of the points in between.&lt;/p&gt;
+&lt;h2 id="lifecycle-sequence"&gt;Lifecycle sequence &lt;a href="#lifecycle-sequence" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;pre class="mermaid"&gt;flowchart TD
+ A[Check modules and create providers] --&amp;gt; B[Start hooks: connect]
+ B --&amp;gt; C[Transports start: ports open]
+ C --&amp;gt; D([Running])
+ D --&amp;gt;|SIGINT, SIGTERM| E[BeforeShutdown]
+ E --&amp;gt; F[Shutdown delay: still serving]
+ F --&amp;gt; G[Transports stop: running handlers finish]
+ G --&amp;gt; H[Stop hooks: disconnect]
+&lt;/pre&gt;
+&lt;p&gt;If a step of the start-up fails, everything that was already started is stopped again, and &lt;code&gt;Run&lt;/code&gt; returns the error.&lt;/p&gt;</description></item><item><title>Testing</title><link>https://gestgo.github.io/docs/fundamentals/testing/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/fundamentals/testing/</guid><description>&lt;p&gt;Gest builds an application from constructors. A test can therefore build the same application, replace what it does not want, and call the rest.&lt;/p&gt;
+&lt;h2 id="unit-testing"&gt;Unit testing &lt;a href="#unit-testing" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A service is a plain struct. You can test it without Gest:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;internal/order/service_test.go&lt;/div&gt;
+ &lt;pre id="7af40ac" class="language-go "&gt;
+ &lt;code&gt;func TestService(t *testing.T) {
+	s := NewOrderService()
+	order, err := s.Create(t.Context(), CreateOrderDTO{Name: &amp;#34;tea&amp;#34;})
+	if err != nil || order.Name != &amp;#34;tea&amp;#34; {
+		t.Errorf(&amp;#34;order = %&amp;#43;v, %v&amp;#34;, order, err)
+	}
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="testing-routes"&gt;Testing routes &lt;a href="#testing-routes" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A unit test skips guards, pipes and validation. &lt;code&gt;gesttest&lt;/code&gt; runs them. &lt;code&gt;gesttest.New&lt;/code&gt; starts a module without opening any port, and &lt;code&gt;gesttest.Call&lt;/code&gt; runs one of its routes:&lt;/p&gt;</description></item><item><title>Custom transports</title><link>https://gestgo.github.io/docs/fundamentals/custom-transports/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/fundamentals/custom-transports/</guid><description>&lt;p&gt;Every way into an application is a &lt;strong&gt;transport&lt;/strong&gt;: HTTP, gRPC, a message broker, a schedule. The ones that come with Gest have no special rights. You can write your own in the same way.&lt;/p&gt;
+&lt;h2 id="the-interface"&gt;The interface &lt;a href="#the-interface" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="d8da420" class="language-go "&gt;
+ &lt;code&gt;type Transport interface {
+	Kinds() []gest.Kind
+	Mount(rt *gest.Runtime, routes []*gest.Route) error
+	Start(ctx context.Context) error
+	Stop(ctx context.Context) error
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Method&lt;/th&gt;
+ &lt;th&gt;Task&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Kinds&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Lists the kinds of route that this transport serves&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Mount&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Receives all routes of those kinds, once, before the start&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Start&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Returns when the transport is ready, or with an error&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Stop&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Takes no more work, and waits for running handlers&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="declaring-routes"&gt;Declaring routes &lt;a href="#declaring-routes" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A package that offers a transport also offers a function that creates its routes:&lt;/p&gt;</description></item></channel></rss>

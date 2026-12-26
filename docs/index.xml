@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Docs on Gest</title><link>https://gestgo.github.io/docs/</link><description>Recent content in Docs on Gest</description><generator>Hugo</generator><language>en-GB</language><lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://gestgo.github.io/docs/index.xml" rel="self" type="application/rss+xml"/><item><title>Introduction</title><link>https://gestgo.github.io/docs/introduction/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/introduction/</guid><description>&lt;p&gt;Gest is a framework for building server-side applications in Go. It brings the architecture of &lt;a href="https://nestjs.com/" rel="external" target="_blank"&gt;NestJS&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; to Go: modules, dependency injection, controllers, and one request pipeline of guards, interceptors, pipes and filters.&lt;/p&gt;</description></item><item><title>GraphQL</title><link>https://gestgo.github.io/docs/graphql/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/graphql/</guid><description>&lt;p&gt;&lt;a href="https://graphql.org/" rel="external" target="_blank"&gt;GraphQL&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; is a query language for APIs. A client asks for exactly the fields it needs, and receives them in one response.&lt;/p&gt;
+&lt;p&gt;NestJS offers a &amp;ldquo;code first&amp;rdquo; and a &amp;ldquo;schema first&amp;rdquo; approach. Gest is &lt;strong&gt;code first&lt;/strong&gt;: your Go types and routes define the schema.&lt;/p&gt;</description></item><item><title>WebSockets</title><link>https://gestgo.github.io/docs/websockets/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/websockets/</guid><description>&lt;p&gt;A WebSocket stays open, so the server can send something without being asked. In NestJS, a class that handles such messages is called a &lt;strong&gt;gateway&lt;/strong&gt;. Here it is, once more, a controller with routes.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="228cc36" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/extension/ws@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="gateways"&gt;Gateways &lt;a href="#gateways" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Each route handles one kind of message:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;internal/chat/controller.go&lt;/div&gt;
+ &lt;pre id="4686264" class="language-go "&gt;
+ &lt;code&gt;type SendDTO struct {
+	Room string `json:&amp;#34;room&amp;#34; validate:&amp;#34;required&amp;#34;`
+	Text string `json:&amp;#34;text&amp;#34; validate:&amp;#34;required,max=500&amp;#34;`
+}
+
+func (c *ChatController) Join() gest.Route {
+	return ws.On(&amp;#34;chat.join&amp;#34;, func(ctx context.Context, in JoinDTO) (gest.Empty, error) {
+		if socket, ok := ws.SocketFrom(ctx); ok {
+			socket.Join(in.Room)
+		}
+		return gest.Empty{}, nil
+	})
+}
+
+func (c *ChatController) Send() gest.Route {
+	return ws.On(&amp;#34;chat.send&amp;#34;, func(_ context.Context, in SendDTO) (gest.Empty, error) {
+		return gest.Empty{}, c.sockets.ToRoom(in.Room, &amp;#34;chat.message&amp;#34;, in.Text)
+	})
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;p&gt;&lt;code&gt;c.sockets&lt;/code&gt; is the &lt;code&gt;*ws.Server&lt;/code&gt;, which any module can inject. It also has &lt;code&gt;Broadcast&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>OpenAPI</title><link>https://gestgo.github.io/docs/openapi/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/openapi/</guid><description>&lt;p&gt;&lt;a href="https://www.openapis.org/" rel="external" target="_blank"&gt;OpenAPI&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; is a standard format for describing HTTP APIs. Gest derives the description from your routes and types, so it cannot fall behind the code.&lt;/p&gt;</description></item><item><title>MCP</title><link>https://gestgo.github.io/docs/mcp/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/mcp/</guid><description>&lt;p&gt;The &lt;a href="https://modelcontextprotocol.io/" rel="external" target="_blank"&gt;Model Context Protocol&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; lets AI agents such as Claude use tools. With one more route, a method of your service becomes such a tool, behind the same guards and validation as the rest of your API.&lt;/p&gt;</description></item><item><title>CLI</title><link>https://gestgo.github.io/docs/cli/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/cli/</guid><description>&lt;p&gt;The Gest CLI creates projects, and adds modules, controllers and other parts to them. It follows the same structure as the examples in this documentation.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="61e537a" class="language-bash "&gt;
+ &lt;code&gt;go install github.com/gestgo/gest/cmd/gest@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;p&gt;Run &lt;code&gt;gest help&lt;/code&gt; to see all commands.&lt;/p&gt;
+&lt;h2 id="gest-new"&gt;gest new &lt;a href="#gest-new" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Creates a project:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="c19235c" class="language-bash "&gt;
+ &lt;code&gt;gest new &amp;lt;module-path&amp;gt; [--dir DIR] [--local DIR] [--skip-tidy]&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Option&lt;/th&gt;
+ &lt;th&gt;Meaning&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;--dir DIR&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Where to create the project. The default is the last part of the module path&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;--local DIR&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Use the Gest modules in this clone of the repository instead of published ones&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;--skip-tidy&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Do not run &lt;code&gt;go mod tidy&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The directory must be empty or not exist yet.&lt;/p&gt;</description></item><item><title>Coming from NestJS</title><link>https://gestgo.github.io/docs/from-nestjs/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/from-nestjs/</guid><description>&lt;p&gt;If you know NestJS, you know most of Gest. This page shows where each concept went, and what is different.&lt;/p&gt;
+&lt;h2 id="at-a-glance"&gt;At a glance &lt;a href="#at-a-glance" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;NestJS&lt;/th&gt;
+ &lt;th&gt;Gest&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Module({imports, providers, controllers, exports})&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest.NewModule(name, gest.Imports, gest.Providers, gest.Controllers, gest.Exports)&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Global()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest.Global()&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Injectable()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;nothing: any constructor function is a provider&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Controller('/users')&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;a struct that embeds &lt;code&gt;gest.Controller&lt;/code&gt; with a &lt;code&gt;path&lt;/code&gt; tag&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Get()&lt;/code&gt;, &lt;code&gt;@Post()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest.Get&lt;/code&gt;, &lt;code&gt;gest.Post&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Body()&lt;/code&gt;, &lt;code&gt;@Param()&lt;/code&gt;, &lt;code&gt;@Query()&lt;/code&gt;, &lt;code&gt;@Headers()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;the struct tags &lt;code&gt;json&lt;/code&gt;, &lt;code&gt;param&lt;/code&gt;, &lt;code&gt;query&lt;/code&gt;, &lt;code&gt;header&lt;/code&gt; on one input&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;ValidationPipe&lt;/code&gt;, class-validator&lt;/td&gt;
+ &lt;td&gt;built in, with &lt;code&gt;validate&lt;/code&gt; tags&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@HttpCode(200)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;.With(gest.Status(200))&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@UseGuards()&lt;/code&gt;, &lt;code&gt;@UseInterceptors()&lt;/code&gt;, &lt;code&gt;@UsePipes()&lt;/code&gt;, &lt;code&gt;@UseFilters()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;.Guards()&lt;/code&gt;, &lt;code&gt;.Interceptors()&lt;/code&gt;, &lt;code&gt;.Pipes()&lt;/code&gt;, &lt;code&gt;.Filters()&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;APP_GUARD&lt;/code&gt; and similar tokens&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest.WithGlobal(...)&lt;/code&gt; or &lt;code&gt;gest.Enhancers(...)&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@SetMetadata()&lt;/code&gt;, &lt;code&gt;Reflector&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest.Meta(key, value)&lt;/code&gt;, &lt;code&gt;Route.Value(key)&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;request.user&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;ExecutionContext.SetPrincipal&lt;/code&gt;, &lt;code&gt;gest.PrincipalFrom[T](ctx)&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;NotFoundException&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest.NotFound(&amp;quot;…&amp;quot;)&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;BeforeApplicationShutdown&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;BeforeShutdown(ctx)&lt;/code&gt; on a controller&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@GrpcMethod()&lt;/code&gt;, &lt;code&gt;@GrpcStreamMethod()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;grpc.Unary&lt;/code&gt;, &lt;code&gt;grpc.ServerStream&lt;/code&gt;, &lt;code&gt;grpc.ClientStream&lt;/code&gt;, &lt;code&gt;grpc.BidiStream&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@MessagePattern()&lt;/code&gt;, &lt;code&gt;@EventPattern()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;msg.Request&lt;/code&gt;, &lt;code&gt;msg.Event&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;ClientProxy.send()&lt;/code&gt;, &lt;code&gt;.emit()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;msg.Send&lt;/code&gt;, &lt;code&gt;Client.Emit&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@OnEvent()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;event.On&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Cron()&lt;/code&gt;, &lt;code&gt;@Interval()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;schedule.Cron&lt;/code&gt;, &lt;code&gt;schedule.Every&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Processor()&lt;/code&gt; of BullMQ&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;queue.Process&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@SubscribeMessage()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;ws.On&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Query()&lt;/code&gt;, &lt;code&gt;@Mutation()&lt;/code&gt;, &lt;code&gt;@ResolveField()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;graphql.Query&lt;/code&gt;, &lt;code&gt;graphql.Mutation&lt;/code&gt;, &lt;code&gt;graphql.Field&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@CommandHandler()&lt;/code&gt;, &lt;code&gt;@QueryHandler()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;cqrs.OnCommand&lt;/code&gt;, &lt;code&gt;cqrs.OnQuery&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@nestjs/swagger&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;openapi.Module&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@nestjs/terminus&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;health.Module&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Test.createTestingModule()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gesttest.New&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;nest new&lt;/code&gt;, &lt;code&gt;nest generate&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest new&lt;/code&gt;, &lt;code&gt;gest generate&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="a-controller-side-by-side"&gt;A controller, side by side &lt;a href="#a-controller-side-by-side" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;user.controller.ts&lt;/div&gt;
+ &lt;pre id="1f65ad1" class="language-typescript "&gt;
+ &lt;code&gt;@Controller(&amp;#39;users&amp;#39;)
+export class UserController {
+ constructor(private readonly users: UserService) {}
+
+ @Post()
+ @UseGuards(AuthGuard)
+ create(@Body() dto: CreateUserDto) {
+ return this.users.create(dto);
+ }
+
+ @Get(&amp;#39;:id&amp;#39;)
+ findOne(@Param(&amp;#39;id&amp;#39;) id: string) {
+ return this.users.findOne(id);
+ }
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;user_controller.go&lt;/div&gt;
+ &lt;pre id="d25c70d" class="language-go "&gt;
+ &lt;code&gt;type UserController struct {
+	gest.Controller `path:&amp;#34;/users&amp;#34;`
+	users *UserService
+}
+
+func NewUserController(users *UserService) *UserController {
+	return &amp;amp;UserController{users: users}
+}
+
+func (c *UserController) Create() gest.Route {
+	return gest.Post(&amp;#34;&amp;#34;, c.users.Create).Guards(AuthGuard)
+}
+
+func (c *UserController) FindOne() gest.Route {
+	return gest.Get(&amp;#34;/{id}&amp;#34;, c.users.FindOne)
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="what-is-different"&gt;What is different &lt;a href="#what-is-different" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Methods return routes, they do not handle requests.&lt;/strong&gt; Gest calls each method once at start-up and registers what it returns. Go has no decorators, so the route and its guards are part of that value.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Handlers take one input.&lt;/strong&gt; Instead of a parameter per decorator, one struct names the source of each field with tags.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Providers are found by type.&lt;/strong&gt; There are no injection tokens. To inject an interface, wrap the constructor: &lt;code&gt;gest.As[Mailer](NewSMTPMailer)&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Everything is a singleton.&lt;/strong&gt; There are no request-scoped providers; request data travels in &lt;code&gt;context.Context&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Middleware belongs to the transport.&lt;/strong&gt; Pass Echo middleware in &lt;code&gt;echo.Config.Middleware&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Results are not streams.&lt;/strong&gt; There is no RxJS. An interceptor calls &lt;code&gt;next()&lt;/code&gt; and receives the result.&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>

@@ -1,0 +1,1130 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Gest</title><link>https://gestgo.github.io/</link><description>Recent content on Gest</description><generator>Hugo</generator><language>en-GB</language><lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://gestgo.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>Introduction</title><link>https://gestgo.github.io/docs/introduction/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/introduction/</guid><description>&lt;p&gt;Gest is a framework for building server-side applications in Go. It brings the architecture of &lt;a href="https://nestjs.com/" rel="external" target="_blank"&gt;NestJS&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; to Go: modules, dependency injection, controllers, and one request pipeline of guards, interceptors, pipes and filters.&lt;/p&gt;</description></item><item><title>First steps</title><link>https://gestgo.github.io/docs/overview/first-steps/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/first-steps/</guid><description>&lt;p&gt;In this set of articles, you will learn the core fundamentals of Gest. To get to know the building blocks, we will build one small application, a shop that takes orders, and add to it on every page.&lt;/p&gt;
+&lt;h2 id="prerequisites"&gt;Prerequisites &lt;a href="#prerequisites" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;You need &lt;strong&gt;Go 1.26&lt;/strong&gt; or later.&lt;/p&gt;
+&lt;h2 id="setup"&gt;Setup &lt;a href="#setup" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Install the CLI, and create a project:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="83dc841" class="language-bash "&gt;
+ &lt;code&gt;go install github.com/gestgo/gest/cmd/gest@v0.1.0-rc.2
+gest new github.com/me/shop
+cd shop&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;p&gt;The &lt;code&gt;shop&lt;/code&gt; directory now contains a few files:&lt;/p&gt;</description></item><item><title>Controllers</title><link>https://gestgo.github.io/docs/overview/controllers/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/controllers/</guid><description>&lt;p&gt;Controllers are responsible for handling incoming &lt;strong&gt;requests&lt;/strong&gt; and returning &lt;strong&gt;responses&lt;/strong&gt; to the client.&lt;/p&gt;
+&lt;p&gt;A controller groups the routes of one part of the application. The &lt;strong&gt;routing&lt;/strong&gt; mechanism decides which controller receives each request. A controller usually has several routes, and each one performs a different action.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C([Client]) --&amp;gt;|HTTP request| A[OrderController]
+ C --&amp;gt;|HTTP request| B[UserController]
+ C --&amp;gt;|HTTP request| D[...]
+&lt;/pre&gt;
+&lt;h2 id="routing"&gt;Routing &lt;a href="#routing" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A controller is a struct that embeds &lt;code&gt;gest.Controller&lt;/code&gt;. The &lt;code&gt;path&lt;/code&gt; tag is the prefix of all its routes. Each exported method without parameters that returns a &lt;code&gt;gest.Route&lt;/code&gt; declares one route:&lt;/p&gt;</description></item><item><title>Providers</title><link>https://gestgo.github.io/docs/overview/providers/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/providers/</guid><description>&lt;p&gt;Providers are a core concept in Gest. Services, repositories, factories and clients can all be providers. The key idea is that a provider can be &lt;strong&gt;injected&lt;/strong&gt; as a dependency: objects say what they need, and Gest creates and connects them.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ A[OrderController] --&amp;gt; S[OrderService]
+ B[ReportController] --&amp;gt; S
+ S --&amp;gt; D[Database]
+&lt;/pre&gt;
+&lt;p&gt;Controllers should handle requests and delegate the complex work. That work belongs in providers.&lt;/p&gt;
+&lt;h2 id="services"&gt;Services &lt;a href="#services" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Let&amp;rsquo;s start with a simple &lt;code&gt;OrderService&lt;/code&gt;, which stores and returns orders. The controller will use it.&lt;/p&gt;</description></item><item><title>Modules</title><link>https://gestgo.github.io/docs/overview/modules/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/modules/</guid><description>&lt;p&gt;A module groups the controllers and providers of one feature. Every application has at least one, the &lt;strong&gt;root module&lt;/strong&gt;, which is where Gest starts to build the application.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart TD
+ App[app] --&amp;gt; Order[order]
+ App --&amp;gt; User[user]
+ Order --&amp;gt; Database[database]
+ User --&amp;gt; Database
+&lt;/pre&gt;
+&lt;p&gt;Small applications can live with the root module alone. For most, one module for each group of related capabilities keeps the code easy to find and to change.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;gest.NewModule&lt;/code&gt; takes a name and any of these options:&lt;/p&gt;</description></item><item><title>Middleware</title><link>https://gestgo.github.io/docs/overview/middleware/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/middleware/</guid><description>&lt;p&gt;Middleware runs &lt;strong&gt;before&lt;/strong&gt; Gest looks at a request. It belongs to the HTTP server, so it can change the request and the response, or end the request on its own.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C([Client]) --&amp;gt; M[Middleware] --&amp;gt; P[Gest pipeline] --&amp;gt; H[Handler]
+&lt;/pre&gt;
+&lt;p&gt;Gest does not add its own kind of middleware. The HTTP transport uses Echo, and accepts any &lt;strong&gt;Echo middleware&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2 id="applying-middleware"&gt;Applying middleware &lt;a href="#applying-middleware" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Pass it to &lt;code&gt;echo.Module&lt;/code&gt;. It then runs for every request, in the given order:&lt;/p&gt;</description></item><item><title>Exception filters</title><link>https://gestgo.github.io/docs/overview/exception-filters/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/exception-filters/</guid><description>&lt;p&gt;Gest has a built-in layer that handles every error your code does not handle itself. It turns the error into a response that suits the transport: a status and a JSON body for HTTP, a status code for gRPC, and so on.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C([Client]) --&amp;gt; P[Pipeline] --&amp;gt; H[Handler]
+ H -. error .-&amp;gt; F[Filter]
+ P -. error .-&amp;gt; F
+ F -. response .-&amp;gt; C
+&lt;/pre&gt;
+&lt;p&gt;An error that Gest does not recognise becomes an &amp;ldquo;internal error&amp;rdquo;. A panic is treated the same way:&lt;/p&gt;</description></item><item><title>Pipes</title><link>https://gestgo.github.io/docs/overview/pipes/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/pipes/</guid><description>&lt;p&gt;A pipe works on the input of a handler, just before the handler runs. Pipes have two typical uses:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;transformation&lt;/strong&gt;: change the input into the form you want&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;validation&lt;/strong&gt;: check the input, and refuse it if something is wrong&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C([Client]) --&amp;gt; D[Decode] --&amp;gt; P[Pipes] --&amp;gt; V[Validation] --&amp;gt; H[Handler]
+&lt;/pre&gt;
+&lt;p&gt;If one of these steps fails, the handler never runs, and the error goes to the &lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/overview/exception-filters/'&gt;&lt;p&gt;OVERVIEW&lt;/p&gt;&lt;strong&gt;Exception filters&lt;/strong&gt;&lt;br&gt;Turn errors into responses&lt;/a&gt;" data-bs-toggle="tooltip" href="https://gestgo.github.io/docs/overview/exception-filters/"&gt;exception layer&lt;/a&gt;. Inside a handler, you can therefore rely on the input.&lt;/p&gt;</description></item><item><title>Guards</title><link>https://gestgo.github.io/docs/overview/guards/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/guards/</guid><description>&lt;p&gt;A guard has a &lt;strong&gt;single responsibility&lt;/strong&gt;. It decides whether a request may reach the handler, depending on permissions, roles or other conditions. This is often called &lt;strong&gt;authorization&lt;/strong&gt;.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C([Client]) --&amp;gt; G{Guard}
+ G --&amp;gt;|true| H[Handler]
+ G --&amp;gt;|false| E[403 Forbidden]
+&lt;/pre&gt;
+&lt;p&gt;A guard knows which route is about to run, which middleware does not. It also works for every transport: the guard below protects an HTTP route, a gRPC method and an AI tool alike.&lt;/p&gt;</description></item><item><title>Interceptors</title><link>https://gestgo.github.io/docs/overview/interceptors/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/overview/interceptors/</guid><description>&lt;p&gt;An interceptor wraps the handler. With it, you can:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;run extra logic before and after the handler&lt;/li&gt;
+&lt;li&gt;change the result, or the error&lt;/li&gt;
+&lt;li&gt;skip the handler completely, for example when the answer is cached&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C([Client]) --&amp;gt; I1[Interceptor: before] --&amp;gt; H[Handler] --&amp;gt; I2[Interceptor: after] --&amp;gt; C
+&lt;/pre&gt;
+&lt;h2 id="basics"&gt;Basics &lt;a href="#basics" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;An interceptor receives the execution context and &lt;code&gt;next&lt;/code&gt;. Calling &lt;code&gt;next()&lt;/code&gt; runs the rest of the pipeline and returns what the handler returned:&lt;/p&gt;</description></item><item><title>Custom providers</title><link>https://gestgo.github.io/docs/fundamentals/custom-providers/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/fundamentals/custom-providers/</guid><description>&lt;p&gt;&lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/overview/providers/'&gt;&lt;p&gt;OVERVIEW&lt;/p&gt;&lt;strong&gt;Providers&lt;/strong&gt;&lt;br&gt;Move logic into services and inject them&lt;/a&gt;" data-bs-toggle="tooltip" href="https://gestgo.github.io/docs/overview/providers/"&gt;Providers&lt;/a&gt; introduced the simplest case: a constructor that returns a pointer to a struct. This page covers the other cases.&lt;/p&gt;
+&lt;h2 id="di-fundamentals"&gt;DI fundamentals &lt;a href="#di-fundamentals" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Providers are found &lt;strong&gt;by type&lt;/strong&gt;. When a constructor asks for a &lt;code&gt;*OrderService&lt;/code&gt;, Gest looks for the one provider in reach that returns a &lt;code&gt;*OrderService&lt;/code&gt;. There are no names or injection tokens.&lt;/p&gt;
+&lt;p&gt;Two consequences follow:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Two providers of the same type in one application are an error. Give them different types instead, for example &lt;code&gt;type ReadDB struct{ *sql.DB }&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The order of registration does not matter.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="value-providers"&gt;Value providers &lt;a href="#value-providers" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;gest.Value&lt;/code&gt; provides something that already exists, such as settings:&lt;/p&gt;</description></item><item><title>Execution context</title><link>https://gestgo.github.io/docs/fundamentals/execution-context/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/fundamentals/execution-context/</guid><description>&lt;p&gt;A guard or an interceptor should work for HTTP, gRPC and messages alike. It therefore cannot depend on an HTTP request. Instead, it receives a &lt;code&gt;*gest.ExecutionContext&lt;/code&gt;, which describes the call in the same way for every transport.&lt;/p&gt;
+&lt;h2 id="the-executioncontext"&gt;The ExecutionContext &lt;a href="#the-executioncontext" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;It is a &lt;code&gt;context.Context&lt;/code&gt;, so you can pass it to a database or a client directly. It adds these methods:&lt;/p&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Method&lt;/th&gt;
+ &lt;th&gt;Returns&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Route()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;The route that is about to run&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Header(name)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;An HTTP header, gRPC metadata value or message header&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Principal()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;The authenticated caller, or nil&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;SetPrincipal(p)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Nothing. It stores the caller; call it in a guard&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;WithValue(key, value)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Nothing. It adds a value for later steps and the handler&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Raw()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;The transport&amp;rsquo;s own request, such as &lt;code&gt;echo.Context&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="the-current-user"&gt;The current user &lt;a href="#the-current-user" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A guard stores the user, as &lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/overview/guards/'&gt;&lt;p&gt;OVERVIEW&lt;/p&gt;</description></item><item><title>Lifecycle events</title><link>https://gestgo.github.io/docs/fundamentals/lifecycle-events/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/fundamentals/lifecycle-events/</guid><description>&lt;p&gt;An application goes through three phases: it starts, it runs, and it stops. Gest lets you run code at each of the points in between.&lt;/p&gt;
+&lt;h2 id="lifecycle-sequence"&gt;Lifecycle sequence &lt;a href="#lifecycle-sequence" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;pre class="mermaid"&gt;flowchart TD
+ A[Check modules and create providers] --&amp;gt; B[Start hooks: connect]
+ B --&amp;gt; C[Transports start: ports open]
+ C --&amp;gt; D([Running])
+ D --&amp;gt;|SIGINT, SIGTERM| E[BeforeShutdown]
+ E --&amp;gt; F[Shutdown delay: still serving]
+ F --&amp;gt; G[Transports stop: running handlers finish]
+ G --&amp;gt; H[Stop hooks: disconnect]
+&lt;/pre&gt;
+&lt;p&gt;If a step of the start-up fails, everything that was already started is stopped again, and &lt;code&gt;Run&lt;/code&gt; returns the error.&lt;/p&gt;</description></item><item><title>Testing</title><link>https://gestgo.github.io/docs/fundamentals/testing/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/fundamentals/testing/</guid><description>&lt;p&gt;Gest builds an application from constructors. A test can therefore build the same application, replace what it does not want, and call the rest.&lt;/p&gt;
+&lt;h2 id="unit-testing"&gt;Unit testing &lt;a href="#unit-testing" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A service is a plain struct. You can test it without Gest:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;internal/order/service_test.go&lt;/div&gt;
+ &lt;pre id="7af40ac" class="language-go "&gt;
+ &lt;code&gt;func TestService(t *testing.T) {
+	s := NewOrderService()
+	order, err := s.Create(t.Context(), CreateOrderDTO{Name: &amp;#34;tea&amp;#34;})
+	if err != nil || order.Name != &amp;#34;tea&amp;#34; {
+		t.Errorf(&amp;#34;order = %&amp;#43;v, %v&amp;#34;, order, err)
+	}
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="testing-routes"&gt;Testing routes &lt;a href="#testing-routes" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A unit test skips guards, pipes and validation. &lt;code&gt;gesttest&lt;/code&gt; runs them. &lt;code&gt;gesttest.New&lt;/code&gt; starts a module without opening any port, and &lt;code&gt;gesttest.Call&lt;/code&gt; runs one of its routes:&lt;/p&gt;</description></item><item><title>Custom transports</title><link>https://gestgo.github.io/docs/fundamentals/custom-transports/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/fundamentals/custom-transports/</guid><description>&lt;p&gt;Every way into an application is a &lt;strong&gt;transport&lt;/strong&gt;: HTTP, gRPC, a message broker, a schedule. The ones that come with Gest have no special rights. You can write your own in the same way.&lt;/p&gt;
+&lt;h2 id="the-interface"&gt;The interface &lt;a href="#the-interface" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="d8da420" class="language-go "&gt;
+ &lt;code&gt;type Transport interface {
+	Kinds() []gest.Kind
+	Mount(rt *gest.Runtime, routes []*gest.Route) error
+	Start(ctx context.Context) error
+	Stop(ctx context.Context) error
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Method&lt;/th&gt;
+ &lt;th&gt;Task&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Kinds&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Lists the kinds of route that this transport serves&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Mount&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Receives all routes of those kinds, once, before the start&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Start&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Returns when the transport is ready, or with an error&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Stop&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Takes no more work, and waits for running handlers&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="declaring-routes"&gt;Declaring routes &lt;a href="#declaring-routes" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A package that offers a transport also offers a function that creates its routes:&lt;/p&gt;</description></item><item><title>Configuration</title><link>https://gestgo.github.io/docs/techniques/configuration/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/configuration/</guid><description>&lt;p&gt;Applications run in different &lt;strong&gt;environments&lt;/strong&gt;, and each one needs its own settings: another database, another port, other credentials. The &lt;code&gt;config&lt;/code&gt; package loads them into a struct of yours, from files, environment variables and flags, and checks them before the application starts.&lt;/p&gt;
+&lt;h2 id="overview"&gt;Overview &lt;a href="#overview" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The &lt;code&gt;config&lt;/code&gt; package provides a type-safe, generic configuration system that can load and merge settings from multiple sources: files, environment variables, and command-line flags.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Key features:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Generic &amp;amp; type-safe&lt;/strong&gt; — define your config as a plain Go struct&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Multi-source&lt;/strong&gt; — combine file, env, and flag loaders in any order&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Priority-based merging&lt;/strong&gt; — loaders listed last have the highest priority&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Custom merge strategies&lt;/strong&gt; — deep merge (default) or shallow merge&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Validation&lt;/strong&gt; — validate config after loading&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="e8ce79a" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/common/config@v0.1.0-rc.2
+go get github.com/gestgo/gest/package/common/config/loader@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="quick-start"&gt;Quick Start &lt;a href="#quick-start" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="8cb6367" class="language-go "&gt;
+ &lt;code&gt;package main
+
+import (
+ &amp;#34;fmt&amp;#34;
+ &amp;#34;log&amp;#34;
+
+ &amp;#34;github.com/gestgo/gest/package/common/config&amp;#34;
+ &amp;#34;github.com/gestgo/gest/package/common/config/loader&amp;#34;
+)
+
+type AppConfig struct {
+ Server struct {
+ Host string `mapstructure:&amp;#34;host&amp;#34;`
+ Port int `mapstructure:&amp;#34;port&amp;#34;`
+ } `mapstructure:&amp;#34;server&amp;#34;`
+ Database struct {
+ DSN string `mapstructure:&amp;#34;dsn&amp;#34;`
+ } `mapstructure:&amp;#34;database&amp;#34;`
+}
+
+func main() {
+ cfg := config.New[AppConfig](
+ loader.NewFileLoader(&amp;#34;config.yaml&amp;#34;, &amp;#34;yaml&amp;#34;), // lowest priority
+ loader.NewEnvLoader(&amp;#34;APP&amp;#34;), // highest priority
+ )
+
+ if err := cfg.Load(); err != nil {
+ log.Fatal(err)
+ }
+
+ appCfg := cfg.Get()
+ fmt.Printf(&amp;#34;Server: %s:%d\n&amp;#34;, appCfg.Server.Host, appCfg.Server.Port)
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="defining-your-config-struct"&gt;Defining Your Config Struct &lt;a href="#defining-your-config-struct" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Use &lt;code&gt;mapstructure&lt;/code&gt; tags to map config keys to struct fields:&lt;/p&gt;</description></item><item><title>Database</title><link>https://gestgo.github.io/docs/techniques/database/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/database/</guid><description>&lt;p&gt;Gest does not care which database you use. A connection is a &lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/fundamentals/custom-providers/'&gt;&lt;p&gt;FUNDAMENTALS&lt;/p&gt;&lt;strong&gt;Custom providers&lt;/strong&gt;&lt;br&gt;Inject values, interfaces and connections&lt;/a&gt;" data-bs-toggle="tooltip" href="https://gestgo.github.io/docs/fundamentals/custom-providers/"&gt;provider&lt;/a&gt; like any other, so every Go library works.&lt;/p&gt;
+&lt;p&gt;For the two most common cases there is a &lt;strong&gt;repository&lt;/strong&gt;: a small, generic interface for storing and finding records. It works the same for SQL databases, through &lt;a href="https://gorm.io/" rel="external" target="_blank"&gt;GORM&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt;, and for MongoDB.&lt;/p&gt;</description></item><item><title>Caching</title><link>https://gestgo.github.io/docs/techniques/caching/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/caching/</guid><description>&lt;p&gt;Caching is a simple way to improve performance. Results that are expensive to compute are kept for a while in a place that is fast to read.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="8092c2c" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/technique/cache@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="using-the-cache"&gt;Using the cache &lt;a href="#using-the-cache" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A &lt;code&gt;cache.Cache&lt;/code&gt; holds values of one type. &lt;code&gt;GetOrLoad&lt;/code&gt; returns the stored value, or calls your function and stores its result:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;internal/product/service.go&lt;/div&gt;
+ &lt;pre id="abc33f0" class="language-go "&gt;
+ &lt;code&gt;type Products struct{ cache *cache.Cache[Product] }
+
+func NewProducts(client *redis.Client) *Products {
+	return &amp;amp;Products{cache: cache.New[Product](cache.NewRedis(client, &amp;#34;shop:&amp;#34;))}
+}
+
+func (p *Products) Find(ctx context.Context, id string) (Product, error) {
+	return p.cache.GetOrLoad(ctx, &amp;#34;product:&amp;#34;&amp;#43;id, 5*time.Minute, func(ctx context.Context) (Product, error) {
+		return p.load(ctx, id)
+	})
+}
+
+func (p *Products) Changed(ctx context.Context, id string) error {
+	return p.cache.Delete(ctx, &amp;#34;product:&amp;#34;&amp;#43;id)
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;p&gt;&lt;code&gt;GetOrLoad&lt;/code&gt; loads a missing value once, even when many requests in the process ask for it at the same time. Errors are not cached. If Redis is down, the value is loaded as if it were missing.&lt;/p&gt;</description></item><item><title>Task scheduling</title><link>https://gestgo.github.io/docs/techniques/task-scheduling/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/task-scheduling/</guid><description>&lt;p&gt;Task scheduling runs code at a fixed time, or again and again after an interval. On Linux, &lt;code&gt;cron&lt;/code&gt; does this for commands. The &lt;code&gt;schedule&lt;/code&gt; package does it for handlers, inside your application.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="166697a" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/extension/schedule@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="declarative-cron-jobs"&gt;Declarative cron jobs &lt;a href="#declarative-cron-jobs" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A schedule is a route. Instead of a path, it has a time:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;internal/report/controller.go&lt;/div&gt;
+ &lt;pre id="4dd0b44" class="language-go "&gt;
+ &lt;code&gt;func (c *ReportController) Daily() gest.Route {
+	return schedule.Cron(&amp;#34;0 2 * * *&amp;#34;, c.reports.Build)
+}
+
+func (c *ReportController) Refresh() gest.Route {
+	return schedule.Every(30*time.Second, func(ctx context.Context) error {
+		return c.reports.Refresh(ctx)
+	})
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;p&gt;The first route runs every night at two, the second one every thirty seconds.&lt;/p&gt;</description></item><item><title>Queues</title><link>https://gestgo.github.io/docs/techniques/queues/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/queues/</guid><description>&lt;p&gt;Queues solve two common problems. They move slow work out of a request, so the user does not wait for it. And they smooth out peaks: jobs wait until a worker has time.&lt;/p&gt;
+&lt;p&gt;A &lt;strong&gt;producer&lt;/strong&gt; adds jobs to a queue, and a &lt;strong&gt;consumer&lt;/strong&gt; processes them:&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ A[Producer: your API] --&amp;gt;|enqueue| R[(Redis)]
+ R --&amp;gt;|process| B[Consumer: a job route]
+ B -. retry .-&amp;gt; R
+&lt;/pre&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="7774a2b" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/extension/queue@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="set-up"&gt;Set-up &lt;a href="#set-up" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Jobs are stored in Redis and processed with &lt;a href="https://github.com/hibiken/asynq" rel="external" target="_blank"&gt;asynq&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt;:&lt;/p&gt;</description></item><item><title>Logger</title><link>https://gestgo.github.io/docs/techniques/logger/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/logger/</guid><description>&lt;p&gt;Gest writes its own messages through &lt;code&gt;log/slog&lt;/code&gt;, and any &lt;code&gt;*slog.Logger&lt;/code&gt; will do. The &lt;code&gt;log&lt;/code&gt; package is for applications that want &lt;a href="https://github.com/uber-go/zap" rel="external" target="_blank"&gt;Zap&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt;, with an interface that hides which library is in use.&lt;/p&gt;</description></item><item><title>Events</title><link>https://gestgo.github.io/docs/techniques/events/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/events/</guid><description>&lt;p&gt;Events let one part of an application react to another without a direct dependency. When an order is created, a mail should go out and a statistic should change, but the order service should know about neither.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ S[OrderService] --&amp;gt;|order.created| B{{Event bus}}
+ B --&amp;gt; M[MailController]
+ B --&amp;gt; T[StatisticsController]
+&lt;/pre&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="10cbca5" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/extension/event@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="dispatching-events"&gt;Dispatching events &lt;a href="#dispatching-events" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Inject the &lt;code&gt;*event.Bus&lt;/code&gt;, and emit an event with a name and a payload:&lt;/p&gt;</description></item><item><title>HTTP server</title><link>https://gestgo.github.io/docs/techniques/http-server/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/http-server/</guid><description>&lt;p&gt;The &lt;code&gt;echo&lt;/code&gt; package serves your HTTP routes with &lt;a href="https://echo.labstack.com/" rel="external" target="_blank"&gt;Echo&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt;. This page lists its settings. Routes are described in &lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/overview/controllers/'&gt;&lt;p&gt;OVERVIEW&lt;/p&gt;&lt;strong&gt;Controllers&lt;/strong&gt;&lt;br&gt;Handle incoming requests and return responses&lt;/a&gt;" data-bs-toggle="tooltip" href="https://gestgo.github.io/docs/overview/controllers/"&gt;Controllers&lt;/a&gt;, and middleware in &lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/overview/middleware/'&gt;&lt;p&gt;OVERVIEW&lt;/p&gt;</description></item><item><title>File storage</title><link>https://gestgo.github.io/docs/techniques/file-storage/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/file-storage/</guid><description>&lt;p&gt;Uploads, exports and pictures need a place to live. The &lt;code&gt;storage&lt;/code&gt; package has one small interface for a directory on disk and for S3, so you can develop with one and deploy with the other.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="4edbf26" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/technique/storage@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="using-the-storage"&gt;Using the storage &lt;a href="#using-the-storage" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Provide the implementation as a &lt;code&gt;storage.Storage&lt;/code&gt;, and inject it where it is needed:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;internal/avatar/module.go&lt;/div&gt;
+ &lt;pre id="6b801f9" class="language-go "&gt;
+ &lt;code&gt;var StorageModule = gest.NewModule(&amp;#34;storage&amp;#34;,
+	gest.Providers(gest.As[storage.Storage](func(lc fx.Lifecycle) (*storage.Local, error) {
+		local, err := storage.NewLocal(&amp;#34;./uploads&amp;#34;)
+		if err != nil {
+			return nil, err
+		}
+		lc.Append(fx.StopHook(local.Close))
+		return local, nil
+	})),
+	gest.Exports[storage.Storage](),
+)
+
+func (s *Avatars) Save(ctx context.Context, userID string, image io.Reader) error {
+	return s.files.Save(ctx, &amp;#34;avatars/&amp;#34;&amp;#43;userID&amp;#43;&amp;#34;.png&amp;#34;, image)
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Method&lt;/th&gt;
+ &lt;th&gt;Notes&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Save(ctx, name, reader)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Replaces an existing file&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Open(ctx, name)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;The error of a missing file matches &lt;code&gt;fs.ErrNotExist&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Delete(ctx, name)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Deleting a missing file is not an error&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="on-disk"&gt;On disk &lt;a href="#on-disk" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Names cannot lead out of the directory, not even through symbolic links. A file appears only once it has been written completely.&lt;/p&gt;</description></item><item><title>Internationalization</title><link>https://gestgo.github.io/docs/techniques/internationalization/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/internationalization/</guid><description>&lt;p&gt;Internationalization shows each user the texts of their own language. The &lt;code&gt;i18n&lt;/code&gt; package keeps them in one JSON file per language, and knows the plural rules of each.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="554a8f2" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/technique/i18n@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="translation-files"&gt;Translation files &lt;a href="#translation-files" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Each locale has one JSON file named after it, such as &lt;code&gt;locales/en.json&lt;/code&gt;:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="54adaf0" class="language-json "&gt;
+ &lt;code&gt;[
+ { &amp;#34;key&amp;#34;: &amp;#34;hello&amp;#34;, &amp;#34;trans&amp;#34;: &amp;#34;Hello {0}&amp;#34; },
+ { &amp;#34;key&amp;#34;: &amp;#34;days&amp;#34;, &amp;#34;trans&amp;#34;: &amp;#34;{0} day left&amp;#34;, &amp;#34;type&amp;#34;: &amp;#34;Cardinal&amp;#34;, &amp;#34;rule&amp;#34;: &amp;#34;One&amp;#34; },
+ { &amp;#34;key&amp;#34;: &amp;#34;days&amp;#34;, &amp;#34;trans&amp;#34;: &amp;#34;{0} days left&amp;#34;, &amp;#34;type&amp;#34;: &amp;#34;Cardinal&amp;#34;, &amp;#34;rule&amp;#34;: &amp;#34;Other&amp;#34; }
+]&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="set-up"&gt;Set-up &lt;a href="#set-up" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;internal/app/i18n.go&lt;/div&gt;
+ &lt;pre id="c041bf3" class="language-go "&gt;
+ &lt;code&gt;package app
+
+import (
+	&amp;#34;os&amp;#34;
+
+	&amp;#34;github.com/gestgo/gest/package/technique/i18n&amp;#34;
+	&amp;#34;github.com/go-playground/locales&amp;#34;
+	&amp;#34;github.com/go-playground/locales/en&amp;#34;
+	&amp;#34;github.com/go-playground/locales/vi&amp;#34;
+)
+
+var I18nModule = i18n.Module(i18n.Config{
+	Files: os.DirFS(&amp;#34;.&amp;#34;), // or an embed.FS
+	Dir: &amp;#34;locales&amp;#34;,
+	Locales: []locales.Translator{en.New(), vi.New()}, // the first is the fallback
+})&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;p&gt;A missing file, an unknown plural rule or a missing plural form stops the application.&lt;/p&gt;</description></item><item><title>Filtering</title><link>https://gestgo.github.io/docs/techniques/filtering/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/filtering/</guid><description>&lt;p&gt;Lists and tables in a user interface often need filters that the user puts together. The &lt;code&gt;query-builder&lt;/code&gt; package turns them into a database query, without letting clients reach fields they should not see.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="9ba1e2c" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/common/query-builder@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="filters"&gt;Filters &lt;a href="#filters" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Clients send conditions as JSON:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="0e2483c" class="language-json "&gt;
+ &lt;code&gt;{
+ &amp;#34;condition&amp;#34;: &amp;#34;and&amp;#34;,
+ &amp;#34;rules&amp;#34;: [
+ { &amp;#34;field&amp;#34;: &amp;#34;age&amp;#34;, &amp;#34;operator&amp;#34;: &amp;#34;&amp;gt;=&amp;#34;, &amp;#34;value&amp;#34;: 18 },
+ { &amp;#34;condition&amp;#34;: &amp;#34;or&amp;#34;, &amp;#34;rules&amp;#34;: [
+ { &amp;#34;field&amp;#34;: &amp;#34;name&amp;#34;, &amp;#34;operator&amp;#34;: &amp;#34;contains&amp;#34;, &amp;#34;value&amp;#34;: &amp;#34;an&amp;#34; },
+ { &amp;#34;field&amp;#34;: &amp;#34;city&amp;#34;, &amp;#34;operator&amp;#34;: &amp;#34;in&amp;#34;, &amp;#34;value&amp;#34;: [&amp;#34;Hanoi&amp;#34;, &amp;#34;Hue&amp;#34;] }
+ ] }
+ ]
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="allowing-fields"&gt;Allowing fields &lt;a href="#allowing-fields" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Clients can only use fields marked &lt;code&gt;filterable:&amp;quot;true&amp;quot;&lt;/code&gt;, by their JSON names:&lt;/p&gt;</description></item><item><title>Build information</title><link>https://gestgo.github.io/docs/techniques/build-info/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/techniques/build-info/</guid><description>&lt;p&gt;When something goes wrong in production, the first question is which version is running. The &lt;code&gt;version&lt;/code&gt; package answers it.&lt;/p&gt;
+&lt;h2 id="overview"&gt;Overview &lt;a href="#overview" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The &lt;code&gt;version&lt;/code&gt; package provides build metadata (version, commit, branch, extra) to your application at runtime. &lt;code&gt;Extra&lt;/code&gt; is &lt;strong&gt;generic&lt;/strong&gt; — you define your own typed struct and inject its fields via &lt;code&gt;ldflags&lt;/code&gt;, giving you full type safety with zero runtime JSON parsing.&lt;/p&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Source&lt;/th&gt;
+ &lt;th&gt;How&lt;/th&gt;
+ &lt;th&gt;When to use&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Framework vars&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;-X '...version.Version=1.2.3'&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Version, commit, branch, build time&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;App-defined vars&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;-X 'main.Env=prod'&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Your own typed metadata&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;Output example:&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>GraphQL</title><link>https://gestgo.github.io/docs/graphql/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/graphql/</guid><description>&lt;p&gt;&lt;a href="https://graphql.org/" rel="external" target="_blank"&gt;GraphQL&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; is a query language for APIs. A client asks for exactly the fields it needs, and receives them in one response.&lt;/p&gt;
+&lt;p&gt;NestJS offers a &amp;ldquo;code first&amp;rdquo; and a &amp;ldquo;schema first&amp;rdquo; approach. Gest is &lt;strong&gt;code first&lt;/strong&gt;: your Go types and routes define the schema.&lt;/p&gt;</description></item><item><title>WebSockets</title><link>https://gestgo.github.io/docs/websockets/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/websockets/</guid><description>&lt;p&gt;A WebSocket stays open, so the server can send something without being asked. In NestJS, a class that handles such messages is called a &lt;strong&gt;gateway&lt;/strong&gt;. Here it is, once more, a controller with routes.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="228cc36" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/extension/ws@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="gateways"&gt;Gateways &lt;a href="#gateways" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Each route handles one kind of message:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;internal/chat/controller.go&lt;/div&gt;
+ &lt;pre id="4686264" class="language-go "&gt;
+ &lt;code&gt;type SendDTO struct {
+	Room string `json:&amp;#34;room&amp;#34; validate:&amp;#34;required&amp;#34;`
+	Text string `json:&amp;#34;text&amp;#34; validate:&amp;#34;required,max=500&amp;#34;`
+}
+
+func (c *ChatController) Join() gest.Route {
+	return ws.On(&amp;#34;chat.join&amp;#34;, func(ctx context.Context, in JoinDTO) (gest.Empty, error) {
+		if socket, ok := ws.SocketFrom(ctx); ok {
+			socket.Join(in.Room)
+		}
+		return gest.Empty{}, nil
+	})
+}
+
+func (c *ChatController) Send() gest.Route {
+	return ws.On(&amp;#34;chat.send&amp;#34;, func(_ context.Context, in SendDTO) (gest.Empty, error) {
+		return gest.Empty{}, c.sockets.ToRoom(in.Room, &amp;#34;chat.message&amp;#34;, in.Text)
+	})
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;p&gt;&lt;code&gt;c.sockets&lt;/code&gt; is the &lt;code&gt;*ws.Server&lt;/code&gt;, which any module can inject. It also has &lt;code&gt;Broadcast&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Basics</title><link>https://gestgo.github.io/docs/microservices/basics/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/microservices/basics/</guid><description>&lt;p&gt;A microservice is an application that others reach through a message broker instead of HTTP. The concepts of this documentation apply unchanged: dependency injection, guards, pipes, filters and interceptors all work here too.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ A[Checkout service] --&amp;gt;|request: orders.find| B[(Broker)]
+ A --&amp;gt;|event: orders.events.paid| B
+ B --&amp;gt; C[Order service]
+ B --&amp;gt; D[Mail service]
+&lt;/pre&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;You need the &lt;code&gt;msg&lt;/code&gt; package, and the &lt;strong&gt;driver&lt;/strong&gt; for your broker:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="9dfd83f" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/extension/msg@v0.1.0-rc.2
+go get github.com/gestgo/gest/package/extension/msg/nats@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="getting-started"&gt;Getting started &lt;a href="#getting-started" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Import &lt;code&gt;msg.Module&lt;/code&gt; with a name for your service and a driver:&lt;/p&gt;</description></item><item><title>NATS</title><link>https://gestgo.github.io/docs/microservices/nats/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/microservices/nats/</guid><description>&lt;p&gt;&lt;a href="https://nats.io/" rel="external" target="_blank"&gt;NATS&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; is a small and fast message broker. Its JetStream part stores events until they have been handled. It is the broker that Gest supports fully, and the one to choose if you have none yet.&lt;/p&gt;</description></item><item><title>RabbitMQ</title><link>https://gestgo.github.io/docs/microservices/rabbitmq/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/microservices/rabbitmq/</guid><description>&lt;p&gt;&lt;a href="https://www.rabbitmq.com/" rel="external" target="_blank"&gt;RabbitMQ&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; is a widely used message broker with flexible routing.&lt;/p&gt;
+
+&lt;div class="callout callout-warning"&gt;
+ &lt;p class="callout-title"&gt;WARNING&lt;/p&gt;
+ &lt;p&gt;This driver is experimental. It passes the same tests as the NATS driver, but has not been used in production.&lt;/p&gt;</description></item><item><title>Kafka</title><link>https://gestgo.github.io/docs/microservices/kafka/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/microservices/kafka/</guid><description>&lt;p&gt;&lt;a href="https://kafka.apache.org/" rel="external" target="_blank"&gt;Apache Kafka&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; is a distributed log for large streams of events. A subject is a topic, and a group is a consumer group.&lt;/p&gt;
+
+&lt;div class="callout callout-warning"&gt;
+ &lt;p class="callout-title"&gt;WARNING&lt;/p&gt;
+ &lt;p&gt;This driver is experimental. It is tested against a single Kafka 4.1 broker, but has not been used in production. It carries durable events only, no requests.&lt;/p&gt;</description></item><item><title>Redis</title><link>https://gestgo.github.io/docs/microservices/redis/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/microservices/redis/</guid><description>&lt;p&gt;Redis Pub/Sub delivers a message to everyone who is listening at that moment, and stores nothing. This suits events that only matter now, such as clearing a cache in every instance.&lt;/p&gt;
+
+&lt;div class="callout callout-warning"&gt;
+ &lt;p class="callout-title"&gt;WARNING&lt;/p&gt;
+ &lt;p&gt;This driver is experimental. It carries &lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/microservices/basics/'&gt;&lt;p&gt;MICROSERVICES&lt;/p&gt;&lt;strong&gt;Basics&lt;/strong&gt;&lt;br&gt;Requests and events between services&lt;/a&gt;" data-bs-toggle="tooltip" href="https://gestgo.github.io/docs/microservices/basics/#ephemeral-events"&gt;ephemeral events&lt;/a&gt; only. For work that must not be lost, use a &lt;a data-bs-delay="{&amp;#34;hide&amp;#34;:300,&amp;#34;show&amp;#34;:550}" data-bs-html="true" data-bs-title="&lt;a href='https://gestgo.github.io/docs/techniques/queues/'&gt;&lt;p&gt;TECHNIQUES&lt;/p&gt;&lt;strong&gt;Queues&lt;/strong&gt;&lt;br&gt;Do slow work in the background, with retries&lt;/a&gt;" data-bs-toggle="tooltip" href="https://gestgo.github.io/docs/techniques/queues/"&gt;queue&lt;/a&gt; or another broker.&lt;/p&gt;</description></item><item><title>gRPC</title><link>https://gestgo.github.io/docs/microservices/grpc/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/microservices/grpc/</guid><description>&lt;p&gt;&lt;a href="https://grpc.io/" rel="external" target="_blank"&gt;gRPC&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; is a fast framework for calls between services. Messages and methods are defined in &lt;code&gt;.proto&lt;/code&gt; files, and it supports streams in both directions.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="8d6d97c" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/extension/grpc@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="unary-methods"&gt;Unary methods &lt;a href="#unary-methods" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A unary method takes one message and returns one.&lt;/p&gt;</description></item><item><title>OpenAPI</title><link>https://gestgo.github.io/docs/openapi/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/openapi/</guid><description>&lt;p&gt;&lt;a href="https://www.openapis.org/" rel="external" target="_blank"&gt;OpenAPI&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; is a standard format for describing HTTP APIs. Gest derives the description from your routes and types, so it cannot fall behind the code.&lt;/p&gt;</description></item><item><title>MCP</title><link>https://gestgo.github.io/docs/mcp/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/mcp/</guid><description>&lt;p&gt;The &lt;a href="https://modelcontextprotocol.io/" rel="external" target="_blank"&gt;Model Context Protocol&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; lets AI agents such as Claude use tools. With one more route, a method of your service becomes such a tool, behind the same guards and validation as the rest of your API.&lt;/p&gt;</description></item><item><title>CQRS</title><link>https://gestgo.github.io/docs/recipes/cqrs/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/recipes/cqrs/</guid><description>&lt;p&gt;In a simple application, a controller calls a service, and the service does everything. This is fine for most. When the logic grows, &lt;strong&gt;CQRS&lt;/strong&gt; (Command and Query Responsibility Segregation) splits it into small handlers: a &lt;strong&gt;command&lt;/strong&gt; changes something, and a &lt;strong&gt;query&lt;/strong&gt; answers a question.&lt;/p&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+ C[Controller] --&amp;gt;|Execute| B{{Bus}}
+ C --&amp;gt;|Ask| B
+ B --&amp;gt; H1[Command handler]
+ B --&amp;gt; H2[Query handler]
+&lt;/pre&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="8f4fcd7" class="language-bash "&gt;
+ &lt;code&gt;go get github.com/gestgo/gest/package/extension/cqrs@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="commands-and-queries"&gt;Commands and queries &lt;a href="#commands-and-queries" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Each command or query is a struct type with exactly one handler:&lt;/p&gt;</description></item><item><title>Health checks</title><link>https://gestgo.github.io/docs/recipes/health-checks/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/recipes/health-checks/</guid><description>&lt;p&gt;A platform such as Kubernetes regularly asks an application whether it is alive and ready. In NestJS, &lt;code&gt;@nestjs/terminus&lt;/code&gt; answers. In Gest, it is the &lt;code&gt;health&lt;/code&gt; package.&lt;/p&gt;
+&lt;h2 id="overview"&gt;Overview &lt;a href="#overview" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The &lt;code&gt;health&lt;/code&gt; package provides a structured health-check system for Go applications. It is inspired by the &lt;a href="https://docs.nestjs.com/recipes/terminus" rel="external" target="_blank"&gt;nestjs/terminus&lt;svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"&gt;&lt;path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/&gt;&lt;/svg&gt;&lt;/a&gt; architecture and translated into idiomatic Go using interfaces, structs, and constructor injection.&lt;/p&gt;</description></item><item><title>CLI</title><link>https://gestgo.github.io/docs/cli/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/cli/</guid><description>&lt;p&gt;The Gest CLI creates projects, and adds modules, controllers and other parts to them. It follows the same structure as the examples in this documentation.&lt;/p&gt;
+&lt;h2 id="installation"&gt;Installation &lt;a href="#installation" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="61e537a" class="language-bash "&gt;
+ &lt;code&gt;go install github.com/gestgo/gest/cmd/gest@v0.1.0-rc.2&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;p&gt;Run &lt;code&gt;gest help&lt;/code&gt; to see all commands.&lt;/p&gt;
+&lt;h2 id="gest-new"&gt;gest new &lt;a href="#gest-new" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Creates a project:&lt;/p&gt;
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock "&gt;
+ 
+ &lt;pre id="c19235c" class="language-bash "&gt;
+ &lt;code&gt;gest new &amp;lt;module-path&amp;gt; [--dir DIR] [--local DIR] [--skip-tidy]&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Option&lt;/th&gt;
+ &lt;th&gt;Meaning&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;--dir DIR&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Where to create the project. The default is the last part of the module path&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;--local DIR&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Use the Gest modules in this clone of the repository instead of published ones&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;--skip-tidy&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Do not run &lt;code&gt;go mod tidy&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The directory must be empty or not exist yet.&lt;/p&gt;</description></item><item><title>Coming from NestJS</title><link>https://gestgo.github.io/docs/from-nestjs/</link><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate><guid>https://gestgo.github.io/docs/from-nestjs/</guid><description>&lt;p&gt;If you know NestJS, you know most of Gest. This page shows where each concept went, and what is different.&lt;/p&gt;
+&lt;h2 id="at-a-glance"&gt;At a glance &lt;a href="#at-a-glance" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;NestJS&lt;/th&gt;
+ &lt;th&gt;Gest&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Module({imports, providers, controllers, exports})&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest.NewModule(name, gest.Imports, gest.Providers, gest.Controllers, gest.Exports)&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Global()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest.Global()&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Injectable()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;nothing: any constructor function is a provider&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Controller('/users')&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;a struct that embeds &lt;code&gt;gest.Controller&lt;/code&gt; with a &lt;code&gt;path&lt;/code&gt; tag&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Get()&lt;/code&gt;, &lt;code&gt;@Post()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest.Get&lt;/code&gt;, &lt;code&gt;gest.Post&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Body()&lt;/code&gt;, &lt;code&gt;@Param()&lt;/code&gt;, &lt;code&gt;@Query()&lt;/code&gt;, &lt;code&gt;@Headers()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;the struct tags &lt;code&gt;json&lt;/code&gt;, &lt;code&gt;param&lt;/code&gt;, &lt;code&gt;query&lt;/code&gt;, &lt;code&gt;header&lt;/code&gt; on one input&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;ValidationPipe&lt;/code&gt;, class-validator&lt;/td&gt;
+ &lt;td&gt;built in, with &lt;code&gt;validate&lt;/code&gt; tags&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@HttpCode(200)&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;.With(gest.Status(200))&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@UseGuards()&lt;/code&gt;, &lt;code&gt;@UseInterceptors()&lt;/code&gt;, &lt;code&gt;@UsePipes()&lt;/code&gt;, &lt;code&gt;@UseFilters()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;.Guards()&lt;/code&gt;, &lt;code&gt;.Interceptors()&lt;/code&gt;, &lt;code&gt;.Pipes()&lt;/code&gt;, &lt;code&gt;.Filters()&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;APP_GUARD&lt;/code&gt; and similar tokens&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest.WithGlobal(...)&lt;/code&gt; or &lt;code&gt;gest.Enhancers(...)&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@SetMetadata()&lt;/code&gt;, &lt;code&gt;Reflector&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest.Meta(key, value)&lt;/code&gt;, &lt;code&gt;Route.Value(key)&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;request.user&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;ExecutionContext.SetPrincipal&lt;/code&gt;, &lt;code&gt;gest.PrincipalFrom[T](ctx)&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;NotFoundException&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest.NotFound(&amp;quot;…&amp;quot;)&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;BeforeApplicationShutdown&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;BeforeShutdown(ctx)&lt;/code&gt; on a controller&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@GrpcMethod()&lt;/code&gt;, &lt;code&gt;@GrpcStreamMethod()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;grpc.Unary&lt;/code&gt;, &lt;code&gt;grpc.ServerStream&lt;/code&gt;, &lt;code&gt;grpc.ClientStream&lt;/code&gt;, &lt;code&gt;grpc.BidiStream&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@MessagePattern()&lt;/code&gt;, &lt;code&gt;@EventPattern()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;msg.Request&lt;/code&gt;, &lt;code&gt;msg.Event&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;ClientProxy.send()&lt;/code&gt;, &lt;code&gt;.emit()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;msg.Send&lt;/code&gt;, &lt;code&gt;Client.Emit&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@OnEvent()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;event.On&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Cron()&lt;/code&gt;, &lt;code&gt;@Interval()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;schedule.Cron&lt;/code&gt;, &lt;code&gt;schedule.Every&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Processor()&lt;/code&gt; of BullMQ&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;queue.Process&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@SubscribeMessage()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;ws.On&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@Query()&lt;/code&gt;, &lt;code&gt;@Mutation()&lt;/code&gt;, &lt;code&gt;@ResolveField()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;graphql.Query&lt;/code&gt;, &lt;code&gt;graphql.Mutation&lt;/code&gt;, &lt;code&gt;graphql.Field&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@CommandHandler()&lt;/code&gt;, &lt;code&gt;@QueryHandler()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;cqrs.OnCommand&lt;/code&gt;, &lt;code&gt;cqrs.OnQuery&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@nestjs/swagger&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;openapi.Module&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;@nestjs/terminus&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;health.Module&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;Test.createTestingModule()&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gesttest.New&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;nest new&lt;/code&gt;, &lt;code&gt;nest generate&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;gest new&lt;/code&gt;, &lt;code&gt;gest generate&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="a-controller-side-by-side"&gt;A controller, side by side &lt;a href="#a-controller-side-by-side" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;user.controller.ts&lt;/div&gt;
+ &lt;pre id="1f65ad1" class="language-typescript "&gt;
+ &lt;code&gt;@Controller(&amp;#39;users&amp;#39;)
+export class UserController {
+ constructor(private readonly users: UserService) {}
+
+ @Post()
+ @UseGuards(AuthGuard)
+ create(@Body() dto: CreateUserDto) {
+ return this.users.create(dto);
+ }
+
+ @Get(&amp;#39;:id&amp;#39;)
+ findOne(@Param(&amp;#39;id&amp;#39;) id: string) {
+ return this.users.findOne(id);
+ }
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+
+
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ &lt;div class="prism-codeblock has-filename"&gt;
+ &lt;div class="code-filename"&gt;user_controller.go&lt;/div&gt;
+ &lt;pre id="d25c70d" class="language-go "&gt;
+ &lt;code&gt;type UserController struct {
+	gest.Controller `path:&amp;#34;/users&amp;#34;`
+	users *UserService
+}
+
+func NewUserController(users *UserService) *UserController {
+	return &amp;amp;UserController{users: users}
+}
+
+func (c *UserController) Create() gest.Route {
+	return gest.Post(&amp;#34;&amp;#34;, c.users.Create).Guards(AuthGuard)
+}
+
+func (c *UserController) FindOne() gest.Route {
+	return gest.Get(&amp;#34;/{id}&amp;#34;, c.users.FindOne)
+}&lt;/code&gt;
+ &lt;/pre&gt;
+ &lt;/div&gt;
+
+&lt;h2 id="what-is-different"&gt;What is different &lt;a href="#what-is-different" class="anchor" aria-hidden="true"&gt;&lt;i class="material-icons align-middle"&gt;link&lt;/i&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Methods return routes, they do not handle requests.&lt;/strong&gt; Gest calls each method once at start-up and registers what it returns. Go has no decorators, so the route and its guards are part of that value.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Handlers take one input.&lt;/strong&gt; Instead of a parameter per decorator, one struct names the source of each field with tags.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Providers are found by type.&lt;/strong&gt; There are no injection tokens. To inject an interface, wrap the constructor: &lt;code&gt;gest.As[Mailer](NewSMTPMailer)&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Everything is a singleton.&lt;/strong&gt; There are no request-scoped providers; request data travels in &lt;code&gt;context.Context&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Middleware belongs to the transport.&lt;/strong&gt; Pass Echo middleware in &lt;code&gt;echo.Config.Middleware&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Results are not streams.&lt;/strong&gt; There is no RxJS. An interceptor calls &lt;code&gt;next()&lt;/code&gt; and receives the result.&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>

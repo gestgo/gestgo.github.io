@@ -1,0 +1,999 @@
+<!doctype html><html lang=en-GB><head><meta charset=utf-8><title>Modules | Gest</title><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="Organise the application into features"><meta name=keywords content="Documentation,Hugo,Hugo Theme,Bootstrap"><meta name=author content="Colin Wilson - Lotus Labs"><meta name=email content="support@aigis.uk"><meta name=website content="https://lotusdocs.dev"><meta name=Version content="v0.1.0"><link rel=icon href=https://gestgo.github.io/favicon.ico sizes=any><link rel=icon type=image/svg+xml href=https://gestgo.github.io/favicon.svg><link rel=apple-touch-icon sizes=180x180 href=https://gestgo.github.io/apple-touch-icon.png><link rel=icon type=image/png sizes=32x32 href=https://gestgo.github.io/favicon-32x32.png><link rel=icon type=image/png sizes=16x16 href=https://gestgo.github.io/favicon-16x16.png><link rel=manifest crossorigin=use-credentials href=https://gestgo.github.io/site.webmanifest><meta property="og:title" content="Modules"><meta property="og:description" content="Organise the application into features"><meta property="og:type" content="article"><meta property="og:url" content="https://gestgo.github.io/docs/overview/modules/"><meta property="og:image" content="https://gestgo.github.io/opengraph/card-base-2_hu_8a7ac9e0c222de21.png"><meta property="article:section" content="docs"><meta property="article:published_time" content="2026-12-26T00:00:00+00:00"><meta property="article:modified_time" content="2026-12-26T00:00:00+00:00"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content="https://gestgo.github.io/opengraph/card-base-2_hu_8a7ac9e0c222de21.png"><meta name=twitter:title content="Modules"><meta name=twitter:description content="Organise the application into features"><link rel=alternate type=application/atom+xml title="Atom feed for Gest" href=/index.xml><script>(()=>{var t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,e=localStorage.getItem("theme");t&&e===null&&(localStorage.setItem("theme","dark"),document.documentElement.setAttribute("data-dark-mode","")),t&&e==="dark"&&document.documentElement.setAttribute("data-dark-mode",""),e==="dark"&&document.documentElement.setAttribute("data-dark-mode","")})()</script><script type=text/javascript src=https://gestgo.github.io/docs/js/flexsearch.bundle.min.f5159d5a2151ffbb653996ec17eaff7da4e04c286bd879fc41839d36a5586f3f20eaead0b6089de48f9adc669cdee771.js integrity=sha384-9RWdWiFR/7tlOZbsF+r/faTgTChr2Hn8QYOdNqVYbz8g6urQtgid5I+a3Gac3udx crossorigin=anonymous></script><link rel=preconnect href=https://fonts.gstatic.com/><link rel=preconnect href=https://fonts.gstatic.com/ crossorigin><link href="https://fonts.googleapis.com/css?family=Inter:300,400,600,700|Fira+Code:500,700&display=block" rel=stylesheet><link rel=stylesheet href=/docs/scss/style.min.a273fda1bd00211ba059d168ad29bd5f0e0eb8c51ff8c8150317ff29d4667d82bf1a87b829d63e1104657c37b99de430.css integrity=sha384-onP9ob0AIRugWdForSm9Xw4OuMUf+MgVAxf/KdRmfYK/Goe4KdY+EQRlfDe5neQw crossorigin=anonymous></head><body><div class=content><div class="page-wrapper toggled"><nav id=sidebar class=sidebar-wrapper><div class=sidebar-brand><a href=/ aria-label=HomePage alt=HomePage><svg viewBox="4 4 272 92" role="img" aria-label="Gest"><defs><linearGradient id="gest-logo" gradientUnits="userSpaceOnUse" x1="14" y1="10" x2="86" y2="90"><stop offset="0" stop-color="#22c3ff"/><stop offset="1" stop-color="#1450f0"/></linearGradient></defs><path d="M75.46 24.54A36 36 0 1086 50" fill="none" stroke="url(#gest-logo)" stroke-width="14"/><path d="M93 43H60.5L64 26 34 56H48.5L43 75 67 57H93z" fill="url(#gest-logo)" stroke="url(#gest-logo)" stroke-width="1" stroke-linejoin="round"/><text x="112" y="73" fill="var(--text-default,#3c4257)" style="font:700 70px Inter,system-ui,sans-serif;letter-spacing:-2px;text-transform:none">gest</text></svg></a></div><div class=sidebar-content style="height:calc(100% - 131px)"><ul class=sidebar-menu><li><a class=sidebar-root-link href=https://gestgo.github.io/docs/introduction/>Introduction</a></li><li class="sidebar-dropdown no-icon current active"><button class=btn>
+Overview</button><div class="sidebar-submenu d-block"><ul><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/overview/first-steps/>First steps</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/overview/controllers/>Controllers</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/overview/providers/>Providers</a></li><li class="current no-icon"><a class=sidebar-nested-link href=https://gestgo.github.io/docs/overview/modules/>Modules</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/overview/middleware/>Middleware</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/overview/exception-filters/>Exception filters</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/overview/pipes/>Pipes</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/overview/guards/>Guards</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/overview/interceptors/>Interceptors</a></li></ul></div></li><li class="sidebar-dropdown no-icon"><button class=btn>
+Fundamentals</button><div class=sidebar-submenu><ul><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/fundamentals/custom-providers/>Custom providers</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/fundamentals/execution-context/>Execution context</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/fundamentals/lifecycle-events/>Lifecycle events</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/fundamentals/testing/>Testing</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/fundamentals/custom-transports/>Custom transports</a></li></ul></div></li><li class="sidebar-dropdown no-icon"><button class=btn>
+Techniques</button><div class=sidebar-submenu><ul><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/techniques/configuration/>Configuration</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/techniques/database/>Database</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/techniques/caching/>Caching</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/techniques/task-scheduling/>Task scheduling</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/techniques/queues/>Queues</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/techniques/logger/>Logger</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/techniques/events/>Events</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/techniques/http-server/>HTTP server</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/techniques/file-storage/>File storage</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/techniques/internationalization/>Internationalization</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/techniques/filtering/>Filtering</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/techniques/build-info/>Build information</a></li></ul></div></li><li><a class=sidebar-root-link href=https://gestgo.github.io/docs/graphql/>GraphQL</a></li><li><a class=sidebar-root-link href=https://gestgo.github.io/docs/websockets/>WebSockets</a></li><li class="sidebar-dropdown no-icon"><button class=btn>
+Microservices</button><div class=sidebar-submenu><ul><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/microservices/basics/>Basics</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/microservices/nats/>NATS</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/microservices/rabbitmq/>RabbitMQ</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/microservices/kafka/>Kafka</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/microservices/redis/>Redis</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/microservices/grpc/>gRPC</a></li></ul></div></li><li><a class=sidebar-root-link href=https://gestgo.github.io/docs/openapi/>OpenAPI</a></li><li><a class=sidebar-root-link href=https://gestgo.github.io/docs/mcp/>MCP</a></li><li class="sidebar-dropdown no-icon"><button class=btn>
+Recipes</button><div class=sidebar-submenu><ul><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/recipes/cqrs/>CQRS</a></li><li class=no-icon><a class=sidebar-nested-link href=https://gestgo.github.io/docs/recipes/health-checks/>Health checks</a></li></ul></div></li><li><a class=sidebar-root-link href=https://gestgo.github.io/docs/cli/>CLI</a></li><li><a class=sidebar-root-link href=https://gestgo.github.io/docs/from-nestjs/>Coming from NestJS</a></li></ul></div><ul class="sidebar-footer list-unstyled mb-0"></ul></nav><main class="page-content bg-transparent"><div id=top-header class="top-header d-print-none"><div class="header-bar d-flex justify-content-between"><div class="d-flex align-items-center"><a href=/ class="logo-icon me-3" aria-label=HomePage alt=HomePage><div class=small><svg viewBox="4 4 92 92" role="img" aria-label="Gest"><defs><linearGradient id="gest-mark" gradientUnits="userSpaceOnUse" x1="14" y1="10" x2="86" y2="90"><stop offset="0" stop-color="#22c3ff"/><stop offset="1" stop-color="#1450f0"/></linearGradient></defs><path d="M75.46 24.54A36 36 0 1086 50" fill="none" stroke="url(#gest-mark)" stroke-width="14"/><path d="M93 43H60.5L64 26 34 56H48.5L43 75 67 57H93z" fill="url(#gest-mark)" stroke="url(#gest-mark)" stroke-width="1" stroke-linejoin="round"/></svg></div><div class=big><svg viewBox="4 4 272 92" role="img" aria-label="Gest"><defs><linearGradient id="gest-logo" gradientUnits="userSpaceOnUse" x1="14" y1="10" x2="86" y2="90"><stop offset="0" stop-color="#22c3ff"/><stop offset="1" stop-color="#1450f0"/></linearGradient></defs><path d="M75.46 24.54A36 36 0 1086 50" fill="none" stroke="url(#gest-logo)" stroke-width="14"/><path d="M93 43H60.5L64 26 34 56H48.5L43 75 67 57H93z" fill="url(#gest-logo)" stroke="url(#gest-logo)" stroke-width="1" stroke-linejoin="round"/><text x="112" y="73" fill="var(--text-default,#3c4257)" style="font:700 70px Inter,system-ui,sans-serif;letter-spacing:-2px;text-transform:none">gest</text></svg></div></a><button id=close-sidebar class="btn btn-icon btn-soft">
+<span class="material-icons size-20 menu-icon align-middle">menu</span>
+</button>
+<button id=flexsearch-button class="ms-3 btn btn-soft" data-bs-toggle=collapse data-bs-target=#FlexSearchCollapse aria-expanded=false aria-controls=FlexSearchCollapse>
+<span class="material-icons size-20 menu-icon align-middle">search</span>
+<span class="flexsearch-button-placeholder ms-1 me-2 d-none d-sm-block">Search</span><div class="d-none d-sm-block"><span class=flexsearch-button-keys><kbd class=flexsearch-button-cmd-key><svg width="44" height="15"><path d="M2.118 11.5A1.519 1.519.0 011 11.042 1.583 1.583.0 011 8.815a1.519 1.519.0 011.113-.458h.715V6.643h-.71A1.519 1.519.0 011 6.185 1.519 1.519.0 01.547 5.071 1.519 1.519.0 011 3.958 1.519 1.519.0 012.118 3.5a1.519 1.519.0 011.114.458A1.519 1.519.0 013.69 5.071v.715H5.4V5.071A1.564 1.564.0 016.976 3.5 1.564 1.564.0 018.547 5.071 1.564 1.564.0 016.976 6.643H6.261V8.357h.715a1.575 1.575.0 011.113 2.685 1.583 1.583.0 01-2.227.0A1.519 1.519.0 015.4 9.929V9.214H3.69v.715a1.519 1.519.0 01-.458 1.113A1.519 1.519.0 012.118 11.5zm0-.857a.714.714.0 00.715-.714V9.214H2.118a.715.715.0 100 1.429zm4.858.0a.715.715.0 100-1.429H6.261v.715a.714.714.0 00.715.714zM3.69 8.357H5.4V6.643H3.69zM2.118 5.786h.715V5.071a.714.714.0 00-.715-.714.715.715.0 00-.5 1.22A.686.686.0 002.118 5.786zm4.143.0h.715a.715.715.0 00.5-1.22.715.715.0 00-1.22.5z" fill="currentColor"/><path d="M12.4 11.475H11.344l3.879-7.95h1.056z" fill="currentColor"/><path d="M25.073 5.384l-.864.576a2.121 2.121.0 00-1.786-.923 2.207 2.207.0 00-2.266 2.326 2.206 2.206.0 002.266 2.325 2.1 2.1.0 001.782-.918l.84.617a3.108 3.108.0 01-2.622 1.293 3.217 3.217.0 01-3.349-3.317 3.217 3.217.0 013.349-3.317A3.046 3.046.0 0125.073 5.384z" fill="currentColor"/><path d="M30.993 5.142h-2.07v5.419H27.891V5.142h-2.07V4.164h5.172z" fill="currentColor"/><path d="M34.67 4.164c1.471.0 2.266.658 2.266 1.851.0 1.087-.832 1.809-2.134 1.855l2.107 2.691h-1.28L33.591 7.87H33.07v2.691H32.038v-6.4zm-1.6.969v1.8h1.572c.832.0 1.22-.3 1.22-.918s-.411-.882-1.22-.882z" fill="currentColor"/><path d="M42.883 10.561H38.31v-6.4h1.033V9.583h3.54z" fill="currentColor"/></svg>
+</kbd><kbd class=flexsearch-button-key><svg width="15" height="15"><path d="M5.926 12.279H4.41L9.073 2.721H10.59z" fill="currentColor"/></svg></kbd></span></div></button></div><div class="d-flex align-items-center"><ul class="list-unstyled mb-0"><li class="list-inline-item mb-0"><a href=https://github.com/gestgo/gest alt=github rel="noopener noreferrer" target=_blank><div class="btn btn-icon btn-default border-0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>GitHub</title><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37.0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44.0 0020 4.77 5.07 5.07.0 0019.91 1S18.73.65 16 2.48a13.38 13.38.0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07.0 005 4.77 5.44 5.44.0 003.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37.0 009 18.13V22"/></svg></div></a></li></ul><button id=mode class="btn btn-icon btn-default ms-2" type=button aria-label="Toggle user interface mode">
+<span class=toggle-dark><svg height="30" width="30" viewBox="0 0 48 48" fill="currentColor"><title>Enable dark mode</title><path d="M24 42q-7.5.0-12.75-5.25T6 24t5.25-12.75T24 6q.4.0.85.025.45.025 1.15.075-1.8 1.6-2.8 3.95t-1 4.95q0 4.5 3.15 7.65Q28.5 25.8 33 25.8q2.6.0 4.95-.925T41.9 22.3q.05.6.075.975Q42 23.65 42 24q0 7.5-5.25 12.75T24 42zm0-3q5.45.0 9.5-3.375t5.05-7.925q-1.25.55-2.675.825Q34.45 28.8 33 28.8q-5.75.0-9.775-4.025T19.2 15q0-1.2.25-2.575t.9-3.125q-4.9 1.35-8.125 5.475Q9 18.9 9 24q0 6.25 4.375 10.625T24 39zm-.2-14.85z"/></svg>
+</span><span class=toggle-light><svg height="30" width="30" viewBox="0 0 48 48" fill="currentColor"><title>Enable light mode</title><path d="M24 31q2.9.0 4.95-2.05T31 24t-2.05-4.95T24 17t-4.95 2.05T17 24t2.05 4.95T24 31zm0 3q-4.15.0-7.075-2.925T14 24t2.925-7.075T24 14t7.075 2.925T34 24t-2.925 7.075T24 34zM3.5 25.5q-.65.0-1.075-.425Q2 24.65 2 24t.425-1.075Q2.85 22.5 3.5 22.5h5q.65.0 1.075.425Q10 23.35 10 24t-.425 1.075T8.5 25.5zm36 0q-.65.0-1.075-.425Q38 24.65 38 24t.425-1.075T39.5 22.5h5q.65.0 1.075.425Q46 23.35 46 24t-.425 1.075-1.075.425zM24 10q-.65.0-1.075-.425Q22.5 9.15 22.5 8.5v-5q0-.65.425-1.075Q23.35 2 24 2t1.075.425T25.5 3.5v5q0 .65-.425 1.075Q24.65 10 24 10zm0 36q-.65.0-1.075-.425T22.5 44.5v-5q0-.65.425-1.075Q23.35 38 24 38t1.075.425.425 1.075v5q0 .65-.425 1.075Q24.65 46 24 46zM12 14.1l-2.85-2.8q-.45-.45-.425-1.075.025-.625.425-1.075.45-.45 1.075-.45t1.075.45L14.1 12q.4.45.4 1.05.0.6-.4 1-.4.45-1.025.45T12 14.1zm24.7 24.75L33.9 36q-.4-.45-.4-1.075t.45-1.025q.4-.45 1-.45t1.05.45l2.85 2.8q.45.45.425 1.075-.025.625-.425 1.075-.45.45-1.075.45t-1.075-.45zM33.9 14.1q-.45-.45-.45-1.05.0-.6.45-1.05l2.8-2.85q.45-.45 1.075-.425.625.025 1.075.425.45.45.45 1.075t-.45 1.075L36 14.1q-.4.4-1.025.4t-1.075-.4zM9.15 38.85q-.45-.45-.45-1.075t.45-1.075L12 33.9q.45-.45 1.05-.45.6.0 1.05.45.45.45.45 1.05.0.6-.45 1.05l-2.8 2.85q-.45.45-1.075.425-.625-.025-1.075-.425zM24 24z"/></svg></span></button></div></div><div class=collapse id=FlexSearchCollapse><div class=flexsearch-container><div class=flexsearch-keymap><li><kbd class=flexsearch-button-cmd-key><svg width="15" height="15" aria-label="Arrow down" role="img"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"><path d="M7.5 3.5v8m3-3-3 3-3-3"/></g></svg></kbd>
+<kbd class=flexsearch-button-cmd-key><svg width="15" height="15" aria-label="Arrow up" role="img"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"><path d="M7.5 11.5v-8m3 3-3-3-3 3"/></g></svg></kbd>
+<span class=flexsearch-key-label>to navigate</span></li><li><kbd class=flexsearch-button-cmd-key><svg width="15" height="15" aria-label="Enter key" role="img"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"><path d="M12 3.53088v3c0 1-1 2-2 2H4m3 3-3-3 3-3"/></g></svg></kbd>
+<span class=flexsearch-key-label>to select</span></li><li><kbd class=flexsearch-button-cmd-key><svg width="15" height="15" aria-label="Escape key" role="img"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"><path d="M13.6167 8.936c-.1065.3583-.6883.962-1.4875.962-.7993.0-1.653-.9165-1.653-2.1258v-.5678c0-1.2548.7896-2.1016 1.653-2.1016s1.3601.4778 1.4875 1.0724M9 6c-.1352-.4735-.7506-.9219-1.46-.8972-.7092.0246-1.344.57-1.344 1.2166s.4198.8812 1.3445.9805C8.465 7.3992 8.968 7.9337 9 8.5s-.454 1.398-1.4595 1.398C6.6593 9.898 6 9 5.963 8.4851m-1.4748.5368c-.2635.5941-.8099.876-1.5443.876s-1.7073-.6248-1.7073-2.204v-.4603c0-1.0416.721-2.131 1.7073-2.131.9864.0 1.6425 1.031 1.5443 2.2492h-2.956"/></g></svg></kbd>
+<span class=flexsearch-key-label>to close</span></li></div><form class="flexsearch position-relative flex-grow-1 ms-2 me-2"><div class="d-flex flex-row"><input id=flexsearch class=form-control type=search placeholder=Search aria-label=Search autocomplete=off>
+<button id=hideFlexsearch type=button class="ms-2 btn btn-soft">
+cancel</button></div><div id=suggestions class="shadow rounded-1 d-none"></div></form></div></div></div><div class=container-fluid><div class=layout-spacing><div class="d-md-flex justify-content-between align-items-center"><nav aria-label=breadcrumb class="d-inline-block pb-2 mt-1 mt-sm-0"><ul id=breadcrumbs class="breadcrumb bg-transparent mb-0" itemscope itemtype=https://schema.org/BreadcrumbList><li class="breadcrumb-item text-capitalize active" aria-current=page itemprop=itemListElement itemscope itemtype=https://schema.org/ListItem><a itemprop=item href=/docs/><i class="material-icons size-20 align-text-bottom" itemprop=name>Home</i>
+</a><meta itemprop=position content='1'></li><li class="breadcrumb-item text-capitalize" itemprop=itemListElement itemscope itemtype=https://schema.org/ListItem><a itemprop=item href=/docs/overview/><span itemprop=name>Overview</span>
+</a><meta itemprop=position content='2'></li><li class="breadcrumb-item text-capitalize active" itemprop=itemListElement itemscope itemtype=https://schema.org/ListItem><span itemprop=name>Modules</span>
+<meta itemprop=position content='3'></li></ul></nav></div><div class="row flex-xl-nowrap"><div class="docs-toc col-xl-3 d-xl-block"><toc><div class="fw-bold text-uppercase mb-2">On this page</div><nav id=toc><ul><li><ul><li><a href=#feature-modules>Feature modules</a></li><li><a href=#shared-modules>Shared modules</a></li><li><a href=#module-re-exporting>Module re-exporting</a></li><li><a href=#global-modules>Global modules</a></li><li><a href=#dynamic-modules>Dynamic modules</a></li></ul></li></ul></nav></toc></div><div class="docs-toc-mobile d-print-none d-xl-none"><button id=toc-dropdown-btn class="btn-secondary dropdown-toggle" type=button data-bs-toggle=dropdown data-bs-offset=0,0 aria-expanded=false>
+Table of Contents</button><nav id=toc-mobile><ul class=dropdown-menu><li><ul><li><a href=#feature-modules>Feature modules</a></li><li><a href=#shared-modules>Shared modules</a></li><li><a href=#module-re-exporting>Module re-exporting</a></li><li><a href=#global-modules>Global modules</a></li><li><a href=#dynamic-modules>Dynamic modules</a></li></ul></li></ul></nav></div><div class="docs-content col-12 col-xl-9 mt-0"><div class="mb-0 d-flex"><h1 class="content-title mb-0">Modules</h1></div><p class="lead mb-3">Organise the application into features</p><div id=content class=main-content data-bs-spy=scroll data-bs-root-margin="0px 0px -65%" data-bs-target=#toc-mobile><div data-prismjs-copy data-prismjs-copy-success data-prismjs-copy-error><p>A module groups the controllers and providers of one feature. Every application has at least one, the <strong>root module</strong>, which is where Gest starts to build the application.</p><pre class=mermaid>flowchart TD
+  App[app] --&gt; Order[order]
+  App --&gt; User[user]
+  Order --&gt; Database[database]
+  User --&gt; Database
+</pre><p>Small applications can live with the root module alone. For most, one module for each group of related capabilities keeps the code easy to find and to change.</p><p><code>gest.NewModule</code> takes a name and any of these options:</p><table><thead><tr><th>Option</th><th>Meaning</th></tr></thead><tbody><tr><td><code>gest.Providers</code></td><td>Constructors of the providers in this module</td></tr><tr><td><code>gest.Controllers</code></td><td>Constructors of the controllers in this module</td></tr><tr><td><code>gest.Imports</code></td><td>Modules whose exported providers this module uses</td></tr><tr><td><code>gest.Exports</code></td><td>A provider that is available to modules that import this one</td></tr></tbody></table><p>A module <strong>encapsulates</strong> its providers. Another module can inject a provider only if it was exported and the module was imported. You can think of the exports as the public API of a module.</p><h2 id=feature-modules>Feature modules <a href=#feature-modules class=anchor aria-hidden=true><i class="material-icons align-middle">link</i></a></h2><p><code>OrderController</code> and <code>OrderService</code> belong together, so they share a module:</p><div class="prism-codeblock has-filename"><div class=code-filename>internal/order/module.go</div><pre id=0044e1a class=language-go>
+  <code>// Package order manages orders.
+package order
+
+import &#34;github.com/gestgo/gest/package/core/gest&#34;
+
+var Module = gest.NewModule(&#34;order&#34;,
+	gest.Providers(NewOrderService),
+	gest.Controllers(NewOrderController),
+)</code>
+  </pre></div><p>Then import it into the root module:</p><div class="prism-codeblock has-filename"><div class=code-filename>internal/app/module.go</div><pre id=05c8003 class=language-go>
+  <code>func Module(port int) *gest.Module {
+	return gest.NewModule(&#34;app&#34;,
+		gest.Imports(
+			order.Module,
+			echo.Module(echo.Config{Port: port}),
+		),
+	)
+}</code>
+  </pre></div><div class="callout callout-hint"><p class=callout-title>HINT</p><p><code>gest g resource</code> and <code>gest g module</code> create the module and add this import for you.</p></div><h2 id=shared-modules>Shared modules <a href=#shared-modules class=anchor aria-hidden=true><i class="material-icons align-middle">link</i></a></h2><p>Modules are singletons. When two modules import <code>order.Module</code>, both receive the same <code>OrderService</code>.</p><p>To let other modules inject the service, export it:</p><div class="prism-codeblock has-filename"><div class=code-filename>internal/order/module.go</div><pre id=063004a class=language-go>
+  <code>var Module = gest.NewModule(&#34;order&#34;,
+	gest.Providers(NewOrderService),
+	gest.Controllers(NewOrderController),
+	gest.Exports[*OrderService](),
+)</code>
+  </pre></div><p>Any module that imports <code>order.Module</code> can now ask for <code>*order.OrderService</code> in its constructors.</p><div class="callout callout-warning"><p class=callout-title>WARNING</p><p>A module is identified by its pointer. Create it once, in a package variable, and import that variable everywhere. Two calls of <code>gest.NewModule</code> make two modules.</p></div><h2 id=module-re-exporting>Module re-exporting <a href=#module-re-exporting class=anchor aria-hidden=true><i class="material-icons align-middle">link</i></a></h2><p>A module can export a provider that it imports itself. Here, everything that imports <code>CoreModule</code> also receives the database:</p><div class=prism-codeblock><pre id=4e6ea03 class=language-go>
+  <code>var CoreModule = gest.NewModule(&#34;core&#34;,
+	gest.Imports(DatabaseModule),
+	gest.Exports[*Database](),
+)</code>
+  </pre></div><h2 id=global-modules>Global modules <a href=#global-modules class=anchor aria-hidden=true><i class="material-icons align-middle">link</i></a></h2><p>Some things are needed everywhere, such as the database. Instead of importing them in every module, make the module global:</p><div class=prism-codeblock><pre id=d331c8a class=language-go>
+  <code>var DatabaseModule = gest.NewModule(&#34;database&#34;,
+	gest.Global(),
+	gest.Providers(NewDatabase),
+	gest.Exports[*Database](),
+)</code>
+  </pre></div><p>It must still be imported <strong>once</strong>, usually by the root module.</p><div class="callout callout-hint"><p class=callout-title>HINT</p><p>Global modules save some typing, but hide what a module depends on. Prefer imports for everything that is not needed in most places.</p></div><h2 id=dynamic-modules>Dynamic modules <a href=#dynamic-modules class=anchor aria-hidden=true><i class="material-icons align-middle">link</i></a></h2><p>A module that needs settings is a function that returns one. This is how the extensions of Gest work:</p><div class=prism-codeblock><pre id=0185228 class=language-go>
+  <code>func MailModule(sender string) *gest.Module {
+	return gest.NewModule(&#34;mail&#34;,
+		gest.Providers(func() *Mailer { return NewMailer(sender) }),
+		gest.Exports[*Mailer](),
+	)
+}</code>
+  </pre></div><p>When the settings come from another provider, use the <code>ModuleFrom</code> function that every extension has. Its first argument is a constructor, so its parameters are injected:</p><div class=prism-codeblock><pre id=f89f858 class=language-go>
+  <code>var HTTPModule = echo.ModuleFrom(func(s Settings) echo.Config {
+	return echo.Config{Port: s.Port}
+}, SettingsModule)</code>
+  </pre></div><p>The modules after the constructor are the imports it needs.</p></div><script src=/docs/js/mermaid.min.a4a583544e57b0ee421947966ee3a1ece84217be936d80e4ebb1ab6e798219816de5512403f79735bfef34e4d955e6cd.js integrity=sha384-pKWDVE5XsO5CGUeWbuOh7OhCF76TbYDk67GrbnmCGYFt5VEkA/eXNb/vNOTZVebN></script><script>const config={startOnLoad:!0,logLevel:"error",align:"center",theme:"null"};mermaid.initialize(config)</script></div><div><hr class=doc-hr><div id=doc-nav class=d-print-none><div class="row flex-xl-nowrap"><div class="col-sm-6 pt-2 doc-next"><a href=/docs/overview/providers/><div class="card h-100 my-1"><div class="card-body py-2"><p class="card-title fs-5 fw-semibold lh-base mb-0"><i class="material-icons align-middle">navigate_before</i> Providers</p><p class="card-text ms-2">Move logic into services and …</p></div></div></a></div><div class="col-sm-6 pt-2 doc-prev"><a class=ms-auto href=/docs/overview/middleware/><div class="card h-100 my-1 text-end"><div class="card-body py-2"><p class="card-title fs-5 fw-semibold lh-base mb-0">Middleware <i class="material-icons align-middle">navigate_next</i></p><p class="card-text me-2">Run code before the route …</p></div></div></a></div></div></div></div></div></div></div></div><footer class="shadow py-3 d-print-none"><div class=container-fluid><div class="row align-items-center"><div class=col><div class="text-sm-start text-center mx-md-2"><p class=mb-0>© 2026 GestGo. Built with <a href=https://github.com/colinwilson/lotusdocs><strong>Lotus Docs</strong></a></p></div></div></div></div></footer></main></div></div><button onclick=topFunction() id=back-to-top aria-label="Back to Top Button" class="back-to-top fs-5"><svg width="24" height="24"><path d="M12 10.224l-6.3 6.3-1.38-1.372L12 7.472l7.68 7.68-1.38 1.376z" style="fill:#fff"/></svg></button>
+<script>(()=>{var e=document.getElementById("mode");e!==null&&(window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{e.matches?(localStorage.setItem("theme","dark"),document.documentElement.setAttribute("data-dark-mode","")):(localStorage.setItem("theme","light"),document.documentElement.removeAttribute("data-dark-mode"))}),e.addEventListener("click",()=>{document.documentElement.toggleAttribute("data-dark-mode"),localStorage.setItem("theme",document.documentElement.hasAttribute("data-dark-mode")?"dark":"light")}),localStorage.getItem("theme")==="dark"?document.documentElement.setAttribute("data-dark-mode",""):document.documentElement.removeAttribute("data-dark-mode"))})()</script><script src=/docs/js/bootstrap.c7927bdd82eceb076739257add3f4b0e11379da037c07d5c7110daeb6de0e3edcb2de867604550f88815157e4ec4ddb7.js integrity=sha384-x5J73YLs6wdnOSV63T9LDhE3naA3wH1ccRDa623g4+3LLehnYEVQ+IgVFX5OxN23 defer></script><script type=text/javascript src=https://gestgo.github.io/docs/js/bundle.min.76ae93cc0f2ce40cc9872ff834f6cb0630d278dc2a422a11fbc2af122d3419b348ea4a64affeb5c216b4b96d73fe7b82.js integrity=sha384-dq6TzA8s5AzJhy/4NPbLBjDSeNwqQioR+8KvEi00GbNI6kpkr/61wha0uW1z/nuC crossorigin=anonymous defer></script><script type=module>
+    var suggestions = document.getElementById('suggestions');
+    var search = document.getElementById('flexsearch');
+
+    const flexsearchContainer = document.getElementById('FlexSearchCollapse');
+
+    const hideFlexsearchBtn = document.getElementById('hideFlexsearch');
+
+    const configObject = { toggle: false }
+    const flexsearchContainerCollapse = new Collapse(flexsearchContainer, configObject) 
+
+    if (search !== null) {
+        document.addEventListener('keydown', inputFocus);
+        flexsearchContainer.addEventListener('shown.bs.collapse', function () {
+            search.focus();
+        });
+        
+        var topHeader = document.getElementById("top-header");
+        document.addEventListener('click', function(elem) {
+            if (!flexsearchContainer.contains(elem.target) && !topHeader.contains(elem.target))
+                flexsearchContainerCollapse.hide();
+        });
+    }
+
+    hideFlexsearchBtn.addEventListener('click', () =>{
+        flexsearchContainerCollapse.hide()
+    })
+
+    function inputFocus(e) {
+        if (e.ctrlKey && e.key === '/') {
+            e.preventDefault();
+            flexsearchContainerCollapse.toggle();
+        }
+        if (e.key === 'Escape' ) {
+            search.blur();
+            
+            flexsearchContainerCollapse.hide();
+        }
+    };
+
+    document.addEventListener('click', function(event) {
+
+    var isClickInsideElement = suggestions.contains(event.target);
+
+    if (!isClickInsideElement) {
+        suggestions.classList.add('d-none');
+    }
+
+    });
+
+    
+
+
+    document.addEventListener('keydown',suggestionFocus);
+
+    function suggestionFocus(e) {
+    const suggestionsHidden = suggestions.classList.contains('d-none');
+    if (suggestionsHidden) return;
+
+    const focusableSuggestions= [...suggestions.querySelectorAll('a')];
+    if (focusableSuggestions.length === 0) return;
+
+    const index = focusableSuggestions.indexOf(document.activeElement);
+
+    if (e.key === "ArrowUp") {
+        e.preventDefault();
+        const nextIndex = index > 0 ? index - 1 : 0;
+        focusableSuggestions[nextIndex].focus();
+    }
+    else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        const nextIndex= index + 1 < focusableSuggestions.length ? index + 1 : index;
+        focusableSuggestions[nextIndex].focus();
+    }
+
+    }
+
+    
+
+
+    (function(){
+
+    var index = new FlexSearch.Document({
+        
+        tokenize: "forward",
+        minlength:  0 ,
+        cache:  100 ,
+        optimize:  true ,
+        document: {
+        id: 'id',
+        store: [
+            "href", "title", "description"
+        ],
+        index: ["title", "description", "content"]
+        }
+    });
+
+
+    
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+
+    
+
+    
+
+    index.add(
+            {
+                id:  0 ,
+                href: "\/docs\/introduction\/",
+                title: "Introduction",
+                description: "A framework for building efficient, well-structured server applications in Go",
+                content: "Gest is a framework for building server-side applications in Go. It brings the architecture of NestJS to Go: modules, dependency injection, controllers, and one request pipeline of guards, interceptors, pipes and filters.\nUnder the hood, Gest serves HTTP with Echo and builds the dependency graph with Uber Fx. It adds a level of structure above them, and still lets you reach them directly when you need to.\nPhilosophy linkGo has excellent libraries for every single task: routers, database drivers, message clients. What it leaves to you is architecture. Each team decides again where validation goes, how services find each other, and how the same rule applies to HTTP, gRPC and messages.\nGest gives one answer to these questions. The answer is the one that NestJS made popular, expressed in ordinary Go: controllers are structs, routes are values, and the compiler checks both.\nThree rules guide the design:\nOne pipeline for every transport. A guard written for HTTP also protects gRPC methods, message handlers and AI tools. Mistakes stop the application at start-up. A missing provider or a duplicate route is an error with a clear message, never a surprise at run time. The layer below stays reachable. You can always get at *echo.Echo or *grpc.Server. Installation linkTo get started, create a project with the "
+            }
+        );
+    index.add(
+            {
+                id:  1 ,
+                href: "\/docs\/overview\/",
+                title: "Overview",
+                description: "The building blocks of a Gest application, one at a time",
+                content: ""
+            }
+        );
+    index.add(
+            {
+                id:  2 ,
+                href: "\/docs\/overview\/first-steps\/",
+                title: "First steps",
+                description: "Create a project, run it and look around",
+                content: "In this set of articles, you will learn the core fundamentals of Gest. To get to know the building blocks, we will build one small application, a shop that takes orders, and add to it on every page.\nPrerequisites linkYou need Go 1.26 or later.\nSetup linkInstall the CLI, and create a project:\ngo install github.com/gestgo/gest/cmd/gest@v0.1.0-rc.2 gest new github.com/me/shop cd shop The shop directory now contains a few files:\nshop/ ├── main.go ├── Dockerfile └── internal/ └── app/ ├── module.go ├── controller.go └── app_test.go File Purpose main.go The entry point. It creates the application and runs it module.go The root module of the application controller.go A controller with a single route app_test.go A test of that route The entry point creates the application from its root module:\nmain.go package main import ( \"log/slog\" \"github.com/me/shop/internal/app\" \"github.com/gestgo/gest/package/core/gest\" ) func main() { gest.New(app.Module(8080), gest.WithGlobal(gest.LoggingInterceptor(slog.Default())), ).MustRun() } gest.New checks the modules and builds every object. MustRun starts the application and returns after Ctrl+C, once the running requests have finished. The generated file also reads the port from the PORT variable.\nPlatform linkThe root module imports echo.Module, which serves HTTP. Gest itself knows nothing about HTTP: every transport is a module that you import when you need it. The same controllers can also answer "
+            }
+        );
+    index.add(
+            {
+                id:  3 ,
+                href: "\/docs\/overview\/controllers\/",
+                title: "Controllers",
+                description: "Handle incoming requests and return responses",
+                content: "Controllers are responsible for handling incoming requests and returning responses to the client.\nA controller groups the routes of one part of the application. The routing mechanism decides which controller receives each request. A controller usually has several routes, and each one performs a different action.\nflowchart LR C([Client]) --\u003e|HTTP request| A[OrderController] C --\u003e|HTTP request| B[UserController] C --\u003e|HTTP request| D[...] Routing linkA controller is a struct that embeds gest.Controller. The path tag is the prefix of all its routes. Each exported method without parameters that returns a gest.Route declares one route:\ninternal/order/controller.go type OrderController struct { gest.Controller `path:\"/orders\"` } func NewOrderController() *OrderController { return \u0026OrderController{} } // List handles GET /orders. func (c *OrderController) List() gest.Route { return gest.Get(\"\", func(ctx context.Context, _ gest.Empty) ([]string, error) { return []string{\"This route returns all orders\"}, nil }) } HINT\nTo create a resource with a controller, run gest g resource order.\nList does not handle a request. Gest calls it once at start-up and registers the route that it returns. The function inside is what runs for each request.\nThe path of a route is the prefix of the controller, followed by the path given to gest.Get. The name of the method does not matter to clients. It identifies the route in logs and tests, as OrderController.List.\nThere is one function for each of the usual HTTP methods: gest.Get, gest.Post, gest.Put, gest.Patch and gest.Delete.\nHandlers linkEvery handler has the same shape. It takes a context and one input, and returns one output and an error:\nfunc(ctx context.Context, in In) (Out, error) This shape is the same for every transport. That is why a handler can serve HTTP today and gRPC tomorrow. Use gest.Empty for an input or output that does not exist.\nRequest payloads linkWhere other frameworks inject the body, the parameters and the headers one by one, Gest describes the whole input as one struct. This is a DTO (data transfer object). Tags name the source of each field:\ninternal/order/dto.go // CreateOrderDTO is the body of POST /orders. type CreateOrderDTO struct { Name string `json:\"name\" validate:\"required,max=200\"` } internal/order/controller.go // Create handles POST /orders. func (c *OrderController) Create() gest.Route { return gest.Post(\"\", func(ctx context.Context, in CreateOrderDTO) (Order, error) { return Order{ID: \"1\", Name: in.Name}, nil }) } Tag Source In NestJS json:\"name\" The body @Body() param:\"id\" The path @Param('id') query:\"limit\" The query string @Query('limit') header:\"Accept-Language\" A header @Headers('accept-language') Values are converted to the type of the field, and validate tags are checked before the handler runs. "
+            }
+        );
+    index.add(
+            {
+                id:  4 ,
+                href: "\/docs\/overview\/providers\/",
+                title: "Providers",
+                description: "Move logic into services and inject them",
+                content: "Providers are a core concept in Gest. Services, repositories, factories and clients can all be providers. The key idea is that a provider can be injected as a dependency: objects say what they need, and Gest creates and connects them.\nflowchart LR A[OrderController] --\u003e S[OrderService] B[ReportController] --\u003e S S --\u003e D[Database] Controllers should handle requests and delegate the complex work. That work belongs in providers.\nServices linkLet’s start with a simple OrderService, which stores and returns orders. The controller will use it.\ninternal/order/service.go type OrderService struct { mu sync.Mutex orders []Order } func NewOrderService() *OrderService { return \u0026OrderService{} } func (s *OrderService) Create(_ context.Context, in CreateOrderDTO) (Order, error) { s.mu.Lock() defer s.mu.Unlock() order := Order{ID: strconv.Itoa(len(s.orders) + 1), Name: in.Name} s.orders = append(s.orders, order) return order, nil } func (s *OrderService) List(_ context.Context, _ gest.Empty) ([]Order, error) { s.mu.Lock() defer s.mu.Unlock() return slices.Clone(s.orders), nil } OrderService is an ordinary struct with an ordinary constructor. There is nothing like @Injectable(): any constructor function can be a provider.\nWARNING\nRequests run at the same time, in different goroutines. Protect the state that a service keeps in memory, here with a mutex.\nDependency injection linkThe controller asks for the service in its constructor:\ninternal/order/controller.go type OrderController struct { gest.Controller `path:\"/orders\"` service *OrderService } func NewOrderController(s *OrderService) *OrderController { return \u0026OrderController{service: s} } // Create handles POST /orders. func (c *OrderController) Create() gest.Route { return gest.Post(\"\", c.service.Create) } // List handles GET /orders. func (c *OrderController) List() gest.Route { return gest.Get(\"\", c.service.List) } Gest looks at the parameter types of NewOrderController, finds the provider of *OrderService, and passes it in.\nThe methods of the service have the shape of a handler, so the routes point straight at them. The controller only says where each action is available.\nProvider registration linkNow that there is a provider and a consumer, register both in the module:\ninternal/order/module.go var Module = gest.NewModule(\"order\", gest.Providers(NewOrderService), gest.Controllers(NewOrderController), ) If you forget the first line, the application does not start. The error names the constructor, the type that it needs, and the module.\nConstructors that fail linkA constructor may return an error as its last result. This stops the application before it accepts any request:\nfunc NewPriceList(path string) (*PriceList, error) { data, err := os.ReadFile(path) if err != nil { return nil, fmt.Errorf(\"read prices: %w\", err) } return ParsePriceList(data) } Scopes linkEvery provider is created once, when the application starts, and lives until it stops. There are no request-scoped providers. What belongs to one request, such as the current user, travels in the context.Context; see "
+            }
+        );
+    index.add(
+            {
+                id:  5 ,
+                href: "\/docs\/overview\/modules\/",
+                title: "Modules",
+                description: "Organise the application into features",
+                content: "A module groups the controllers and providers of one feature. Every application has at least one, the root module, which is where Gest starts to build the application.\nflowchart TD App[app] --\u003e Order[order] App --\u003e User[user] Order --\u003e Database[database] User --\u003e Database Small applications can live with the root module alone. For most, one module for each group of related capabilities keeps the code easy to find and to change.\ngest.NewModule takes a name and any of these options:\nOption Meaning gest.Providers Constructors of the providers in this module gest.Controllers Constructors of the controllers in this module gest.Imports Modules whose exported providers this module uses gest.Exports A provider that is available to modules that import this one A module encapsulates its providers. Another module can inject a provider only if it was exported and the module was imported. You can think of the exports as the public API of a module.\nFeature modules linkOrderController and OrderService belong together, so they share a module:\ninternal/order/module.go // Package order manages orders. package order import \"github.com/gestgo/gest/package/core/gest\" var Module = gest.NewModule(\"order\", gest.Providers(NewOrderService), gest.Controllers(NewOrderController), ) Then import it into the root module:\ninternal/app/module.go func Module(port int) *gest.Module { return gest.NewModule(\"app\", gest.Imports( order.Module, echo.Module(echo.Config{Port: port}), ), ) } HINT\ngest g resource and gest g module create the module and add this import for you.\nShared modules linkModules are singletons. When two modules import order.Module, both receive the same OrderService.\nTo let other modules inject the service, export it:\ninternal/order/module.go var Module = gest.NewModule(\"order\", gest.Providers(NewOrderService), gest.Controllers(NewOrderController), gest.Exports[*OrderService](), ) Any module that imports order.Module can now ask for *order.OrderService in its constructors.\nWARNING\nA module is identified by its pointer. Create it once, in a package variable, and import that variable everywhere. Two calls of gest.NewModule make two modules.\nModule re-exporting linkA module can export a provider that it imports itself. Here, everything that imports CoreModule also receives the database:\nvar CoreModule = gest.NewModule(\"core\", gest.Imports(DatabaseModule), gest.Exports[*Database](), ) Global modules linkSome things are needed everywhere, such as the database. Instead of importing them in every module, make the module global:\nvar DatabaseModule = gest.NewModule(\"database\", gest.Global(), gest.Providers(NewDatabase), gest.Exports[*Database](), ) It must still be imported once, usually by the root module.\nHINT\nGlobal modules save some typing, but hide what a module depends on. Prefer imports for everything that is not needed in most places.\nDynamic modules linkA module that needs settings is a function that returns one. This is how the extensions of Gest work:\nfunc MailModule(sender string) *gest.Module { return gest.NewModule(\"mail\", gest.Providers(func() *Mailer { return NewMailer(sender) }), gest.Exports[*Mailer](), ) } When the settings come from another provider, use the ModuleFrom function that every extension has. Its first argument is a constructor, so its parameters are injected:\nvar HTTPModule = echo.ModuleFrom(func(s Settings) echo.Config { return echo.Config{Port: s.Port} }, SettingsModule) The modules after the constructor are the imports it needs.\n"
+            }
+        );
+    index.add(
+            {
+                id:  6 ,
+                href: "\/docs\/overview\/middleware\/",
+                title: "Middleware",
+                description: "Run code before the route handler",
+                content: "Middleware runs before Gest looks at a request. It belongs to the HTTP server, so it can change the request and the response, or end the request on its own.\nflowchart LR C([Client]) --\u003e M[Middleware] --\u003e P[Gest pipeline] --\u003e H[Handler] Gest does not add its own kind of middleware. The HTTP transport uses Echo, and accepts any Echo middleware.\nApplying middleware linkPass it to echo.Module. It then runs for every request, in the given order:\ninternal/app/module.go import ( \"github.com/gestgo/gest/package/core/gest\" \"github.com/gestgo/gest/package/extension/echo\" labstack \"github.com/labstack/echo/v4\" \"github.com/labstack/echo/v4/middleware\" ) var Module = gest.NewModule(\"app\", gest.Imports( echo.Module(echo.Config{ Port: 8080, Middleware: []labstack.MiddlewareFunc{ middleware.RequestID(), middleware.CORS(), middleware.Gzip(), }, }), )) Writing middleware linkA middleware takes the next handler and returns a new one:\nfunc ServerHeader(next labstack.HandlerFunc) labstack.HandlerFunc { return func(c labstack.Context) error { c.Response().Header().Set(\"Server\", \"shop\") return next(c) } } WARNING\nIf a middleware neither calls next nor writes a response, the client receives an empty one.\nMiddleware written for net/http works too, through labstack.WrapMiddleware.\nMiddleware or something else? linkMiddleware does not know which route will run, and it exists for HTTP only. Most of what other frameworks do in middleware is better done in a later step, where it works for every transport:\nTo… Use Handle CORS, compression or raw requests Middleware Decide whether a caller may continue A "
+            }
+        );
+    index.add(
+            {
+                id:  7 ,
+                href: "\/docs\/overview\/exception-filters\/",
+                title: "Exception filters",
+                description: "Turn errors into responses",
+                content: "Gest has a built-in layer that handles every error your code does not handle itself. It turns the error into a response that suits the transport: a status and a JSON body for HTTP, a status code for gRPC, and so on.\nflowchart LR C([Client]) --\u003e P[Pipeline] --\u003e H[Handler] H -. error .-\u003e F[Filter] P -. error .-\u003e F F -. response .-\u003e C An error that Gest does not recognise becomes an “internal error”. A panic is treated the same way:\n{ \"statusCode\": 500, \"code\": \"internal\", \"message\": \"internal error\" } HINT\nThe client never sees the original message, because it may contain secrets such as a connection string. You find it in the log.\nThrowing standard errors linkIn Go, a handler returns its errors. To tell the client what went wrong, return one of Gest’s own:\ninternal/order/service.go func (s *OrderService) FindOne(ctx context.Context, in FindOrderDTO) (Order, error) { order, err := s.load(ctx, in.ID) if errors.Is(err, sql.ErrNoRows) { return Order{}, gest.NotFound(\"order %s not found\", in.ID) } return order, err } The client receives:\n{ \"statusCode\": 404, \"code\": \"not_found\", \"message\": \"order 7 not found\" } The service says what happened and knows nothing about HTTP. Each transport translates the code:\nConstructor Code HTTP gRPC gest.BadInput bad_input 400 InvalidArgument gest.Unauthorized unauthorized 401 Unauthenticated gest.Forbidden forbidden 403 PermissionDenied gest.NotFound not_found 404 NotFound gest.Conflict conflict 409 AlreadyExists gest.NewError(gest.CodeTooManyRequests, …) too_many_requests 429 ResourceExhausted gest.Unavailable unavailable 503 Unavailable gest.NewError(gest.CodeTimeout, …) timeout 504 DeadlineExceeded Any other error, or a panic internal 500 Internal Details and causes linkWithDetails sends more information to the client. Wrap keeps the cause for the log, and never sends it:\nfunc outOfStock(left int) error { return gest.Conflict(\"not enough stock\").WithDetails(map[string]int{\"left\": left}) } func paymentDown(cause error) error { return gest.Unavailable(\"payment is down\").Wrap(cause) } Exception filters linkThe built-in layer is enough for most cases. Write a filter when you want control over the errors of a route, for example to translate those of a library in one place instead of in every service:\ninternal/database/filter.go // NotFoundFilter reports missing rows as \"not found\". type NotFoundFilter struct{} func NewNotFoundFilter() *NotFoundFilter { return \u0026NotFoundFilter{} } func (f *NotFoundFilter) Catch(ec *gest.ExecutionContext, err error) (any, error) { if errors.Is(err, sql.ErrNoRows) { return nil, gest.NotFound(\"no such record\") } return nil, err } Catch returns the error to report. If it returns a nil error, its first result is sent as if the handler had succeeded.\nHINT\ngest g filter creates the file. For something this small, gest.FilterFunc turns a function into a filter.\nBinding filters linkA filter can apply to one route, to a controller, or to the whole application.\nFor one route:\nfunc (c *OrderController) FindOne() gest.Route { return gest.Get(\"/{id}\", c.service.FindOne).Filters(NewNotFoundFilter()) } For every route of a controller, add a method named Filters:\nfunc (c *OrderController) Filters() []gest.Filter { return []gest.Filter{NewNotFoundFilter()} } For every route of the application:\nmain.go func main() { gest.New(app.Module(8080), gest.WithGlobal(NewNotFoundFilter())).MustRun() } Filters run from the inside out: first those of the route, then those of the controller, then the global ones. All other parts of the pipeline run in the opposite order.\nErrors without a caller linkEvents and jobs have nobody to answer. For them, the code decides whether to try again. internal, unavailable, timeout and too_many_requests may pass, so the work is retried. The other codes would fail again, so it is not.\n"
+            }
+        );
+    index.add(
+            {
+                id:  8 ,
+                href: "\/docs\/overview\/pipes\/",
+                title: "Pipes",
+                description: "Validate and transform the input",
+                content: "A pipe works on the input of a handler, just before the handler runs. Pipes have two typical uses:\ntransformation: change the input into the form you want validation: check the input, and refuse it if something is wrong flowchart LR C([Client]) --\u003e D[Decode] --\u003e P[Pipes] --\u003e V[Validation] --\u003e H[Handler] If one of these steps fails, the handler never runs, and the error goes to the "
+            }
+        );
+    index.add(
+            {
+                id:  9 ,
+                href: "\/docs\/overview\/guards\/",
+                title: "Guards",
+                description: "Decide who may call a route",
+                content: "A guard has a single responsibility. It decides whether a request may reach the handler, depending on permissions, roles or other conditions. This is often called authorization.\nflowchart LR C([Client]) --\u003e G{Guard} G --\u003e|true| H[Handler] G --\u003e|false| E[403 Forbidden] A guard knows which route is about to run, which middleware does not. It also works for every transport: the guard below protects an HTTP route, a gRPC method and an AI tool alike.\nHINT\nGuards run after middleware, but before interceptors and pipes.\nAuthentication guard linkThe first guard finds out who the caller is. It reads the token, verifies it, and stores the user:\ninternal/auth/guard.go // User is an authenticated caller. type User struct { Name string Role string } // AuthGuard lets callers with a valid token through. type AuthGuard struct{ tokens *TokenService } func NewAuthGuard(t *TokenService) *AuthGuard { return \u0026AuthGuard{tokens: t} } func (g *AuthGuard) CanActivate(ec *gest.ExecutionContext) (bool, error) { user, err := g.tokens.Verify(ec, ec.Header(\"Authorization\")) if err != nil { return false, gest.Unauthorized(\"invalid token\") } ec.SetPrincipal(user) return true, nil } CanActivate returns whether the call may continue:\ntrue: the next step runs false: the caller receives a forbidden error an error: the caller receives that error WARNING\nHeaders come from the client, and anyone can write anything into them. Trust the caller only after you have verified a token, as above.\nExecution context linkThe argument is a *gest.ExecutionContext. It is a context.Context that also knows the route, the headers and the authenticated caller. "
+            }
+        );
+    index.add(
+            {
+                id:  10 ,
+                href: "\/docs\/overview\/interceptors\/",
+                title: "Interceptors",
+                description: "Wrap the handler with extra logic",
+                content: "An interceptor wraps the handler. With it, you can:\nrun extra logic before and after the handler change the result, or the error skip the handler completely, for example when the answer is cached flowchart LR C([Client]) --\u003e I1[Interceptor: before] --\u003e H[Handler] --\u003e I2[Interceptor: after] --\u003e C Basics linkAn interceptor receives the execution context and next. Calling next() runs the rest of the pipeline and returns what the handler returned:\ninternal/timing/interceptor.go // TimingInterceptor logs how long each call takes. type TimingInterceptor struct{ log *slog.Logger } func NewTimingInterceptor(log *slog.Logger) *TimingInterceptor { return \u0026TimingInterceptor{log: log} } func (i *TimingInterceptor) Intercept(ec *gest.ExecutionContext, next gest.Next) (any, error) { begin := time.Now() out, err := next() i.log.InfoContext(ec, \"handled\", \"route\", ec.Route().Name(), \"took\", time.Since(begin)) return out, err } HINT\nNestJS returns a stream from next.handle(). Here there is no RxJS: next() is a function call, and the code after it runs when the handler is done.\nBinding interceptors link func (c *OrderController) List() gest.Route { return gest.Get(\"\", c.service.List).Interceptors(c.timing) } As before, a method Interceptors() []gest.Interceptor applies to a whole controller, and gest.WithGlobal or gest.Enhancers to the whole application.\nResponse mapping linkAn interceptor may return something else than the handler did. This one wraps every result in a data field:\ntype Envelope struct { Data any `json:\"data\"` } var WrapData = gest.InterceptorFunc(func(ec *gest.ExecutionContext, next gest.Next) (any, error) { out, err := next() if err != nil { return nil, err } return Envelope{Data: out}, nil }) WARNING\n"
+            }
+        );
+    index.add(
+            {
+                id:  11 ,
+                href: "\/docs\/fundamentals\/",
+                title: "Fundamentals",
+                description: "What happens underneath, and how to test it",
+                content: ""
+            }
+        );
+    index.add(
+            {
+                id:  12 ,
+                href: "\/docs\/fundamentals\/custom-providers\/",
+                title: "Custom providers",
+                description: "Inject values, interfaces and connections",
+                content: ""
+            }
+        );
+    index.add(
+            {
+                id:  13 ,
+                href: "\/docs\/fundamentals\/execution-context\/",
+                title: "Execution context",
+                description: "What guards, interceptors and handlers know about a call",
+                content: "A guard or an interceptor should work for HTTP, gRPC and messages alike. It therefore cannot depend on an HTTP request. Instead, it receives a *gest.ExecutionContext, which describes the call in the same way for every transport.\nThe ExecutionContext linkIt is a context.Context, so you can pass it to a database or a client directly. It adds these methods:\nMethod Returns Route() The route that is about to run Header(name) An HTTP header, gRPC metadata value or message header Principal() The authenticated caller, or nil SetPrincipal(p) Nothing. It stores the caller; call it in a guard WithValue(key, value) Nothing. It adds a value for later steps and the handler Raw() The transport’s own request, such as echo.Context The current user linkA guard stores the user, as "
+            }
+        );
+    index.add(
+            {
+                id:  14 ,
+                href: "\/docs\/fundamentals\/lifecycle-events\/",
+                title: "Lifecycle events",
+                description: "What happens at start-up and shutdown",
+                content: "An application goes through three phases: it starts, it runs, and it stops. Gest lets you run code at each of the points in between.\nLifecycle sequence linkflowchart TD A[Check modules and create providers] --\u003e B[Start hooks: connect] B --\u003e C[Transports start: ports open] C --\u003e D([Running]) D --\u003e|SIGINT, SIGTERM| E[BeforeShutdown] E --\u003e F[Shutdown delay: still serving] F --\u003e G[Transports stop: running handlers finish] G --\u003e H[Stop hooks: disconnect] If a step of the start-up fails, everything that was already started is stopped again, and Run returns the error.\nRunning link main.go func main() { application := gest.New(app.Module(8080)) if err := application.Run(); err != nil { // returns after SIGINT or SIGTERM log.Fatal(err) } } MustRun does the same, and exits with status 1 on an error.\nStart and stop hooks linkA provider that opens something adds hooks to fx.Lifecycle:\nfunc NewDatabase(lc fx.Lifecycle) *Database { db := \u0026Database{} lc.Append(fx.StartStopHook(db.Connect, db.Close)) return db } This corresponds to onModuleInit and onApplicationShutdown in NestJS.\nBefore shutdown linkA controller with a BeforeShutdown method is told as soon as shutdown begins, while requests are still being served:\nfunc (c *OrderController) BeforeShutdown(ctx context.Context) { c.log.InfoContext(ctx, \"shutting down\") } Zero-downtime deployments linkWhen a platform such as Kubernetes stops an instance, its load balancer needs a moment to notice. Requests that arrive in the meantime would fail. A shutdown delay avoids this:\nmain.go func main() { gest.New(app.Module(8080), gest.WithShutdownDelay(5*time.Second), gest.WithStopTimeout(40*time.Second), ).MustRun() } Combine it with the "
+            }
+        );
+    index.add(
+            {
+                id:  15 ,
+                href: "\/docs\/fundamentals\/testing\/",
+                title: "Testing",
+                description: "Test services, routes and whole applications",
+                content: "Gest builds an application from constructors. A test can therefore build the same application, replace what it does not want, and call the rest.\nUnit testing linkA service is a plain struct. You can test it without Gest:\ninternal/order/service_test.go func TestService(t *testing.T) { s := NewOrderService() order, err := s.Create(t.Context(), CreateOrderDTO{Name: \"tea\"}) if err != nil || order.Name != \"tea\" { t.Errorf(\"order = %+v, %v\", order, err) } } Testing routes linkA unit test skips guards, pipes and validation. gesttest runs them. gesttest.New starts a module without opening any port, and gesttest.Call runs one of its routes:\ninternal/order/order_test.go func TestCreate(t *testing.T) { app := gesttest.New(t, Module) order, err := gesttest.Call[Order](app, \"OrderController.Create\", CreateOrderDTO{Name: \"tea\"}, gesttest.Header(\"Authorization\", \"Bearer token\")) if err != nil || order.Name != \"tea\" { t.Errorf(\"order = %+v, %v\", order, err) } _, err = gesttest.Call[Order](app, \"OrderController.Create\", CreateOrderDTO{}) if gest.AsError(err).Code != gest.CodeBadInput { t.Errorf(\"an order without a name: %v\", err) } } Routes are named Controller.Method. The application stops by itself at the end of the test.\nHINT\ngesttest.Principal(user) sets the caller directly, so that a guard can find them without a token.\nEvents and commands stay inside the process and run normally. Schedules do not fire; call their routes instead.\nOverriding providers linkgest.WithOverride replaces a provider by its type, wherever it is in the application:\ntype fakeMailer struct{ sent int } func (m *fakeMailer) Send(context.Context, string, string) error { m.sent++; return nil } func TestSendsMail(t *testing.T) { mailer := \u0026fakeMailer{} app := gesttest.New(t, Module, gest.WithOverride(gest.As[Mailer](gest.Value(mailer)))) if _, err := gesttest.Call[Order](app, \"OrderController.Create\", CreateOrderDTO{Name: \"tea\"}); err != nil { t.Fatal(err) } if mailer.sent != 1 { t.Errorf(\"sent %d mails, want 1\", mailer.sent) } } End-to-end testing linkgesttest.Start runs a module as in production, with its servers. Port 0 picks a free port, and fx.Populate hands you the server:\ne2e_test.go func TestHTTP(t *testing.T) { var server *echo.Server root := gest.NewModule(\"test\", gest.Imports(Module, echo.Module(echo.Config{Port: 0}))) gesttest.Start(t, root, gest.WithFx(fx.Populate(\u0026server))) res, err := http.Get(\"http://\" + server.Addr().String() + \"/orders\") if err != nil { t.Fatal(err) } defer res.Body.Close() if res.StatusCode != http.StatusOK { t.Errorf(\"status = %d\", res.StatusCode) } } gesttest.Eventually waits for something that happens in the background, such as an event handler.\n"
+            }
+        );
+    index.add(
+            {
+                id:  16 ,
+                href: "\/docs\/fundamentals\/custom-transports\/",
+                title: "Custom transports",
+                description: "Connect Gest to another protocol",
+                content: "Every way into an application is a transport: HTTP, gRPC, a message broker, a schedule. The ones that come with Gest have no special rights. You can write your own in the same way.\nThe interface link type Transport interface { Kinds() []gest.Kind Mount(rt *gest.Runtime, routes []*gest.Route) error Start(ctx context.Context) error Stop(ctx context.Context) error } Method Task Kinds Lists the kinds of route that this transport serves Mount Receives all routes of those kinds, once, before the start Start Returns when the transport is ready, or with an error Stop Takes no more work, and waits for running handlers Declaring routes linkA package that offers a transport also offers a function that creates its routes:\nconst KindSMS gest.Kind = \"sms\" // OnSMS handles text messages that begin with a keyword. func OnSMS[In any](keyword string, fn func(context.Context, In) error) gest.Route { return gest.NewRoute(KindSMS, \"\", keyword, func(ctx context.Context, in In) (gest.Empty, error) { return gest.Empty{}, fn(ctx, in) }) } Running handlers linkFor each call, the transport runs rt.Execute. This applies the whole pipeline, from the guards to the filters. On failure it always returns a *gest.Error:\nfunc (s *SMSServer) receive(ctx context.Context, route *gest.Route, body []byte) { if s.running.Begin() != nil { return // shutting down } defer s.running.End() _, err := s.rt.Execute(ctx, route, gest.Input{ Decode: func(into any) error { return json.Unmarshal(body, into) }, }) if err != nil { s.reply(ctx, gest.AsError(err).Message) } } s.running is a gest.Drainer. It counts running calls, so Stop can wait for them with s.running.Drain(ctx).\nIf a running transport breaks, for example because its connection is gone for good, rt.Fail(err) stops the application.\nRegistering link var SMSModule = gest.NewModule(\"sms\", gest.Transports(NewSMSServer)) HINT\ngesttest.TestTransport checks that a transport treats guards, invalid input, errors, panics and shutdown like the others do. For a message broker, implement msg.Driver instead and check it with msgtest.Suite.\n"
+            }
+        );
+    index.add(
+            {
+                id:  17 ,
+                href: "\/docs\/techniques\/",
+                title: "Techniques",
+                description: "Configuration, databases, caching, queues and other everyday needs",
+                content: ""
+            }
+        );
+    index.add(
+            {
+                id:  18 ,
+                href: "\/docs\/techniques\/configuration\/",
+                title: "Configuration",
+                description: "Load settings from files, the environment and flags",
+                content: "Applications run in different environments, and each one needs its own settings: another database, another port, other credentials. The config package loads them into a struct of yours, from files, environment variables and flags, and checks them before the application starts.\nOverview linkThe config package provides a type-safe, generic configuration system that can load and merge settings from multiple sources: files, environment variables, and command-line flags.\nKey features:\nGeneric \u0026 type-safe — define your config as a plain Go struct Multi-source — combine file, env, and flag loaders in any order Priority-based merging — loaders listed last have the highest priority Custom merge strategies — deep merge (default) or shallow merge Validation — validate config after loading Installation link go get github.com/gestgo/gest/package/common/config@v0.1.0-rc.2 go get github.com/gestgo/gest/package/common/config/loader@v0.1.0-rc.2 Quick Start link package main import ( \"fmt\" \"log\" \"github.com/gestgo/gest/package/common/config\" \"github.com/gestgo/gest/package/common/config/loader\" ) type AppConfig struct { Server struct { Host string `mapstructure:\"host\"` Port int `mapstructure:\"port\"` } `mapstructure:\"server\"` Database struct { DSN string `mapstructure:\"dsn\"` } `mapstructure:\"database\"` } func main() { cfg := config.New[AppConfig]( loader.NewFileLoader(\"config.yaml\", \"yaml\"), // lowest priority loader.NewEnvLoader(\"APP\"), // highest priority ) if err := cfg.Load(); err != nil { log.Fatal(err) } appCfg := cfg.Get() fmt.Printf(\"Server: %s:%d\\n\", appCfg.Server.Host, appCfg.Server.Port) } Defining Your Config Struct linkUse mapstructure tags to map config keys to struct fields:\ntype AppConfig struct { Server struct { Host string `mapstructure:\"host\"` Port int `mapstructure:\"port\"` } `mapstructure:\"server\"` Database struct { Host string `mapstructure:\"host\"` Port int `mapstructure:\"port\"` Name string `mapstructure:\"name\"` Password string `mapstructure:\"password\"` } `mapstructure:\"database\"` Features map[string]bool `mapstructure:\"features\"` } If a field has no mapstructure tag, the lowercased field name is used automatically.\nLoaders linkLoaders are the sources from which configuration is read. You can combine multiple loaders — they are merged in the order provided, with the last loader having the highest priority.\nFile Loader linkLoads configuration from a file. Supported formats: JSON, YAML, TOML, Properties, HCL.\nimport \"github.com/gestgo/gest/package/common/config/loader\" // YAML fileLoader := loader.NewFileLoader(\"config.yaml\", \"yaml\") // JSON fileLoader := loader.NewFileLoader(\"config.json\", \"json\") // TOML fileLoader := loader.NewFileLoader(\"config.toml\", \"toml\") Example config.yaml:\nserver: host: localhost port: 8080 database: host: localhost port: 5432 name: mydb Environment Variable Loader linkLoads configuration from environment variables. Variables are matched by a prefix and converted automatically:\nAPP_SERVER_HOST → server.host APP_DATABASE_PORT → database.port // With prefix \"APP\", reads APP_* env vars envLoader := loader.NewEnvLoader(\"APP\") // No prefix — server.host is read from SERVER_HOST envLoader := loader.NewEnvLoader(\"\") Bind specific keys manually:\nenvLoader := loader.NewEnvLoader(\"APP\"). WithKeys(\"server.host\", \"server.port\", \"database.password\") By default, every field of your config struct is read from the environment. WithKeys limits that to the keys you name.\nAuto-extract keys from an example value:\nenvLoader := loader.NewEnvLoader(\"APP\"). WithAutoKeys(AppConfig{}) This is what happens by default, so you only need it when the struct you load is not the one that names the keys.\nSetting env vars:\nexport APP_SERVER_HOST=0.0.0.0 export APP_SERVER_PORT=9090 export APP_DATABASE_PASSWORD=secret Flag Loader linkLoads configuration from command-line flags using pflag (POSIX-compliant).\nUsing the global flag set:\nimport ( \"github.com/spf13/pflag\" \"github.com/gestgo/gest/package/common/config/loader\" ) pflag.String(\"server.host\", \"localhost\", \"Server host\") pflag.Int(\"server.port\", 8080, \"Server port\") pflag.Parse() flagLoader := loader.NewFlagLoader(nil) // nil = use pflag.CommandLine Using a custom flag set:\nflags := pflag.NewFlagSet(\"app\", pflag.ExitOnError) flags.String(\"server.host\", \"localhost\", \"Server host\") flags.Int(\"server.port\", 8080, \"Server port\") flags.Parse(os.Args[1:]) flagLoader := loader.NewFlagLoader(flags) Running the app:\n./myapp --server.host=0.0.0.0 --server.port=9090 Only flags given on the command line are loaded. The default value of a flag does not override a file or the environment, so put defaults in the file or use the flag for its help text only.\nFlags with dots (.) automatically create nested structures: --server.port=9090 → Server.Port = 9090\nCombining Multiple Loaders linkYou can stack loaders from multiple sources. Loaders listed last override those listed first.\ncfg := config.New[AppConfig]( loader.NewFileLoader(\"config.yaml\", \"yaml\"), // 1. lowest priority loader.NewEnvLoader(\"APP\"), // 2. overrides file loader.NewFlagLoader(nil), // 3. highest priority ) if err := cfg.Load(); err != nil { log.Fatal(err) } Priority order (highest → lowest):\nSource Priority CLI Flags Highest Environment Variables Medium Config File Lowest Merge Strategies linkDefaultMerge (default) linkDeep merge using reflection. Only non-zero values from the source override the destination.\n// dst = {Server: {Host: \"localhost\", Port: 8080}} // src = {Server: {Port: 9090}} // result = {Server: {Host: \"localhost\", Port: 9090}} ← Host preserved, Port overridden This is the default and works correctly with the multi-loader pattern.\nShallowMerge linkReplaces the entire struct if the source is non-zero. Useful when you want each loader to fully replace the previous config.\ncfg := config.New[AppConfig](loaders...). WithMerge(config.ShallowMerge[AppConfig]) Custom Merge linkImplement your own merge logic:\ncustomMerge := func(dst, src *AppConfig) error { if src.Server.Port != 0 { dst.Server.Port = src.Server.Port } // ... custom rules return nil } cfg := config.New[AppConfig](loaders...). WithMerge(customMerge) Validation linkUsing ValidatorFunc linkThe simplest way to add validation — pass a function directly:\nimport \"github.com/gestgo/gest/package/common/config/core\" cfg := config.New[AppConfig](loaders...). WithValidator(core.ValidatorFunc[AppConfig](func(c *AppConfig) error { if c.Server.Port \u003c 1024 { return fmt.Errorf(\"server.port must be \u003e= 1024, got %d\", c.Server.Port) } if c.Database.Host == \"\" { return fmt.Errorf(\"database.host is required\") } return nil })) Using the Validator Interface linkFor reusable validators, implement the Validator[T] interface:\ntype AppConfigValidator struct{} func (v *AppConfigValidator) Validate(cfg *AppConfig) error { if cfg.Server.Port \u003c 1024 { return fmt.Errorf(\"server.port must be \u003e= 1024\") } return nil } cfg := config.New[AppConfig](loaders...). WithValidator(\u0026AppConfigValidator{}) CompositeValidator linkCombine multiple validators — all must pass:\nportValidator := core.ValidatorFunc[AppConfig](func(c *AppConfig) error { if c.Server.Port \u003c 1024 { return fmt.Errorf(\"server.port must be \u003e= 1024\") } return nil }) dbValidator := core.ValidatorFunc[AppConfig](func(c *AppConfig) error { if c.Database.Host == \"\" { return fmt.Errorf(\"database.host is required\") } return nil }) validator := config.NewCompositeValidator(portValidator, dbValidator) cfg := config.New[AppConfig](loaders...). WithValidator(validator) Accessing Config Data linkAfter calling Load(), retrieve your config with Get() or GetPtr():\nif err := cfg.Load(); err != nil { log.Fatal(err) } // Value copy appCfg := cfg.Get() fmt.Println(appCfg.Server.Port) // Pointer (for passing by reference) appCfgPtr := cfg.GetPtr() fmt.Println(appCfgPtr.Server.Host) Always call Load() before Get(). Calling Get() without Load() returns the zero value of T.\nComplete Example link package main import ( \"fmt\" \"log\" \"github.com/spf13/pflag\" \"github.com/gestgo/gest/package/common/config\" \"github.com/gestgo/gest/package/common/config/core\" \"github.com/gestgo/gest/package/common/config/loader\" ) type AppConfig struct { Server struct { Host string `mapstructure:\"host\"` Port int `mapstructure:\"port\"` } `mapstructure:\"server\"` Database struct { DSN string `mapstructure:\"dsn\"` } `mapstructure:\"database\"` } func main() { // Define flags pflag.String(\"server.host\", \"localhost\", \"Server host\") pflag.Int(\"server.port\", 8080, \"Server port\") pflag.Parse() cfg := config.New[AppConfig]( loader.NewFileLoader(\"config.yaml\", \"yaml\"), loader.NewEnvLoader(\"APP\"), loader.NewFlagLoader(nil), ).WithValidator(core.ValidatorFunc[AppConfig](func(c *AppConfig) error { if c.Server.Port \u003c= 0 { return fmt.Errorf(\"server.port must be \u003e 0\") } return nil })) if err := cfg.Load(); err != nil { log.Fatalf(\"failed to load config: %v\", err) } appCfg := cfg.Get() fmt.Printf(\"Starting server on %s:%d\\n\", appCfg.Server.Host, appCfg.Server.Port) } In a Gest application linkLoad the configuration before the application starts, and provide it as a value:\nfunc main() { cfg := config.New[AppConfig](loader.NewEnvLoader(\"APP\")) if err := cfg.Load(); err != nil { log.Fatal(err) } settings := cfg.Get() gest.New(gest.NewModule(\"app\", gest.Imports(echo.Module(echo.Config{Port: settings.Server.Port})), gest.Providers(gest.Value(settings)), )).MustRun() } Custom Loaders linkYou can create your own loader by implementing the config.Loader interface — a single method:\ntype Loader interface { Load(dst any) error // dst is a pointer to your config struct } Any type with this method is a valid loader and can be passed to config.New[T]().\nExample: Remote Config (HTTP) linkFetch configuration from a remote HTTP endpoint:\npackage remote import ( \"encoding/json\" \"fmt\" \"net/http\" ) type RemoteLoader struct { url string } func NewRemoteLoader(url string) *RemoteLoader { return \u0026RemoteLoader{url: url} } func (r *RemoteLoader) Load(dst any) error { resp, err := http.Get(r.url) if err != nil { return fmt.Errorf(\"remote config fetch failed: %w\", err) } defer resp.Body.Close() if resp.StatusCode != http.StatusOK { return fmt.Errorf(\"remote config returned status %d\", resp.StatusCode) } if err := json.NewDecoder(resp.Body).Decode(dst); err != nil { return fmt.Errorf(\"remote config decode failed: %w\", err) } return nil } Usage:\ncfg := config.New[AppConfig]( loader.NewFileLoader(\"config.yaml\", \"yaml\"), // defaults from file NewRemoteLoader(\"https://config.example.com/app\"), // remote overrides loader.NewEnvLoader(\"APP\"), // env has final say ) Loader Checklist link Requirement Notes Implement Load(dst any) error The only required method Fill dst fields, leave zero values untouched Lets DefaultMerge preserve lower-priority values Return a descriptive error Wrap with fmt.Errorf(\"...: %w\", err) for context Be safe to call multiple times Config.Load() may call each loader once per Load() invocation API Reference linkconfig.New[T] link func New[T any](loaders ...Loader) *Config[T] Creates a new Config with the given loaders. Uses DefaultMerge by default.\nConfig[T] Methods link Method Description WithMerge(fn MergeFunc[T]) *Config[T] Set a custom merge strategy WithValidator(v Validator[T]) *Config[T] Set a validator Load() error Load and merge all sources, then validate Get() T Return the loaded config as a value GetPtr() *T Return a pointer to the loaded config Loaders link Constructor Description loader.NewFileLoader(path, fileType string) Load from file (json, yaml, toml, hcl, properties) loader.NewEnvLoader(prefix string) Load from environment variables loader.NewFlagLoader(flagSet *pflag.FlagSet) Load from CLI flags Merge Functions link Function Description config.DefaultMerge[T] Deep merge — non-zero values override (default) config.ShallowMerge[T] Shallow merge — replaces entire struct if non-zero Validators link Type Description core.ValidatorFunc[T] Function adapter implementing Validator[T] config.NewCompositeValidator[T] Combines multiple validators "
+            }
+        );
+    index.add(
+            {
+                id:  19 ,
+                href: "\/docs\/techniques\/database\/",
+                title: "Database",
+                description: "Store data with GORM or MongoDB",
+                content: "Gest does not care which database you use. A connection is a "
+            }
+        );
+    index.add(
+            {
+                id:  20 ,
+                href: "\/docs\/techniques\/caching\/",
+                title: "Caching",
+                description: "Keep results that are expensive to compute",
+                content: "Caching is a simple way to improve performance. Results that are expensive to compute are kept for a while in a place that is fast to read.\nInstallation link go get github.com/gestgo/gest/package/technique/cache@v0.1.0-rc.2 Using the cache linkA cache.Cache holds values of one type. GetOrLoad returns the stored value, or calls your function and stores its result:\ninternal/product/service.go type Products struct{ cache *cache.Cache[Product] } func NewProducts(client *redis.Client) *Products { return \u0026Products{cache: cache.New[Product](cache.NewRedis(client, \"shop:\"))} } func (p *Products) Find(ctx context.Context, id string) (Product, error) { return p.cache.GetOrLoad(ctx, \"product:\"+id, 5*time.Minute, func(ctx context.Context) (Product, error) { return p.load(ctx, id) }) } func (p *Products) Changed(ctx context.Context, id string) error { return p.cache.Delete(ctx, \"product:\"+id) } GetOrLoad loads a missing value once, even when many requests in the process ask for it at the same time. Errors are not cached. If Redis is down, the value is loaded as if it were missing.\nGet, Set and Delete give direct access. A lifetime of 0 keeps a value until it is deleted.\nStores link Store Shared by instances cache.NewMemory(cleanup) no cache.NewRedis(client, prefix) yes Implement cache.Store for another one. Values are stored as JSON, so unexported fields are lost.\n"
+            }
+        );
+    index.add(
+            {
+                id:  21 ,
+                href: "\/docs\/techniques\/task-scheduling\/",
+                title: "Task scheduling",
+                description: "Run code at fixed times or intervals",
+                content: "Task scheduling runs code at a fixed time, or again and again after an interval. On Linux, cron does this for commands. The schedule package does it for handlers, inside your application.\nInstallation link go get github.com/gestgo/gest/package/extension/schedule@v0.1.0-rc.2 Declarative cron jobs linkA schedule is a route. Instead of a path, it has a time:\ninternal/report/controller.go func (c *ReportController) Daily() gest.Route { return schedule.Cron(\"0 2 * * *\", c.reports.Build) } func (c *ReportController) Refresh() gest.Route { return schedule.Every(30*time.Second, func(ctx context.Context) error { return c.reports.Refresh(ctx) }) } The first route runs every night at two, the second one every thirty seconds.\nCron takes five fields, or a descriptor such as @hourly. Runs of one handler never overlap: a time that passes while it is still busy is skipped. Import the module once:\ninternal/app/module.go var ScheduleModule = schedule.Module(schedule.Config{Location: time.UTC}) Running several instances linkWithout a lock, every instance runs every schedule. Pass a Locker to run each tick once. With Redis:\ninternal/lock/redis.go type RedisLocker struct{ client *redis.Client } func (l RedisLocker) TryLock(ctx context.Context, key string, ttl time.Duration) (bool, error) { return l.client.SetNX(ctx, \"lock:\"+key, 1, ttl).Result() } LockTTL, one minute by default, must exceed the difference between the clocks of the instances.\n"
+            }
+        );
+    index.add(
+            {
+                id:  22 ,
+                href: "\/docs\/techniques\/queues\/",
+                title: "Queues",
+                description: "Do slow work in the background, with retries",
+                content: "Queues solve two common problems. They move slow work out of a request, so the user does not wait for it. And they smooth out peaks: jobs wait until a worker has time.\nA producer adds jobs to a queue, and a consumer processes them:\nflowchart LR A[Producer: your API] --\u003e|enqueue| R[(Redis)] R --\u003e|process| B[Consumer: a job route] B -. retry .-\u003e R Installation link go get github.com/gestgo/gest/package/extension/queue@v0.1.0-rc.2 Set-up linkJobs are stored in Redis and processed with asynq:\ninternal/app/module.go var JobsModule = queue.Module(queue.Config{ Redis: asynq.RedisClientOpt{Addr: \"localhost:6379\"}, Concurrency: 20, Queues: map[string]int{\"default\": 1, \"urgent\": 5}, }) An application without job routes only enqueues, so the API and the workers can be separate processes.\nConsumers linkA job route receives every job of one type:\ninternal/image/controller.go func (c *ImageController) Resize() gest.Route { return queue.Process(\"image.resize\", func(ctx context.Context, in ResizeDTO) error { return c.images.Resize(ctx, in) }) } Failed jobs are retried with growing delays, 25 times by default. Errors that cannot pass, such as gest.BadInput, archive the job at once. A job may run twice after a crash, so handlers must tolerate that.\nProducers linkInject the client, and add a job to a queue:\ninternal/upload/service.go func (s *Uploads) Finish(ctx context.Context, file string) error { _, err := s.jobs.Enqueue(ctx, \"image.resize\", ResizeDTO{File: file}, queue.On(\"urgent\"), queue.Delay(10*time.Second), queue.MaxRetry(3), queue.Unique(time.Hour), ) return err } s.jobs is the *queue.Client.\nOption Effect On(queue) Chooses the queue Delay(d), At(t) Runs the job later MaxRetry(n) Limits retries Timeout(d) Cancels the handler’s context after d ID(id) Refuses a second job with this ID, with conflict Unique(ttl) Refuses an identical job for ttl, with conflict Header(name, value) Adds a header for guards Keep Config.ShutdownTimeout (25 seconds) below the "
+            }
+        );
+    index.add(
+            {
+                id:  23 ,
+                href: "\/docs\/techniques\/logger\/",
+                title: "Logger",
+                description: "Structured logs with Zap behind an interface",
+                content: "Gest writes its own messages through log/slog, and any *slog.Logger will do. The log package is for applications that want Zap, with an interface that hides which library is in use.\nOverview linkThe log package provides a structured, leveled logging system for Gest applications. It is powered by Uber Zap and exposes a clean, interface-driven API that supports multiple logging styles:\nStyle Methods Use case Basic Info(), Error(), … Simple string messages Formatted Infof(), Errorf(), … Printf-style templates Structured Infow(), Errorw(), … Key-value pairs (recommended for production) Line Infoln(), Errorln(), … Messages with explicit newline Installation link go get github.com/gestgo/gest/package/common/log@v0.1.0-rc.2 go get github.com/gestgo/gest/package/common/log/adapter/zap@v0.1.0-rc.2 Quick Start link package main import ( \"log\" zapAdapter \"github.com/gestgo/gest/package/common/log/adapter/zap\" ) func main() { logger, err := zapAdapter.NewDevelopment() if err != nil { log.Fatal(err) } defer logger.Sync() logger.Info(\"server started\") logger.Infof(\"listening on port %d\", 8080) logger.Infow(\"request received\", \"method\", \"GET\", \"path\", \"/api/users\") } Log Levels linkLevels are defined in core.Level and ordered from lowest to highest severity:\nLevel Constant Description -1 DebugLevel Detailed debug information 0 InfoLevel General informational messages (default) 1 WarnLevel Non-critical warnings 2 ErrorLevel Errors that need attention 3 DPanicLevel Panics in development mode only 4 PanicLevel Always panics after logging 5 FatalLevel Calls os.Exit(1) after logging Only messages at or above the configured level are output. For example, setting InfoLevel suppresses all Debug messages.\nCreating a Logger linkDevelopment Logger linkHuman-friendly console output with color and full stack traces. Level defaults to Debug.\nimport zapAdapter \"github.com/gestgo/gest/package/common/log/adapter/zap\" logger, err := zapAdapter.NewDevelopment() Output example:\n2026-03-02T10:00:00.000+0700 INFO main.go:12 server started Production Logger linkStructured JSON output optimized for log aggregation systems. Level defaults to Info.\nlogger, err := zapAdapter.NewProduction() Output example:\n{\"timestamp\":\"2026-03-02T10:00:00.000+0700\",\"level\":\"info\",\"caller\":\"main.go:12\",\"msg\":\"server started\"} Example Logger linkMinimal logger for tests and examples — no timestamps, no caller info.\nlogger := zapAdapter.NewExample() No-op Logger linkDiscards all output. Useful in tests to suppress logs.\nlogger := zapAdapter.NewNop() Custom Logger with Config linkFull control over level, encoding, and output paths:\nimport ( \"github.com/gestgo/gest/package/common/log/core\" zapAdapter \"github.com/gestgo/gest/package/common/log/adapter/zap\" ) logger, err := zapAdapter.NewWithConfig(zapAdapter.Config{ Level: core.InfoLevel, Development: false, Encoding: \"json\", // \"json\" or \"console\" OutputPaths: []string{\"stdout\", \"/var/log/app.log\"}, ErrorOutputPaths: []string{\"stderr\"}, }) Custom Logger with Options linkFunctional options provide a fluent API for configuration:\nlogger, err := zapAdapter.NewWithOptions( zapAdapter.WithLevel(core.DebugLevel), zapAdapter.WithConsoleEncoding(), zapAdapter.WithOutputPaths(\"stdout\", \"/var/log/app.log\"), ) // Development preset + options logger, err := zapAdapter.NewDevelopmentWithOptions( zapAdapter.WithLevel(core.WarnLevel), ) // Production preset + options logger, err := zapAdapter.NewProductionWithOptions( zapAdapter.WithLevel(core.ErrorLevel), zapAdapter.WithJSONEncoding(), ) Available options:\nOption Description WithLevel(level) Set minimum log level WithDevelopment(bool) Enable/disable development mode WithEncoding(enc) Set encoding: \"json\" or \"console\" WithJSONEncoding() Shorthand for JSON encoding WithConsoleEncoding() Shorthand for console encoding WithOutputPaths(paths...) Set output destinations WithErrorOutputPaths(paths...) Set error output destinations Logging Styles linkAll styles are available on ISugaredLogger. Use whichever fits the context.\nBasic linkPass values directly — they are concatenated with spaces:\nlogger.Debug(\"connecting to database\") logger.Info(\"server started\") logger.Warn(\"disk usage above 80%\") logger.Error(\"failed to process request\") Formatted (Printf-style) linkUse a format string with % verbs:\nlogger.Debugf(\"loaded %d records from %s\", count, tableName) logger.Infof(\"server listening on %s:%d\", host, port) logger.Errorf(\"query failed after %dms: %v\", elapsed, err) Structured (recommended for production) linkPass key-value pairs after the message — best for log querying and aggregation:\nlogger.Infow(\"request completed\", \"method\", \"POST\", \"path\", \"/api/orders\", \"status\", 201, \"duration_ms\", 42, ) logger.Errorw(\"database error\", \"error\", err, \"query\", sql, \"user_id\", userID, ) JSON output:\n{\"level\":\"info\",\"msg\":\"request completed\",\"method\":\"POST\",\"path\":\"/api/orders\",\"status\":201,\"duration_ms\":42} Line (explicit newline) linkSimilar to basic but appends a newline — behaves like fmt.Println:\nlogger.Infoln(\"server started\") logger.Errorln(\"unexpected shutdown\") Dynamic level linkLog at a level determined at runtime:\nimport \"github.com/gestgo/gest/package/common/log/core\" // Formatted logger.Logf(core.WarnLevel, \"retry attempt %d of %d\", attempt, maxRetries) // Structured logger.Logw(core.ErrorLevel, \"operation failed\", \"error\", err) // Line logger.Logln(core.InfoLevel, \"background job completed\") Contextual Logging linkAdding Persistent Fields with With linkCreate a child logger that always includes a set of fields. Ideal for request-scoped logging:\n// All logs from requestLogger will include request_id and user_id requestLogger := logger.With( \"request_id\", requestID, \"user_id\", userID, ) requestLogger.Info(\"processing request\") requestLogger.Infow(\"order created\", \"order_id\", orderID) Lazy Field Evaluation with WithLazy linkLike With, but fields are evaluated only when the log is actually written. Useful when building the value is expensive:\nlogger = logger.WithLazy(\"expensive_field\", computeExpensiveValue()) Named Loggers linkAttach a name to the logger to indicate the component or subsystem:\ndbLogger := logger.Named(\"database\") dbLogger.Info(\"connection pool initialized\") // Output: ... logger=database msg=\"connection pool initialized\" httpLogger := logger.Named(\"http\") httpLogger.Infow(\"request received\", \"path\", \"/api/users\") Context-aware Logging linkPass a context.Context to attach tracing information (e.g., OpenTelemetry trace IDs):\nctxLogger := logger.WithContext(ctx) ctxLogger.Infow(\"processing\", \"order_id\", orderID) Using with Fx (Gest DI) linkThe framework’s own messages linkGest logs through log/slog. NewSlog creates a *slog.Logger with the same options, so that everything ends up in one place:\nfunc main() { logger, err := zapAdapter.NewSlog(zapAdapter.Config{Level: core.InfoLevel, Encoding: \"json\"}) if err != nil { log.Fatal(err) } gest.New(AppModule, gest.WithLogger(logger)).MustRun() } Injecting the logger linkProvide core.ISugaredLogger from a module:\nvar LogModule = gest.NewModule(\"log\", gest.Global(), gest.Providers(func() (core.ISugaredLogger, error) { return zapAdapter.NewWithOptions(zapAdapter.WithJSONEncoding()) }), gest.Exports[core.ISugaredLogger](), ) type UserService struct{ log core.ISugaredLogger } func NewUserService(log core.ISugaredLogger) *UserService { return \u0026UserService{log: log} } In a plain Fx application, log.Module(cfg) provides the same type.\nLogger Control linkFlush Buffered Logs linkCall Sync() before the application exits to ensure all buffered log entries are written:\ndefer logger.Sync() Get Current Level link level := logger.Level() fmt.Println(level) // \"INFO\" Access Underlying Zap Logger linkWhen you need raw *zap.Logger access (e.g., to pass to a third-party library):\nraw := logger.Desugar().(*zap.Logger) Interface Reference linkThe log/core package defines composable interfaces. You can declare dependencies against the minimal interface you need:\nInterface Methods included IBasicLogger Debug, Info, Warn, Error, DPanic, Panic, Fatal IFormattedLogger Debugf, Infof, Warnf, Errorf, DPanicf, Panicf, Fatalf, Logf IStructuredLogger Debugw, Infow, Warnw, Errorw, DPanicw, Panicw, Fatalw, Logw ILineLogger Debugln, Infoln, Warnln, Errorln, DPanicln, Panicln, Fatalln, Logln IContextualLogger With, WithLazy, Named IContextLogger WithContext ILoggerControl Desugar, Level, Sync ILogger Basic + Formatted + Control IFullLogger Basic + Formatted + Structured + Control ISugaredLogger All of the above Use the narrowest interface in your code to keep dependencies minimal and tests easy to mock:\n// Only needs to log errors — use a narrow interface type Repo struct { logger core.IBasicLogger } // Needs structured logging — use IFullLogger type Service struct { logger core.IFullLogger } // Full capabilities — use ISugaredLogger type Handler struct { logger core.ISugaredLogger } Custom Log Adapters linkThe log/core package defines ISugaredLogger as a pure interface. Any struct that implements all its sub-interfaces is a valid adapter and can be used wherever ISugaredLogger is expected.\nInterface to Implement linkA full adapter must satisfy all seven sub-interfaces:\ntype ISugaredLogger interface { IBasicLogger // Debug/Info/Warn/Error/DPanic/Panic/Fatal IFormattedLogger // Debugf/Infof/.../Logf IStructuredLogger // Debugw/Infow/.../Logw ILineLogger // Debugln/Infoln/.../Logln IContextualLogger // With/WithLazy/Named IContextLogger // WithContext ILoggerControl // Desugar/Level/Sync } Example: slog Adapter linkWrap Go’s standard log/slog package as a Gest logger:\npackage slogadapter import ( \"context\" \"log/slog\" \"github.com/gestgo/gest/package/common/log/core\" ) type SlogAdapter struct { logger *slog.Logger level core.Level } func New(logger *slog.Logger, level core.Level) core.ISugaredLogger { return \u0026SlogAdapter{logger: logger, level: level} } // IBasicLogger func (s *SlogAdapter) Debug(args ...any) { s.logger.Debug(fmt.Sprint(args...)) } func (s *SlogAdapter) Info(args ...any) { s.logger.Info(fmt.Sprint(args...)) } func (s *SlogAdapter) Warn(args ...any) { s.logger.Warn(fmt.Sprint(args...)) } func (s *SlogAdapter) Error(args ...any) { s.logger.Error(fmt.Sprint(args...)) } func (s *SlogAdapter) DPanic(args ...any) { s.logger.Error(fmt.Sprint(args...)) } func (s *SlogAdapter) Panic(args ...any) { s.logger.Error(fmt.Sprint(args...)) panic(fmt.Sprint(args...)) } func (s *SlogAdapter) Fatal(args ...any) { s.logger.Error(fmt.Sprint(args...)) os.Exit(1) } // IFormattedLogger func (s *SlogAdapter) Debugf(tmpl string, args ...any) { s.logger.Debug(fmt.Sprintf(tmpl, args...)) } func (s *SlogAdapter) Infof(tmpl string, args ...any) { s.logger.Info(fmt.Sprintf(tmpl, args...)) } func (s *SlogAdapter) Warnf(tmpl string, args ...any) { s.logger.Warn(fmt.Sprintf(tmpl, args...)) } func (s *SlogAdapter) Errorf(tmpl string, args ...any) { s.logger.Error(fmt.Sprintf(tmpl, args...)) } func (s *SlogAdapter) DPanicf(tmpl string, args ...any) { s.Errorf(tmpl, args...) } func (s *SlogAdapter) Panicf(tmpl string, args ...any) { msg := fmt.Sprintf(tmpl, args...) s.logger.Error(msg) panic(msg) } func (s *SlogAdapter) Fatalf(tmpl string, args ...any) { s.logger.Error(fmt.Sprintf(tmpl, args...)) os.Exit(1) } func (s *SlogAdapter) Logf(level core.Level, tmpl string, args ...any) { s.logger.Log(context.Background(), slog.Level(level), fmt.Sprintf(tmpl, args...)) } // IStructuredLogger func (s *SlogAdapter) Debugw(msg string, kv ...any) { s.logger.Debug(msg, kv...) } func (s *SlogAdapter) Infow(msg string, kv ...any) { s.logger.Info(msg, kv...) } func (s *SlogAdapter) Warnw(msg string, kv ...any) { s.logger.Warn(msg, kv...) } func (s *SlogAdapter) Errorw(msg string, kv ...any) { s.logger.Error(msg, kv...) } func (s *SlogAdapter) DPanicw(msg string, kv ...any) { s.logger.Error(msg, kv...) } func (s *SlogAdapter) Panicw(msg string, kv ...any) { s.logger.Error(msg, kv...) panic(msg) } func (s *SlogAdapter) Fatalw(msg string, kv ...any) { s.logger.Error(msg, kv...) os.Exit(1) } func (s *SlogAdapter) Logw(level core.Level, msg string, kv ...any) { s.logger.Log(context.Background(), slog.Level(level), msg, kv...) } // ILineLogger func (s *SlogAdapter) Debugln(args ...any) { s.Debug(args...) } func (s *SlogAdapter) Infoln(args ...any) { s.Info(args...) } func (s *SlogAdapter) Warnln(args ...any) { s.Warn(args...) } func (s *SlogAdapter) Errorln(args ...any) { s.Error(args...) } func (s *SlogAdapter) DPanicln(args ...any) { s.DPanic(args...) } func (s *SlogAdapter) Panicln(args ...any) { s.Panic(args...) } func (s *SlogAdapter) Fatalln(args ...any) { s.Fatal(args...) } func (s *SlogAdapter) Logln(level core.Level, args ...any) { s.Logf(level, \"%s\", fmt.Sprint(args...)) } // IContextualLogger func (s *SlogAdapter) With(args ...any) core.ISugaredLogger { return \u0026SlogAdapter{logger: s.logger.With(args...), level: s.level} } func (s *SlogAdapter) WithLazy(args ...any) core.ISugaredLogger { return s.With(args...) } func (s *SlogAdapter) Named(name string) core.ISugaredLogger { return \u0026SlogAdapter{logger: s.logger.WithGroup(name), level: s.level} } // IContextLogger func (s *SlogAdapter) WithContext(_ any) core.ISugaredLogger { return s } // ILoggerControl func (s *SlogAdapter) Desugar() any { return s.logger } func (s *SlogAdapter) Level() core.Level { return s.level } func (s *SlogAdapter) Sync() error { return nil } Example: Logrus Adapter (minimal) linkWrap logrus for teams already using it. This is an outline: it compiles once every method of core.ISugaredLogger is there.\npackage logrusadapter import ( \"github.com/sirupsen/logrus\" \"github.com/gestgo/gest/package/common/log/core\" ) type LogrusAdapter struct { entry *logrus.Entry level core.Level } func New(logger *logrus.Logger, level core.Level) core.ISugaredLogger { return \u0026LogrusAdapter{entry: logrus.NewEntry(logger), level: level} } func (l *LogrusAdapter) Info(args ...any) { l.entry.Info(args...) } func (l *LogrusAdapter) Infof(tmpl string, args ...any) { l.entry.Infof(tmpl, args...) } func (l *LogrusAdapter) Infow(msg string, kv ...any) { l.entry.WithFields(kvToFields(kv)).Info(msg) } func (l *LogrusAdapter) With(args ...any) core.ISugaredLogger { return \u0026LogrusAdapter{entry: l.entry.WithFields(kvToFields(args)), level: l.level} } func (l *LogrusAdapter) Named(name string) core.ISugaredLogger { return \u0026LogrusAdapter{entry: l.entry.WithField(\"logger\", name), level: l.level} } // TODO: the remaining methods, in the same way func kvToFields(kv []any) logrus.Fields { fields := logrus.Fields{} for i := 0; i+1 \u003c len(kv); i += 2 { if key, ok := kv[i].(string); ok { fields[key] = kv[i+1] } } return fields } Using your adapter linkReturn it from the provider shown under Injecting the logger. Code that depends on core.ISugaredLogger does not change.\nNo-op Adapter for Testing linkImplement a silent logger for unit tests without any dependency on Zap:\ntype NopLogger struct{} func (n *NopLogger) Debug(args ...any) {} func (n *NopLogger) Info(args ...any) {} func (n *NopLogger) Warn(args ...any) {} func (n *NopLogger) Error(args ...any) {} func (n *NopLogger) DPanic(args ...any) {} func (n *NopLogger) Panic(args ...any) {} func (n *NopLogger) Fatal(args ...any) {} func (n *NopLogger) Debugf(t string, a ...any) {} func (n *NopLogger) Infof(t string, a ...any) {} func (n *NopLogger) Warnf(t string, a ...any) {} func (n *NopLogger) Errorf(t string, a ...any) {} func (n *NopLogger) DPanicf(t string, a ...any) {} func (n *NopLogger) Panicf(t string, a ...any) {} func (n *NopLogger) Fatalf(t string, a ...any) {} func (n *NopLogger) Logf(l core.Level, t string, a ...any) {} func (n *NopLogger) Debugw(msg string, kv ...any) {} func (n *NopLogger) Infow(msg string, kv ...any) {} func (n *NopLogger) Warnw(msg string, kv ...any) {} func (n *NopLogger) Errorw(msg string, kv ...any) {} func (n *NopLogger) DPanicw(msg string, kv ...any) {} func (n *NopLogger) Panicw(msg string, kv ...any) {} func (n *NopLogger) Fatalw(msg string, kv ...any) {} func (n *NopLogger) Logw(l core.Level, msg string, kv ...any) {} func (n *NopLogger) Debugln(args ...any) {} func (n *NopLogger) Infoln(args ...any) {} func (n *NopLogger) Warnln(args ...any) {} func (n *NopLogger) Errorln(args ...any) {} func (n *NopLogger) DPanicln(args ...any) {} func (n *NopLogger) Panicln(args ...any) {} func (n *NopLogger) Fatalln(args ...any) {} func (n *NopLogger) Logln(l core.Level, args ...any) {} func (n *NopLogger) With(args ...any) core.ISugaredLogger { return n } func (n *NopLogger) WithLazy(args ...any) core.ISugaredLogger { return n } func (n *NopLogger) Named(name string) core.ISugaredLogger { return n } func (n *NopLogger) WithContext(_ any) core.ISugaredLogger { return n } func (n *NopLogger) Desugar() any { return n } func (n *NopLogger) Level() core.Level { return core.FatalLevel } func (n *NopLogger) Sync() error { return nil } Usage in tests:\nfunc TestUserService(t *testing.T) { svc := NewUserService(\u0026NopLogger{}) // ... } Adapter Checklist link Requirement Notes Implement all 7 sub-interfaces Compile error if any method is missing With/WithLazy/Named return a new adapter Never mutate the existing adapter Sync() flushes pending writes Return nil if your backend doesn’t buffer Desugar() returns the underlying logger Return self if there is no underlying logger Level() returns current minimum level Used by callers to skip expensive formatting Panic/Panicf/Panicw must call panic() Contract expected by the interface Fatal/Fatalf/Fatalw must call os.Exit(1) Contract expected by the interface Output to File linkWrite logs to a file in addition to (or instead of) stdout:\nlogger, err := zapAdapter.NewWithOptions( zapAdapter.WithJSONEncoding(), zapAdapter.WithOutputPaths(\"stdout\", \"/var/log/myapp.log\"), zapAdapter.WithErrorOutputPaths(\"stderr\", \"/var/log/myapp-error.log\"), ) "
+            }
+        );
+    index.add(
+            {
+                id:  24 ,
+                href: "\/docs\/techniques\/events\/",
+                title: "Events",
+                description: "Decouple the parts of one application",
+                content: "Events let one part of an application react to another without a direct dependency. When an order is created, a mail should go out and a statistic should change, but the order service should know about neither.\nflowchart LR S[OrderService] --\u003e|order.created| B{{Event bus}} B --\u003e M[MailController] B --\u003e T[StatisticsController] Installation link go get github.com/gestgo/gest/package/extension/event@v0.1.0-rc.2 Dispatching events linkInject the *event.Bus, and emit an event with a name and a payload:\ninternal/order/service.go type OrderCreated struct{ ID string } func (s *OrderService) Create(ctx context.Context, in CreateOrderDTO) (Order, error) { order := Order{ID: \"1\", Item: in.Item} return order, s.bus.Emit(ctx, \"order.created\", OrderCreated{ID: order.ID}) } Listening to events linkA listener is a route with the name of the event. The payload has the type that was emitted:\ninternal/mail/controller.go func (c *MailController) OnOrderCreated() gest.Route { return event.On(\"order.created\", func(ctx context.Context, e OrderCreated) error { return c.mail.Confirm(ctx, e.ID) }) } Import event.Module(event.Config{}) once, in the root module.\nEmit returns without waiting. Errors of handlers are logged and do not reach the emitter. Several handlers may listen to one event. The authenticated caller is passed on to the handlers. Emitting a payload of the wrong type is an error. Shutdown waits for events that are being handled. WARNING\nEvents live in memory and are lost if the process dies. Use a message broker or a job queue for work that must not be lost.\nEvents, messages or jobs? link Need Use Decouple modules of one service event Tell other services "
+            }
+        );
+    index.add(
+            {
+                id:  25 ,
+                href: "\/docs\/techniques\/http-server\/",
+                title: "HTTP server",
+                description: "Configure the server, and reach Echo itself",
+                content: "The echo package serves your HTTP routes with Echo. This page lists its settings. Routes are described in "
+            }
+        );
+    index.add(
+            {
+                id:  26 ,
+                href: "\/docs\/techniques\/file-storage\/",
+                title: "File storage",
+                description: "Save files on disk or in S3",
+                content: "Uploads, exports and pictures need a place to live. The storage package has one small interface for a directory on disk and for S3, so you can develop with one and deploy with the other.\nInstallation link go get github.com/gestgo/gest/package/technique/storage@v0.1.0-rc.2 Using the storage linkProvide the implementation as a storage.Storage, and inject it where it is needed:\ninternal/avatar/module.go var StorageModule = gest.NewModule(\"storage\", gest.Providers(gest.As[storage.Storage](func(lc fx.Lifecycle) (*storage.Local, error) { local, err := storage.NewLocal(\"./uploads\") if err != nil { return nil, err } lc.Append(fx.StopHook(local.Close)) return local, nil })), gest.Exports[storage.Storage](), ) func (s *Avatars) Save(ctx context.Context, userID string, image io.Reader) error { return s.files.Save(ctx, \"avatars/\"+userID+\".png\", image) } Method Notes Save(ctx, name, reader) Replaces an existing file Open(ctx, name) The error of a missing file matches fs.ErrNotExist Delete(ctx, name) Deleting a missing file is not an error On disk linkNames cannot lead out of the directory, not even through symbolic links. A file appears only once it has been written completely.\nIn S3 link internal/storage/s3.go func NewS3Storage(client *s3.Client) *storage.S3 { return storage.NewS3(client, \"my-bucket\") } client is an *s3.Client from the AWS SDK for Go v2. Large files are uploaded in parts.\n"
+            }
+        );
+    index.add(
+            {
+                id:  27 ,
+                href: "\/docs\/techniques\/internationalization\/",
+                title: "Internationalization",
+                description: "Translate messages, including plural forms",
+                content: "Internationalization shows each user the texts of their own language. The i18n package keeps them in one JSON file per language, and knows the plural rules of each.\nInstallation link go get github.com/gestgo/gest/package/technique/i18n@v0.1.0-rc.2 Translation files linkEach locale has one JSON file named after it, such as locales/en.json:\n[ { \"key\": \"hello\", \"trans\": \"Hello {0}\" }, { \"key\": \"days\", \"trans\": \"{0} day left\", \"type\": \"Cardinal\", \"rule\": \"One\" }, { \"key\": \"days\", \"trans\": \"{0} days left\", \"type\": \"Cardinal\", \"rule\": \"Other\" } ] Set-up link internal/app/i18n.go package app import ( \"os\" \"github.com/gestgo/gest/package/technique/i18n\" \"github.com/go-playground/locales\" \"github.com/go-playground/locales/en\" \"github.com/go-playground/locales/vi\" ) var I18nModule = i18n.Module(i18n.Config{ Files: os.DirFS(\".\"), // or an embed.FS Dir: \"locales\", Locales: []locales.Translator{en.New(), vi.New()}, // the first is the fallback }) A missing file, an unknown plural rule or a missing plural form stops the application.\nTranslating link internal/hello/controller.go func (c *HelloController) Hello() gest.Route { return gest.Get(\"/hello\", func(ctx context.Context, _ gest.Empty) (string, error) { locale := c.i18n.LocaleFrom(ctx) // from the Accept-Language header return c.i18n.T(locale, \"hello\", \"An\") + \", \" + c.i18n.Cardinal(locale, \"days\", 3, 0, \"3\"), nil }) } A translation that is missing in one locale is taken from the first one. If it is missing there too, the key itself is returned.\n"
+            }
+        );
+    index.add(
+            {
+                id:  28 ,
+                href: "\/docs\/techniques\/filtering\/",
+                title: "Filtering",
+                description: "Safe filters from clients, for GORM and MongoDB",
+                content: "Lists and tables in a user interface often need filters that the user puts together. The query-builder package turns them into a database query, without letting clients reach fields they should not see.\nInstallation link go get github.com/gestgo/gest/package/common/query-builder@v0.1.0-rc.2 Filters linkClients send conditions as JSON:\n{ \"condition\": \"and\", \"rules\": [ { \"field\": \"age\", \"operator\": \"\u003e=\", \"value\": 18 }, { \"condition\": \"or\", \"rules\": [ { \"field\": \"name\", \"operator\": \"contains\", \"value\": \"an\" }, { \"field\": \"city\", \"operator\": \"in\", \"value\": [\"Hanoi\", \"Hue\"] } ] } ] } Allowing fields linkClients can only use fields marked filterable:\"true\", by their JSON names:\ninternal/user/user.go type User struct { Name string `json:\"name\" filterable:\"true\"` Age int `json:\"age\" filterable:\"true\"` City string `json:\"city\" filterable:\"true\"` Password string `json:\"-\"` } Operators: =, !=, \u003c, \u003c=, \u003e, \u003e=, in, not in and contains (text, ignoring case). Values are converted to the type of the field. A filter may nest 8 levels and hold 100 rules.\nGORM link internal/user/service.go func (s *UserService) Search(ctx context.Context, filter []byte) (users []User, err error) { where, err := qgorm.Parse[User](filter, s.db.NamingStrategy) if err != nil { return nil, gest.BadInput(\"%v\", err) } db := s.db.WithContext(ctx) if where != nil { // nil when the filter is empty db = db.Where(where) } return users, db.Find(\u0026users).Error } qgorm is common/query-builder/gorm. For MongoDB, common/query-builder/mongo returns a bson.M.\nErrors caused by the client match querybuilder.ErrInvalid.\n"
+            }
+        );
+    index.add(
+            {
+                id:  29 ,
+                href: "\/docs\/techniques\/build-info\/",
+                title: "Build information",
+                description: "Version and commit of the running program",
+                content: "When something goes wrong in production, the first question is which version is running. The version package answers it.\nOverview linkThe version package provides build metadata (version, commit, branch, extra) to your application at runtime. Extra is generic — you define your own typed struct and inject its fields via ldflags, giving you full type safety with zero runtime JSON parsing.\nSource How When to use Framework vars -X '...version.Version=1.2.3' Version, commit, branch, build time App-defined vars -X 'main.Env=prod' Your own typed metadata Output example:\n┌─────────────────────────────────────────────┐ │ billing-svc 1.2.3 │ ├─────────────────────────────────────────────┤ │ Version 1.2.3 │ │ Branch main │ │ Commit abc1234 │ │ Built 2026-04-21T10:00:00Z │ │ Go go1.24.2 │ ├─────────────────── extra ───────────────────┤ │ cluster green │ │ env prod │ │ service billing │ └─────────────────────────────────────────────┘ Installation link go get github.com/gestgo/gest/package/common/version@v0.1.0-rc.2 Core Concepts linkInfo[T] linkGeneric struct — T is the type of your extra metadata:\ntype Info[T any] struct { AppName string Version string Commit string Branch string BuildTime string GoVersion string // populated from runtime.Version() Extra T } vars.go — framework ldflags targets link var ( AppName = \"\" Version = \"\" Commit = \"\" Branch = \"\" BuildTime = \"\" ) Fields with an empty value are omitted from the banner automatically.\nOverride at build time:\ngo build -ldflags \"\\ -X 'github.com/gestgo/gest/package/common/version.AppName=billing-svc' \\ -X 'github.com/gestgo/gest/package/common/version.Version=1.2.3' \\ -X 'github.com/gestgo/gest/package/common/version.Branch=main' \\ -X 'github.com/gestgo/gest/package/common/version.Commit=abc1234' \\ -X 'github.com/gestgo/gest/package/common/version.BuildTime=2026-04-21T10:00:00Z'\" New[T] link func New[T any](extra T) *Info[T] No error return — no JSON parsing, no failure modes.\nQuick Start link1. No extra metadata link version.New[any](nil).Print() 2. Typed struct extra linkDefine your own struct and ldflags vars:\n// vars injected by CI: // -X 'main.env=prod' // -X 'main.cluster=blue' var ( env = \"local\" cluster = \"none\" ) type AppMeta struct { Env string `json:\"env\"` Cluster string `json:\"cluster\"` } func main() { version.New(AppMeta{Env: env, Cluster: cluster}).Print() } 3. Map extra (dynamic keys) link version.New(map[string]any{ \"service\": \"billing\", \"tenant\": \"acme\", }).Print() Display linkPrint — centered terminal banner link info.Print() Detects terminal width via ioctl TIOCGWINSZ (Linux/macOS) or $COLUMNS env var, then centers the box. Falls back to 80 columns if not a TTY.\nExtra rendering rules:\nstruct / map → sorted key-value rows in the extra section primitive (string, int, …) → single line nil / empty → extra section hidden Log — structured logger link info.Log(logger) Writes the box as a single Info log message. Compatible with any type implementing:\ntype Logger interface { Info(msg string, args ...any) } Works out of the box with log/slog and Uber Zap sugar:\n// slog info.Log(slog.Default()) // zap sugar info.Log(zapLogger.Sugar()) String — raw box string link box := info.String() Returns the raw box without terminal centering padding. Useful for embedding in larger output or tests.\nJSON — structured / machine-readable linkInfo[T] has full JSON tags so you can serialize it directly:\n// marshal manually b, _ := json.Marshal(info) fmt.Println(string(b)) // {\"app_name\":\"billing-svc\",\"version\":\"1.2.3\",\"commit\":\"abc1234\",\"branch\":\"main\",\"build_time\":\"2026-04-21T10:00:00Z\",\"go_version\":\"go1.24.2\",\"extra\":{\"env\":\"prod\",\"cluster\":\"blue\"}} // pass to a structured logger — zap/slog serialize automatically logger.Infow(\"startup\", \"version\", info) // expose as HTTP endpoint c.JSON(http.StatusOK, info) Empty fields are omitted (omitempty) — consistent with the box display.\nAPI Reference linkFunctions link Function Description New[T any](extra T) *Info[T] Creates Info with typed Extra; no error return Info[T] Methods link Method Description Print() Centered box to stdout; detects terminal width Log(Logger) Box via structured logger String() string Raw box string, no centering json.Marshal(info) JSON output via stdlib; empty fields omitted Package-level Variables (ldflags targets) link Variable Default Description AppName \"\" Application name shown in the banner title Version \"\" Semantic version Commit \"\" Git commit SHA Branch \"\" Git branch BuildTime \"\" Build timestamp Makefile recipe linkA common pattern for injecting all fields in a Makefile:\nVERSION := $(shell git describe --tags --always --dirty) COMMIT := $(shell git rev-parse --short HEAD) BRANCH := $(shell git rev-parse --abbrev-ref HEAD) BUILDTIME := $(shell date -u +%Y-%m-%dT%H:%M:%SZ) MODULE := github.com/gestgo/gest/package/common/version APP_MODULE := your-module/main # or wherever your vars live LDFLAGS := \\ -X '$(MODULE).Version=$(VERSION)' \\ -X '$(MODULE).Commit=$(COMMIT)' \\ -X '$(MODULE).Branch=$(BRANCH)' \\ -X '$(MODULE).BuildTime=$(BUILDTIME)' \\ -X '$(APP_MODULE).env=prod' \\ -X '$(APP_MODULE).cluster=blue' build: go build -ldflags \"$(LDFLAGS)\" -o bin/app . "
+            }
+        );
+    index.add(
+            {
+                id:  30 ,
+                href: "\/docs\/graphql\/",
+                title: "GraphQL",
+                description: "A GraphQL API derived from Go types",
+                content: "GraphQL is a query language for APIs. A client asks for exactly the fields it needs, and receives them in one response.\nNestJS offers a “code first” and a “schema first” approach. Gest is code first: your Go types and routes define the schema.\nInstallation link go get github.com/gestgo/gest/package/extension/graphql@v0.1.0-rc.2 Resolvers linkA resolver is a controller whose routes are queries and mutations:\nThere is no schema file and no code generation. Routes and Go types define the schema:\ninternal/user/resolver.go type User struct { ID string `json:\"id\" graphql:\"ID\"` Name string `json:\"name\" doc:\"Full name\"` Boss *User `json:\"boss\"` } type FindUserDTO struct { ID string `json:\"id\" graphql:\"ID\" validate:\"required\"` } func (r *UserResolver) User() gest.Route { return graphql.Query(\"user\", r.users.FindOne) } func (r *UserResolver) CreateUser() gest.Route { return graphql.Mutation(\"createUser\", r.users.Create).Guards(AuthGuard) } A client can now ask for a user, and for the name of their boss:\n{ user(id: \"1\") { name boss { name } } } HINT\nA resolver can also hold HTTP routes for the same service.\nHow types map link Go GraphQL struct as output object type struct as input arguments; nested structs become input types pointer may be null; everything else may not argument with validate:\"required\" non-null argument int, int32 and smaller Int int64, uint, uint32, uint64 Int64, sent as a string time.Time DateTime maps, interfaces, json.RawMessage JSON Fields use their JSON names. graphql:\"-\" hides a field from GraphQL only, and json:\"-\" hides it everywhere.\nField resolvers linkgraphql.Field adds a field that is computed only when a client asks for it:\ninternal/user/resolver.go func (r *UserResolver) Orders() gest.Route { return graphql.Field(\"orders\", func(ctx context.Context, user *User, _ gest.Empty) ([]Order, error) { return r.orders.ByUser(ctx, user.ID) }) } It runs once for every object, so a list of 100 users means 100 calls. There is no batching yet.\nServing linkgraphql.Module(graphql.Config{Port: 8081}) listens on its own port. To share the port of the HTTP server:\ninternal/app/module.go var AppModule = gest.NewModule(\"app\", gest.Imports( graphql.Module(graphql.Config{NoListen: true}), echo.ModuleFrom(func(g *graphql.Server) echo.Config { return echo.Config{Port: 8080, Handlers: map[string]http.Handler{\"/graphql\": g}} }), )) Requests must be POST with Content-Type: application/json.\nLimits link Field Default MaxDepth 12 levels MaxFields 1000 fields, counting every use of a fragment BodyLimit 1 MiB; the query text itself is limited to 32 KiB NoIntrospection off; turn it on to hide the schema Errors linkThe code of an "
+            }
+        );
+    index.add(
+            {
+                id:  31 ,
+                href: "\/docs\/websockets\/",
+                title: "WebSockets",
+                description: "Real-time messages in both directions",
+                content: "A WebSocket stays open, so the server can send something without being asked. In NestJS, a class that handles such messages is called a gateway. Here it is, once more, a controller with routes.\nInstallation link go get github.com/gestgo/gest/package/extension/ws@v0.1.0-rc.2 Gateways linkEach route handles one kind of message:\ninternal/chat/controller.go type SendDTO struct { Room string `json:\"room\" validate:\"required\"` Text string `json:\"text\" validate:\"required,max=500\"` } func (c *ChatController) Join() gest.Route { return ws.On(\"chat.join\", func(ctx context.Context, in JoinDTO) (gest.Empty, error) { if socket, ok := ws.SocketFrom(ctx); ok { socket.Join(in.Room) } return gest.Empty{}, nil }) } func (c *ChatController) Send() gest.Route { return ws.On(\"chat.send\", func(_ context.Context, in SendDTO) (gest.Empty, error) { return gest.Empty{}, c.sockets.ToRoom(in.Room, \"chat.message\", in.Text) }) } c.sockets is the *ws.Server, which any module can inject. It also has Broadcast.\nProtocol link { \"id\": 1, \"event\": \"chat.send\", \"data\": { \"room\": \"go\", \"text\": \"hi\" } } The reply has the same id and event, with data or error. Messages pushed by the server have no id. The messages of one connection are handled in order.\nSet-up link internal/app/module.go var SocketModule = ws.Module(ws.Config{ Port: 8081, AllowedOrigins: []string{\"app.example.com\"}, Authenticate: func(r *http.Request) (any, error) { return userFromCookie(r) }, }) Authenticate runs once, before the connection is accepted. What it returns is the principal of every message. Pages from other hosts can connect only when listed in AllowedOrigins.\nTo share the port of the HTTP server, set NoListen and mount the server with echo.Config.Handlers, as shown for "
+            }
+        );
+    index.add(
+            {
+                id:  32 ,
+                href: "\/docs\/microservices\/",
+                title: "Microservices",
+                description: "Services that talk through a broker or gRPC",
+                content: ""
+            }
+        );
+    index.add(
+            {
+                id:  33 ,
+                href: "\/docs\/microservices\/basics\/",
+                title: "Basics",
+                description: "Requests and events between services",
+                content: "A microservice is an application that others reach through a message broker instead of HTTP. The concepts of this documentation apply unchanged: dependency injection, guards, pipes, filters and interceptors all work here too.\nflowchart LR A[Checkout service] --\u003e|request: orders.find| B[(Broker)] A --\u003e|event: orders.events.paid| B B --\u003e C[Order service] B --\u003e D[Mail service] Installation linkYou need the msg package, and the driver for your broker:\ngo get github.com/gestgo/gest/package/extension/msg@v0.1.0-rc.2 go get github.com/gestgo/gest/package/extension/msg/nats@v0.1.0-rc.2 Getting started linkImport msg.Module with a name for your service and a driver:\ninternal/app/module.go var BrokerModule = msg.Module(msg.Config{ Service: \"orders\", Driver: nats.New(nats.Config{URL: \"nats://localhost:4222\"}), }) HINT\nWith NATS, durable events also need a stream. "
+            }
+        );
+    index.add(
+            {
+                id:  34 ,
+                href: "\/docs\/microservices\/nats\/",
+                title: "NATS",
+                description: "The supported broker, with JetStream for durable events",
+                content: "NATS is a small and fast message broker. Its JetStream part stores events until they have been handled. It is the broker that Gest supports fully, and the one to choose if you have none yet.\nInstallation link go get github.com/gestgo/gest/package/extension/msg/nats@v0.1.0-rc.2 To try it, start a server with JetStream:\ndocker run --rm -p 4222:4222 nats:2 -js Getting started link internal/app/module.go var BrokerModule = msg.Module(msg.Config{ Service: \"orders\", Driver: nats.New(nats.Config{ URL: \"nats://localhost:4222\", Streams: []jetstream.StreamConfig{ {Name: \"ORDERS\", Subjects: []string{\"orders.events.\u003e\", \"orders.dead.\u003e\"}}, }, }), }) Field Meaning URL Address of the server Options Options of the NATS client, for example for TLS and credentials Streams Streams to create or update when connecting AckWait How soon an event is delivered again after its instance crashed. The default is 30 seconds. It does not limit running handlers Streams and subjects linkA stream is a store for the events of some subjects. Durable events and dead letters need one. Requests are answered directly, and must not be stored:\nSubject In a stream? orders.events.paid, a durable event Yes orders.dead.paid, a dead letter Yes orders.find, a request No HINT\nBegin all events with one prefix and all dead letters with another, as above. Requests can then never fall into a stream by accident.\n"
+            }
+        );
+    index.add(
+            {
+                id:  35 ,
+                href: "\/docs\/microservices\/rabbitmq\/",
+                title: "RabbitMQ",
+                description: "Requests and durable events through RabbitMQ",
+                content: "RabbitMQ is a widely used message broker with flexible routing.\nWARNING\nThis driver is experimental. It passes the same tests as the NATS driver, but has not been used in production.\nInstallation link go get github.com/gestgo/gest/package/extension/msg/rabbitmq@v0.1.0-rc.2 Getting started link internal/app/module.go var BrokerModule = msg.Module(msg.Config{ Service: \"orders\", Driver: rabbitmq.New(rabbitmq.Config{URL: \"amqp://guest:guest@localhost:5672/\"}), }) Field Meaning URL Address of the server Exchange The topic exchange for events. The default is gest AMQP TLS, heartbeats and authentication ReconnectDelay Wait between attempts to reconnect. The default is two seconds How events travel linkAll events go through one topic exchange. Each group has its own quorum queue for each subject. A failed event waits in a separate retry queue, and then returns to its own.\nAfter a lost connection, the driver reconnects and restores its queues and consumers.\n"
+            }
+        );
+    index.add(
+            {
+                id:  36 ,
+                href: "\/docs\/microservices\/kafka\/",
+                title: "Kafka",
+                description: "Ordered, durable events through Kafka",
+                content: "Apache Kafka is a distributed log for large streams of events. A subject is a topic, and a group is a consumer group.\nWARNING\nThis driver is experimental. It is tested against a single Kafka 4.1 broker, but has not been used in production. It carries durable events only, no requests.\nInstallation link go get github.com/gestgo/gest/package/extension/msg/kafka@v0.1.0-rc.2 Getting started link internal/app/module.go var BrokerModule = msg.Module(msg.Config{ Service: \"orders\", Driver: kafka.New(kafka.Config{ Brokers: []string{\"localhost:9092\"}, Topics: []kafka.Topic{{Name: \"orders.paid\", Partitions: 6}}, }), }) Topics that do not exist are created when connecting.\nHINT\nThe first events may take a few seconds to arrive. Kafka waits for the members of a new group before it hands out partitions. The broker setting group.initial.rebalance.delay.ms controls this.\nOrder linkEvents with the same key stay in order. Set it when you send:\nfunc (s *Checkout) announce(ctx context.Context, order Order) error { return s.client.Emit(ctx, \"orders.paid\", order, msg.Key(order.ID)) } The events of a partition are handled one after the other. A failing event therefore holds back those behind it while it is retried.\nHINT\nKeep msg.Backoff short with Kafka. If all attempts take longer than RebalanceTimeout, one minute by default, Kafka gives the partition to another instance, and the event is handled there again.\n"
+            }
+        );
+    index.add(
+            {
+                id:  37 ,
+                href: "\/docs\/microservices\/redis\/",
+                title: "Redis",
+                description: "Ephemeral events through Redis Pub/Sub",
+                content: "Redis Pub/Sub delivers a message to everyone who is listening at that moment, and stores nothing. This suits events that only matter now, such as clearing a cache in every instance.\nWARNING\nThis driver is experimental. It carries "
+            }
+        );
+    index.add(
+            {
+                id:  38 ,
+                href: "\/docs\/microservices\/grpc\/",
+                title: "gRPC",
+                description: "Serve gRPC methods, including streams",
+                content: "gRPC is a fast framework for calls between services. Messages and methods are defined in .proto files, and it supports streams in both directions.\nInstallation link go get github.com/gestgo/gest/package/extension/grpc@v0.1.0-rc.2 Unary methods linkA unary method takes one message and returns one.\nGenerate code with protoc or buf as usual. A route names the method and uses the generated message types:\ninternal/greeter/controller.go func (c *GreeterController) SayHello() gest.Route { return grpc.Unary(\"/hello.v1.GreeterService/SayHello\", func(_ context.Context, in *pb.SayHelloRequest) (*pb.SayHelloResponse, error) { return \u0026pb.SayHelloResponse{Message: \"Hello \" + in.GetName()}, nil }).Guards(APIKeyGuard) } Current versions of protoc-gen-go-grpc generate a constant for the name, such as pb.GreeterService_SayHello_FullMethodName. Prefer it over the string.\ninternal/app/module.go var AppModule = gest.NewModule(\"app\", gest.Imports(grpc.Module(grpc.Config{Port: 50051, Reflection: true})), gest.Controllers(NewGreeterController), ) You do not implement the generated server interface. Instead, Gest compares the routes with the protobuf descriptors at start-up. A method without a route, or a route with the wrong message type, stops the application. Set AllowMissing to permit services that are only partly implemented.\nStreams link Constructor Client sends Server sends grpc.ServerStream one many grpc.ClientStream many one grpc.BidiStream many many internal/chat/controller.go func (c *ChatController) Talk() gest.Route { return grpc.BidiStream(chat.Chat_Talk_FullMethodName, func(ctx context.Context, in grpc.Receiver[*chat.Line], out grpc.Sender[*chat.Line]) error { for { line, err := in.Recv() if errors.Is(err, io.EOF) { // the client is done return nil } if err != nil { return err } if err := out.Send(line); err != nil { return err } } }) } Guards, interceptors and filters run once per stream. Pipes and validation do not apply to the messages that a client streams.\nOn shutdown, streams may continue for StreamGrace (5 seconds by default). Then their contexts are cancelled.\nMetadata and errors linkec.Header(\"x-api-key\") in a guard reads gRPC metadata, just as it reads HTTP headers. "
+            }
+        );
+    index.add(
+            {
+                id:  39 ,
+                href: "\/docs\/openapi\/",
+                title: "OpenAPI",
+                description: "Documentation of your API, derived from the code",
+                content: "OpenAPI is a standard format for describing HTTP APIs. Gest derives the description from your routes and types, so it cannot fall behind the code.\nInstallation link go get github.com/gestgo/gest/package/extension/openapi@v0.1.0-rc.2 Set-up link internal/app/module.go var DocsModule = openapi.Module(openapi.Config{ Title: \"Shop\", Version: \"1.0.0\", Security: map[string]openapi.SecurityScheme{ \"token\": openapi.Bearer(), }, }) Import it next to echo.Module. It serves:\nGET /openapi.json: an OpenAPI 3.1 document GET /docs: Swagger UI, which loads its scripts from unpkg.com. Set NoUI to turn it off What is derived link From Comes Route methods and paths Operations param, query and header tags Parameters Input and output structs Schemas validate tags such as required, min, max, email, oneof Constraints doc:\"…\" and example:\"…\" tags Descriptions and examples internal/user/dto.go type CreateUserDTO struct { Name string `json:\"name\" validate:\"required,max=100\" doc:\"Full name\" example:\"An\"` Role string `json:\"role\" validate:\"omitempty,oneof=admin user\"` } Describing routes link internal/user/controller.go func (c *UserController) Create() gest.Route { return gest.Post(\"/users\", c.create). Guards(AuthGuard). With(openapi.Summary(\"Adds a user\"), openapi.Tags(\"Users\"), openapi.Secure(\"token\")) } openapi.Secure only documents that a token is needed. The guard is what checks it. A scheme that is not in Config.Security stops the application.\nopenapi.Hidden() leaves a route out. openapi.Generate builds the document without running the application, for example to write it to a file.\n"
+            }
+        );
+    index.add(
+            {
+                id:  40 ,
+                href: "\/docs\/mcp\/",
+                title: "MCP",
+                description: "Offer your services as tools to AI agents",
+                content: "The Model Context Protocol lets AI agents such as Claude use tools. With one more route, a method of your service becomes such a tool, behind the same guards and validation as the rest of your API.\nInstallation link go get github.com/gestgo/gest/package/extension/mcp@v0.1.0-rc.2 Tools link internal/order/controller.go type CreateOrderDTO struct { Item string `json:\"item\" validate:\"required\" jsonschema:\"What to buy\"` Amount int `json:\"amount\" validate:\"min=1,max=100\" jsonschema:\"How many\"` } func (c *OrderController) CreateByAgent() gest.Route { return mcp.Tool(\"create_order\", \"Places an order\", c.orders.Create).Guards(AuthGuard) } The input schema comes from the struct. The jsonschema tag is the description of a field, and fields without omitempty are required. A tag that cannot be used stops the application.\nStructs are returned as structured content, and strings as text. Return *mcp.CallToolResult from mcp-go for images and resources. Errors are reported as tool results, so that the model can read them and react.\nTransports linkFor a local tool that a client such as Claude starts as a process:\ninternal/app/module.go var LocalModule = mcp.Module(mcp.Config{Name: \"shop\", Version: \"1.0.0\"}) This talks over stdin and stdout, so nothing else may print to stdout. The application stops when the client closes stdin.\nFor a server, use Streamable HTTP:\ninternal/app/module.go var ServerModule = mcp.Module(mcp.Config{ Name: \"shop\", Version: \"1.0.0\", Transport: mcp.HTTP, Port: 8082, // the endpoint is /mcp }) It listens on 127.0.0.1 unless Host is set. Tools can be powerful: add a guard before you open it to a network.\nConfig.Configure gives access to the mcp-go server, for resources and prompts.\nSee example/mcp-filesystem.\n"
+            }
+        );
+    index.add(
+            {
+                id:  41 ,
+                href: "\/docs\/recipes\/",
+                title: "Recipes",
+                description: "Complete solutions for common needs",
+                content: ""
+            }
+        );
+    index.add(
+            {
+                id:  42 ,
+                href: "\/docs\/recipes\/cqrs\/",
+                title: "CQRS",
+                description: "Separate changes from questions",
+                content: "In a simple application, a controller calls a service, and the service does everything. This is fine for most. When the logic grows, CQRS (Command and Query Responsibility Segregation) splits it into small handlers: a command changes something, and a query answers a question.\nflowchart LR C[Controller] --\u003e|Execute| B{{Bus}} C --\u003e|Ask| B B --\u003e H1[Command handler] B --\u003e H2[Query handler] Installation link go get github.com/gestgo/gest/package/extension/cqrs@v0.1.0-rc.2 Commands and queries linkEach command or query is a struct type with exactly one handler:\ninternal/order/handlers.go type PlaceOrder struct { Item string `validate:\"required\"` } type CountOrders struct{} func (h *OrderHandlers) Place() gest.Route { return cqrs.OnCommand(func(ctx context.Context, cmd PlaceOrder) (Order, error) { return h.store.Add(ctx, cmd.Item) }) } func (h *OrderHandlers) Count() gest.Route { return cqrs.OnQuery(func(ctx context.Context, _ CountOrders) (int, error) { return h.store.Count(ctx) }) } Import cqrs.Module() in the root module.\nDispatching link internal/order/controller.go func (c *OrderController) Create() gest.Route { return gest.Post(\"/orders\", func(ctx context.Context, in PlaceOrder) (Order, error) { return cqrs.Execute[Order](ctx, c.bus, in) }) } func (c *OrderController) Count() gest.Route { return gest.Get(\"/orders/count\", func(ctx context.Context, _ gest.Empty) (int, error) { return cqrs.Ask[int](ctx, c.bus, CountOrders{}) }) } c.bus is the *cqrs.Bus. Handlers run at once, in the goroutine of the caller, and through the full pipeline. The authenticated caller and the headers are passed on.\nTwo handlers for one command stop the application. A command without a handler is an error when it is executed.\nEvents and sagas linkUse "
+            }
+        );
+    index.add(
+            {
+                id:  43 ,
+                href: "\/docs\/recipes\/health-checks\/",
+                title: "Health checks",
+                description: "Tell your platform whether the application works",
+                content: "A platform such as Kubernetes regularly asks an application whether it is alive and ready. In NestJS, @nestjs/terminus answers. In Gest, it is the health package.\nOverview linkThe health package provides a structured health-check system for Go applications. It is inspired by the nestjs/terminus architecture and translated into idiomatic Go using interfaces, structs, and constructor injection.\nRequest flow:\nCaller → Service → Executor → []Indicator Component Role Indicator Contract for checking a single dependency Executor Runs all indicators and aggregates results Service Facade — calls Executor, logs failures, returns errors Up / Down Helper functions to build IndicatorResult Installation link go get github.com/gestgo/gest/package/technique/health@v0.1.0-rc.2 go get github.com/gestgo/gest/package/technique/health/indicators@v0.1.0-rc.2 In a Gest application linkhealth.Module takes a constructor that returns the indicators:\ninternal/app/health.go var HealthModule = health.Module(func(db *sql.DB) []health.Indicator { return []health.Indicator{ indicators.NewDBIndicator(\"postgres\", db), indicators.NewMemoryIndicator(\"memory\", 512), } }, DatabaseModule) // the modules that export what it needs Route Answers GET /health/live 200 while the process responds. It checks nothing else, so a broken database does not get every instance restarted GET /health/ready 200 when all indicators pass, otherwise 503 with the report in details Readiness turns false as soon as shutdown begins. Combine it with gest.WithShutdownDelay, so that load balancers notice before connections are refused.\nThe rest of this page describes the parts, which also work without the framework.\nArchitecture linkThe design maps directly from nestjs/terminus:\nNestJS Go HealthCheckService Service HealthCheckExecutor Executor *HealthIndicator Indicator interface HealthIndicatorService Up() / Down() helpers NestJS DI container Constructor injection Sequence Diagram linksequenceDiagram participant Caller participant S as Service participant E as Executor participant I1 as DBIndicator participant I2 as HTTPIndicator participant I3 as MemoryIndicator Caller-\u003e\u003eS: Check(ctx) S-\u003e\u003eE: Execute(ctx) alt isShuttingDown == true E--\u003e\u003eS: Report{status:\"shutting_down\"} S--\u003e\u003eCaller: Report, ErrUnhealthy else normal flow E-\u003e\u003eI1: Check(ctx) I1--\u003e\u003eE: IndicatorResult{Key:\"db\", Up:true} E-\u003e\u003eI2: Check(ctx) I2--\u003e\u003eE: IndicatorResult{Key:\"http\", Up:true} E-\u003e\u003eI3: Check(ctx) I3--\u003e\u003eE: IndicatorResult{Key:\"memory\", Up:false, Error:\"heap exceeds threshold\"} note over E: aggregate → status:\"error\" E--\u003e\u003eS: Report{status:\"error\", ...} S-\u003e\u003eS: logger.Error(...) S--\u003e\u003eCaller: Report, ErrUnhealthy end Core Concepts linkIndicator linkThe only interface you need to implement:\ntype Indicator interface { Check(ctx context.Context) IndicatorResult } Each implementation checks exactly one dependency and returns an IndicatorResult. The Key field identifies the dependency in the final report.\nIndicatorResult link type IndicatorResult struct { Key string Up bool Details map[string]any Error string } Use the helper functions instead of constructing this directly:\n// dependency is healthy health.Up(\"postgres\", map[string]any{\"responseTime\": \"3ms\"}) // dependency is unhealthy health.Down(\"postgres\", err, map[string]any{\"host\": \"localhost:5432\"}) Report linkThe aggregated output from Executor.Execute:\ntype Report struct { Status Status `json:\"status\"` Info map[string]any `json:\"info,omitempty\"` // healthy indicators Error map[string]any `json:\"error,omitempty\"` // failing indicators Details map[string]any `json:\"details\"` // all indicators } Status values:\nValue Meaning \"ok\" All indicators passed \"error\" One or more indicators failed \"shutting_down\" App is shutting down, indicators skipped Executor linkOrchestrates all indicators. If MarkShuttingDown() has been called, Execute returns immediately with StatusShuttingDown without running any indicators.\nexecutor := health.NewExecutor( dbIndicator, httpIndicator, memIndicator, ) report := executor.Execute(ctx) Service linkFacade that callers (HTTP handlers, probes) interact with:\nsvc := health.NewService(executor, logger) report, err := svc.Check(ctx) // err == health.ErrUnhealthy when status != \"ok\" Service logs via the Logger interface when a check fails. Passing nil disables logging.\nQuick Start link1. Wire the components manually link package main import ( \"context\" \"database/sql\" \"fmt\" \"log\" \"github.com/gestgo/gest/package/technique/health\" \"github.com/gestgo/gest/package/technique/health/indicators\" _ \"github.com/lib/pq\" ) func main() { db, err := sql.Open(\"postgres\", \"postgres://localhost/myapp?sslmode=disable\") if err != nil { log.Fatal(err) } executor := health.NewExecutor( indicators.NewDBIndicator(\"postgres\", db), indicators.NewMemoryIndicator(\"memory\", 512), ) svc := health.NewService(executor, nil) report, err := svc.Check(context.Background()) if err != nil { fmt.Printf(\"unhealthy: %+v\\n\", report) return } fmt.Printf(\"healthy: %s\\n\", report.Status) } 2. Expose via HTTP (Echo example) link e.GET(\"/health\", func(c echo.Context) error { report, err := svc.Check(c.Request().Context()) if err != nil { return c.JSON(http.StatusServiceUnavailable, report) } return c.JSON(http.StatusOK, report) }) Healthy response:\n{ \"status\": \"ok\", \"info\": { \"postgres\": {}, \"memory\": { \"heapUsedMB\": 34, \"thresholdMB\": 512 } }, \"details\": { \"postgres\": {}, \"memory\": { \"heapUsedMB\": 34, \"thresholdMB\": 512 } } } Unhealthy response (503):\n{ \"status\": \"error\", \"info\": { \"memory\": { \"heapUsedMB\": 34, \"thresholdMB\": 512 } }, \"error\": { \"postgres\": { \"error\": \"dial tcp: connection refused\" } }, \"details\": { \"postgres\": { \"error\": \"dial tcp: connection refused\" }, \"memory\": { \"heapUsedMB\": 34, \"thresholdMB\": 512 } } } 3. Graceful shutdown linkhealth.Module does this for you. Without it, call MarkShuttingDown() before shutting down so in-flight probes return shutting_down instead of attempting real checks:\n// in your shutdown hook svc.MarkShuttingDown() Built-in Indicators linkDBIndicator linkChecks a *sql.DB connection via PingContext.\nimport \"github.com/gestgo/gest/package/technique/health/indicators\" ind := indicators.NewDBIndicator(\"postgres\", db) Parameter Type Description key string Name in the report db *sql.DB Database connection to ping HTTPIndicator linkSends a GET request to a URL and expects a 2xx response.\nind := indicators.NewHTTPIndicator(\"payment-api\", \"https://api.example.com/ping\", nil) // pass nil client to use http.DefaultClient Parameter Type Description key string Name in the report url string Endpoint to probe client *http.Client HTTP client; nil uses http.DefaultClient Details returned:\n{ \"statusCode\": 200, \"url\": \"https://api.example.com/ping\" } MemoryIndicator linkChecks that runtime.MemStats.HeapAlloc stays below a threshold (in MB).\nind := indicators.NewMemoryIndicator(\"memory\", 512) // fail if heap \u003e 512 MB Parameter Type Description key string Name in the report heapThresholdMB uint64 Maximum allowed heap in megabytes Details returned:\n{ \"heapUsedMB\": 34, \"thresholdMB\": 512 } DiskIndicator linkChecks that disk usage on a path stays below a threshold percentage.\nind := indicators.NewDiskIndicator(\"disk\", \"/\", 90.0) // fail if / \u003e 90% used Parameter Type Description key string Name in the report path string Filesystem path to check thresholdPercent float64 Maximum allowed usage percentage Details returned:\n{ \"path\": \"/\", \"usedPercent\": \"72.45%\", \"thresholdPercent\": \"90.00%\" } Writing a Custom Indicator linkImplement the Indicator interface and use Up / Down to build results:\npackage myindicators import ( \"context\" \"fmt\" \"github.com/gestgo/gest/package/technique/health\" \"github.com/redis/go-redis/v9\" ) type RedisIndicator struct { key string client *redis.Client } func NewRedisIndicator(key string, client *redis.Client) *RedisIndicator { return \u0026RedisIndicator{key: key, client: client} } func (i *RedisIndicator) Check(ctx context.Context) health.IndicatorResult { if err := i.client.Ping(ctx).Err(); err != nil { return health.Down(i.key, err, nil) } info := i.client.Info(ctx, \"server\").Val() return health.Up(i.key, map[string]any{\"info\": fmt.Sprintf(\"%.80s...\", info)}) } Register it alongside built-in indicators:\nexecutor := health.NewExecutor( indicators.NewDBIndicator(\"postgres\", db), myindicators.NewRedisIndicator(\"redis\", redisClient), ) Logger Interface linkService accepts any type implementing:\ntype Logger interface { Info(msg string, args ...any) Error(msg string, args ...any) } *slog.Logger satisfies it. For Zap, use "
+            }
+        );
+    index.add(
+            {
+                id:  44 ,
+                href: "\/docs\/cli\/",
+                title: "CLI",
+                description: "Create projects and generate code",
+                content: "The Gest CLI creates projects, and adds modules, controllers and other parts to them. It follows the same structure as the examples in this documentation.\nInstallation link go install github.com/gestgo/gest/cmd/gest@v0.1.0-rc.2 Run gest help to see all commands.\ngest new linkCreates a project:\ngest new [--dir DIR] [--local DIR] [--skip-tidy] Option Meaning --dir DIR Where to create the project. The default is the last part of the module path --local DIR Use the Gest modules in this clone of the repository instead of published ones --skip-tidy Do not run go mod tidy The directory must be empty or not exist yet.\ngest generate linkAdds code to a project:\ngest generate [--path URL] gest g resource order-item # the short form Kind Creates resource A module with controller, service, DTOs and tests for a CRUD API module An empty module controller, service One file, which you add to the module guard, interceptor, pipe, filter One file, which you use on routes Run it in the root of the project. Files go to internal//, and existing files are never overwritten. New modules and resources are added to gest.Imports in internal/app/module.go.\nThe URL of a resource is the plural of its name, so category is served at /categories. Use --path to choose another one.\n"
+            }
+        );
+    index.add(
+            {
+                id:  45 ,
+                href: "\/docs\/from-nestjs\/",
+                title: "Coming from NestJS",
+                description: "NestJS concepts and their counterparts in Gest",
+                content: "If you know NestJS, you know most of Gest. This page shows where each concept went, and what is different.\nAt a glance link NestJS Gest @Module({imports, providers, controllers, exports}) gest.NewModule(name, gest.Imports, gest.Providers, gest.Controllers, gest.Exports) @Global() gest.Global() @Injectable() nothing: any constructor function is a provider @Controller('/users') a struct that embeds gest.Controller with a path tag @Get(), @Post() gest.Get, gest.Post @Body(), @Param(), @Query(), @Headers() the struct tags json, param, query, header on one input ValidationPipe, class-validator built in, with validate tags @HttpCode(200) .With(gest.Status(200)) @UseGuards(), @UseInterceptors(), @UsePipes(), @UseFilters() .Guards(), .Interceptors(), .Pipes(), .Filters() APP_GUARD and similar tokens gest.WithGlobal(...) or gest.Enhancers(...) @SetMetadata(), Reflector gest.Meta(key, value), Route.Value(key) request.user ExecutionContext.SetPrincipal, gest.PrincipalFrom[T](ctx) NotFoundException gest.NotFound(\"…\") BeforeApplicationShutdown BeforeShutdown(ctx) on a controller @GrpcMethod(), @GrpcStreamMethod() grpc.Unary, grpc.ServerStream, grpc.ClientStream, grpc.BidiStream @MessagePattern(), @EventPattern() msg.Request, msg.Event ClientProxy.send(), .emit() msg.Send, Client.Emit @OnEvent() event.On @Cron(), @Interval() schedule.Cron, schedule.Every @Processor() of BullMQ queue.Process @SubscribeMessage() ws.On @Query(), @Mutation(), @ResolveField() graphql.Query, graphql.Mutation, graphql.Field @CommandHandler(), @QueryHandler() cqrs.OnCommand, cqrs.OnQuery @nestjs/swagger openapi.Module @nestjs/terminus health.Module Test.createTestingModule() gesttest.New nest new, nest generate gest new, gest generate A controller, side by side link user.controller.ts @Controller('users') export class UserController { constructor(private readonly users: UserService) {} @Post() @UseGuards(AuthGuard) create(@Body() dto: CreateUserDto) { return this.users.create(dto); } @Get(':id') findOne(@Param('id') id: string) { return this.users.findOne(id); } } user_controller.go type UserController struct { gest.Controller `path:\"/users\"` users *UserService } func NewUserController(users *UserService) *UserController { return \u0026UserController{users: users} } func (c *UserController) Create() gest.Route { return gest.Post(\"\", c.users.Create).Guards(AuthGuard) } func (c *UserController) FindOne() gest.Route { return gest.Get(\"/{id}\", c.users.FindOne) } What is different link Methods return routes, they do not handle requests. Gest calls each method once at start-up and registers what it returns. Go has no decorators, so the route and its guards are part of that value. Handlers take one input. Instead of a parameter per decorator, one struct names the source of each field with tags. Providers are found by type. There are no injection tokens. To inject an interface, wrap the constructor: gest.As[Mailer](NewSMTPMailer). Everything is a singleton. There are no request-scoped providers; request data travels in context.Context. Middleware belongs to the transport. Pass Echo middleware in echo.Config.Middleware. Results are not streams. There is no RxJS. An interceptor calls next() and receives the result. "
+            }
+        );
+    index.add(
+            {
+                id:  46 ,
+                href: "\/docs\/",
+                title: "Docs",
+                description: "",
+                content: ""
+            }
+        );
+    search.addEventListener('input', show_results, true);
+
+    function show_results(){
+        const maxResult =  5 ;
+        const minlength =  0 ;
+        var searchQuery = sanitizeHTML(this.value);
+        var results = index.search(searchQuery, {limit: maxResult, enrich: true});
+
+        
+        const flatResults = new Map(); 
+        for (const result of results.flatMap(r => r.result)) {
+        if (flatResults.has(result.doc.href)) continue;
+        flatResults.set(result.doc.href, result.doc);
+        }
+
+        suggestions.innerHTML = "";
+        suggestions.classList.remove('d-none');
+
+        
+        if (searchQuery.length < minlength) {
+            const minCharMessage = document.createElement('div')
+            minCharMessage.innerHTML = `Please type at least <strong>${minlength}</strong> characters`
+            minCharMessage.classList.add("suggestion__no-results");
+            suggestions.appendChild(minCharMessage);
+            return;
+        } else {
+            
+            if (flatResults.size === 0 && searchQuery) {
+                const noResultsMessage = document.createElement('div')
+                noResultsMessage.innerHTML = "No results for" + ` "<strong>${searchQuery}</strong>"`
+                noResultsMessage.classList.add("suggestion__no-results");
+                suggestions.appendChild(noResultsMessage);
+                return;
+            }
+        }
+
+        
+        for(const [href, doc] of flatResults) {
+            const entry = document.createElement('div');
+            suggestions.appendChild(entry);
+
+            const a = document.createElement('a');
+            a.href = href;
+            entry.appendChild(a);
+
+            const title = document.createElement('span');
+            title.textContent = doc.title;
+            title.classList.add("suggestion__title");
+            a.appendChild(title);
+
+            const description = document.createElement('span');
+            description.textContent = doc.description;
+            description.classList.add("suggestion__description");
+            a.appendChild(description);
+
+            suggestions.appendChild(entry);
+
+            if(suggestions.childElementCount == maxResult) break;
+        }
+    }
+    }());
+</script></body></html>
