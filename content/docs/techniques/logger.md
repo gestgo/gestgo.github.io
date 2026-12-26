@@ -26,8 +26,8 @@ The `log` package provides a structured, leveled logging system for Gest applica
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/common/log
-go get github.com/gestgo/gest/package/common/log/adapter/zap
+go get github.com/gestgo/gest/package/common/log@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/common/log/adapter/zap@v0.1.0-rc.1
 ```
 
 ## Quick Start

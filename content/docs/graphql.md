@@ -16,11 +16,8 @@ NestJS offers a "code first" and a "schema first" approach. Gest is **code first
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/graphql
+go get github.com/gestgo/gest/package/extension/graphql@v0.1.0-rc.1
 ```
-
-> [!NOTICE]
-> Not published yet. Until the first release, use a clone of the repository, as shown in [First steps](/docs/overview/first-steps/).
 
 ## Resolvers
 

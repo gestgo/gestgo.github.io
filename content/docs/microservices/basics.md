@@ -24,12 +24,9 @@ flowchart LR
 You need the `msg` package, and the **driver** for your broker:
 
 ```bash
-go get github.com/gestgo/gest/package/extension/msg
-go get github.com/gestgo/gest/package/extension/msg/nats
+go get github.com/gestgo/gest/package/extension/msg@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/extension/msg/nats@v0.1.0-rc.1
 ```
-
-> [!NOTICE]
-> Not published yet. Until the first release, use a clone of the repository, as shown in [First steps](/docs/overview/first-steps/).
 
 ## Getting started
 

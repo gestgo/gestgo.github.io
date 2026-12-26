@@ -14,11 +14,8 @@ Caching is a simple way to improve performance. Results that are expensive to co
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/technique/cache
+go get github.com/gestgo/gest/package/technique/cache@v0.1.0-rc.1
 ```
-
-> [!NOTICE]
-> Not published yet. Until the first release, use a clone of the repository, as shown in [First steps](/docs/overview/first-steps/).
 
 ## Using the cache
 

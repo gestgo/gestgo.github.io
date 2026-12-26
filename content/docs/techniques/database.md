@@ -16,12 +16,9 @@ For the two most common cases there is a **repository**: a small, generic interf
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/technique/gorm    # SQL databases
-go get github.com/gestgo/gest/package/technique/mongo   # MongoDB
+go get github.com/gestgo/gest/package/technique/gorm@v0.1.0-rc.1    # SQL databases
+go get github.com/gestgo/gest/package/technique/mongo@v0.1.0-rc.1   # MongoDB
 ```
-
-> [!NOTICE]
-> Not published yet. Until the first release, use a clone of the repository, as shown in [First steps](/docs/overview/first-steps/).
 
 Both implement `repository.Repository[T]` from `core/repository`.
 

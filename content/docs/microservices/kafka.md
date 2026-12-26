@@ -17,11 +17,8 @@ publishdate: "2026-12-26T00:00:00+00:00"
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/msg/kafka
+go get github.com/gestgo/gest/package/extension/msg/kafka@v0.1.0-rc.1
 ```
-
-> [!NOTICE]
-> Not published yet. Until the first release, use a clone of the repository, as shown in [First steps](/docs/overview/first-steps/).
 
 ## Getting started
 

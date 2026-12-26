@@ -42,7 +42,7 @@ The `version` package provides build metadata (version, commit, branch, extra) t
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/common/version
+go get github.com/gestgo/gest/package/common/version@v0.1.0-rc.1
 ```
 
 ## Core Concepts

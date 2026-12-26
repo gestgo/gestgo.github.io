@@ -17,11 +17,8 @@ Redis Pub/Sub delivers a message to everyone who is listening at that moment, an
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/msg/redis
+go get github.com/gestgo/gest/package/extension/msg/redis@v0.1.0-rc.1
 ```
-
-> [!NOTICE]
-> Not published yet. Until the first release, use a clone of the repository, as shown in [First steps](/docs/overview/first-steps/).
 
 ## Getting started
 

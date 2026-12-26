@@ -14,11 +14,8 @@ Uploads, exports and pictures need a place to live. The `storage` package has on
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/technique/storage
+go get github.com/gestgo/gest/package/technique/storage@v0.1.0-rc.1
 ```
-
-> [!NOTICE]
-> Not published yet. Until the first release, use a clone of the repository, as shown in [First steps](/docs/overview/first-steps/).
 
 ## Using the storage
 

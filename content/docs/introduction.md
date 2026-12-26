@@ -31,13 +31,12 @@ Three rules guide the design:
 To get started, create a project with the [Gest CLI](/docs/cli/). It writes a small application with a sensible structure and a passing test:
 
 ```bash
-git clone https://github.com/gestgo/gest
-(cd gest/cmd/gest && go install .)
-gest new github.com/me/shop --local ./gest
+go install github.com/gestgo/gest/cmd/gest@v0.1.0-rc.1
+gest new github.com/me/shop
 ```
 
 > [!WARNING]
-> Gest is pre-release, and its modules are not published yet. That is why the commands above install from a clone, and why `go get` does not work for the packages in this documentation. The API may still change.
+> Gest is pre-release, and the API may still change. Always name the version when you add a module, as in `go get …@v0.1.0-rc.1`. Without it, Go may choose an older release with a different API.
 
 ## Next steps
 

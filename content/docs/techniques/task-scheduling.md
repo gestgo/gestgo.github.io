@@ -14,11 +14,8 @@ Task scheduling runs code at a fixed time, or again and again after an interval.
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/schedule
+go get github.com/gestgo/gest/package/extension/schedule@v0.1.0-rc.1
 ```
-
-> [!NOTICE]
-> Not published yet. Until the first release, use a clone of the repository, as shown in [First steps](/docs/overview/first-steps/).
 
 ## Declarative cron jobs
 

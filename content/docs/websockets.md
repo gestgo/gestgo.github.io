@@ -14,11 +14,8 @@ A WebSocket stays open, so the server can send something without being asked. In
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/extension/ws
+go get github.com/gestgo/gest/package/extension/ws@v0.1.0-rc.1
 ```
-
-> [!NOTICE]
-> Not published yet. Until the first release, use a clone of the repository, as shown in [First steps](/docs/overview/first-steps/).
 
 ## Gateways
 

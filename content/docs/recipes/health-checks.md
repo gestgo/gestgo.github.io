@@ -32,12 +32,9 @@ Caller → Service → Executor → []Indicator
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/technique/health
-go get github.com/gestgo/gest/package/technique/health/indicators
+go get github.com/gestgo/gest/package/technique/health@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/technique/health/indicators@v0.1.0-rc.1
 ```
-
-> [!NOTICE]
-> Not published yet. Until the first release, use a clone of the repository, as shown in [First steps](/docs/overview/first-steps/).
 
 ## In a Gest application
 

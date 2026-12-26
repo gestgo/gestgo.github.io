@@ -18,17 +18,13 @@ You need **Go 1.26** or later.
 
 ## Setup
 
-Install the CLI from a clone of the repository, and create a project:
+Install the CLI, and create a project:
 
 ```bash
-git clone https://github.com/gestgo/gest
-(cd gest/cmd/gest && go install .)
-gest new github.com/me/shop --local ./gest
+go install github.com/gestgo/gest/cmd/gest@v0.1.0-rc.1
+gest new github.com/me/shop
 cd shop
 ```
-
-> [!HINT]
-> `--local` makes the project use the modules in your clone. You will not need it once they are published.
 
 The `shop` directory now contains a few files:
 

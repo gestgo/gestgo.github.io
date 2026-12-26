@@ -27,8 +27,8 @@ The `config` package provides a type-safe, generic configuration system that can
 ## Installation
 
 ```bash
-go get github.com/gestgo/gest/package/common/config
-go get github.com/gestgo/gest/package/common/config/loader
+go get github.com/gestgo/gest/package/common/config@v0.1.0-rc.1
+go get github.com/gestgo/gest/package/common/config/loader@v0.1.0-rc.1
 ```
 
 ## Quick Start
